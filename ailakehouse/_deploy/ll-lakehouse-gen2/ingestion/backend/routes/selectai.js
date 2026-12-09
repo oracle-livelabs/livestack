@@ -29,12 +29,24 @@ async function handleQuestion(req, res, mode, timeoutMs) {
 
   const q = question.trim();
   const startTime = Date.now();
+  const controller = new AbortController();
+  const timeoutError = selectAiService.selectAiTimeout('request');
+  const onClose = () => controller.abort(timeoutError);
+  res.once('close', onClose);
   let timeout;
   try {
     const result = await Promise.race([
-      selectAiService.runSelectAiQuestion(q, { mode, showSql, maxRows: mode === 'showsql' ? 1 : 200 }),
+      selectAiService.runSelectAiQuestion(q, {
+        mode,
+        showSql,
+        maxRows: mode === 'showsql' ? 1 : 200,
+        signal: controller.signal,
+      }),
       new Promise((_, reject) => {
-        timeout = setTimeout(() => reject(new Error('timeout')), timeoutMs);
+        timeout = setTimeout(() => {
+          reject(timeoutError);
+          controller.abort(timeoutError);
+        }, timeoutMs);
       }),
     ]);
 
@@ -55,12 +67,11 @@ async function handleQuestion(req, res, mode, timeoutMs) {
     }
     return res.json(response);
   } catch (err) {
-    console.error(`Select AI ${mode} error:`, err.message);
+    if (res.destroyed) return;
+    console.error(`Select AI ${mode} error:`, err.phase || 'request', err.code || '', err.message);
     return res.status(err.statusCode || (isUserQueryError(err) ? 400 : 500)).json({
       question: q,
-      error: err.message === 'timeout'
-        ? 'The request took too long. Try a narrower question.'
-        : err.message,
+      error: err.message,
       elapsed: Date.now() - startTime,
       profile: err.profile || null,
       model: err.model || null,
@@ -70,6 +81,7 @@ async function handleQuestion(req, res, mode, timeoutMs) {
     });
   } finally {
     clearTimeout(timeout);
+    res.off('close', onClose);
   }
 }
 
