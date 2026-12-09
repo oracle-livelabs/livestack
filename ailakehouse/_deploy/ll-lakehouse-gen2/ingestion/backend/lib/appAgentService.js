@@ -161,7 +161,7 @@ async function ensureNativeAgentRuntime({ force = false } = {}) {
   }
 
   nativeAgentCache.promise = (async () => {
-    const selectAiStatus = await fetchRuntimeStatus({ force, verify: true });
+    const selectAiStatus = await fetchRuntimeStatus({ force });
     const profileName = AGENT_PROFILE_NAME;
 
     if (!selectAiStatus.available || selectAiStatus.runtime !== 'select_ai') {

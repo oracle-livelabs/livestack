@@ -8,12 +8,14 @@ const DEFAULT_MODEL = 'cohere.command-a-03-2025';
 const DEFAULT_EMBEDDING_MODEL = 'cohere.embed-v4.0';
 const DEFAULT_FALLBACK_MODELS = [];
 const STATUS_CACHE_TTL_MS = 2 * 60 * 1000;
+const STATUS_FAILURE_TTL_MS = 5 * 1000;
+const DEFAULT_CALL_TIMEOUT_MS = 30 * 1000;
+const CALL_TIMEOUT_CODES = new Set(['NJS-123', 'DPI-1067']);
 
-let statusCache = {
+const statusCache = {
   expiresAt: 0,
   value: null,
   promise: null,
-  promiseVerify: false,
 };
 
 function cleanText(value) {
@@ -135,13 +137,55 @@ function buildUnavailableStatus(reason, details = {}) {
   };
 }
 
-async function withAppConnection(callback) {
-  let connection;
+function selectAiTimeout(phase, cause) {
+  return Object.assign(new Error('Oracle Select AI took too long to respond. Try again shortly.', { cause }), {
+    statusCode: 504,
+    code: cause?.code || 'SELECT_AI_TIMEOUT',
+    phase,
+  });
+}
+
+async function timedPhase(phase, callback) {
+  const started = performance.now();
+  let outcome = 'ok';
   try {
-    connection = await db.getConnection();
+    return await callback();
+  } catch (error) {
+    outcome = error.code || 'error';
+    if (CALL_TIMEOUT_CODES.has(error.code)) throw selectAiTimeout(phase, error);
+    throw error;
+  } finally {
+    console.info(`Select AI phase=${phase} outcome=${outcome} elapsedMs=${Math.round(performance.now() - started)}`);
+  }
+}
+
+async function withAppConnection(callback, signal) {
+  signal?.throwIfAborted();
+  const connection = await timedPhase('pool_acquire', () => db.getConnection());
+  let previousCallTimeout;
+  let cancellation;
+  const cancel = () => {
+    cancellation = connection.break().catch(error => {
+      console.warn('Select AI database cancellation failed:', error.code || 'unknown');
+    });
+  };
+  try {
+    signal?.throwIfAborted();
+    previousCallTimeout = connection.callTimeout;
+    const timeoutMs = Number(process.env.SELECT_AI_CALL_TIMEOUT_MS);
+    connection.callTimeout = Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 2147483647
+      ? timeoutMs
+      : DEFAULT_CALL_TIMEOUT_MS;
+    signal?.addEventListener('abort', cancel, { once: true });
     return await callback(connection, resolveSelectAiConfig());
   } finally {
-    if (connection) {
+    signal?.removeEventListener('abort', cancel);
+    try {
+      await cancellation;
+      if (previousCallTimeout !== undefined) connection.callTimeout = previousCallTimeout;
+    } catch (error) {
+      console.warn('Select AI database cleanup failed:', error.code || 'unknown');
+    } finally {
       try { await connection.close(); } catch (_) { /* ignore close failures */ }
     }
   }
@@ -378,7 +422,7 @@ async function verifyProfileConnection(connection, config) {
   return /CONNECTED/i.test(response);
 }
 
-async function ensureRuntimeStatus(connection, config, { verify = false } = {}) {
+async function ensureRuntimeStatus(connection, config) {
   if (!config.enabledByConfig) {
     return buildUnavailableStatus('disabled');
   }
@@ -404,96 +448,75 @@ async function ensureRuntimeStatus(connection, config, { verify = false } = {}) 
         status = await fetchProfileStatus(connection, candidateConfig);
       }
 
-      if (!status?.available) {
-        errors.push({ model, reason: 'profile_not_enabled', status });
-        continue;
-      }
-
-      if (!verify) {
+      if (status?.available) {
         return {
           ...status,
-          available: true,
-          connected: true,
-          runtime: 'select_ai',
           verified: false,
           credentialName: config.credentialName,
           configuredModel: config.model,
         };
       }
-
-      const verified = await verifyProfileConnection(connection, candidateConfig);
-      if (!verified) {
-        await createOrReplaceProfile(connection, candidateConfig);
-        const retryVerified = await verifyProfileConnection(connection, candidateConfig);
-        if (!retryVerified) {
-          errors.push({ model, reason: 'profile_health_check_failed' });
-          continue;
-        }
-        status = await fetchProfileStatus(connection, candidateConfig);
-      }
-
-      return {
-        ...status,
-        available: true,
-        connected: true,
-        runtime: 'select_ai',
-        verified: true,
-        verifiedAt: new Date().toISOString(),
-        credentialName: config.credentialName,
-        configuredModel: config.model,
-      };
-    } catch (err) {
-      errors.push({
-        model,
-        reason: 'profile_health_check_failed',
-        error: err.message,
-        code: err.code,
-        errorNum: err.errorNum,
-      });
+      errors.push({ model, reason: 'profile_not_enabled', status });
+    } catch (error) {
+      if (CALL_TIMEOUT_CODES.has(error.code)) throw error;
+      errors.push({ model, reason: 'profile_setup_failed', error: error.message, code: error.code, errorNum: error.errorNum });
     }
   }
 
-  const lastError = errors[errors.length - 1] || {};
-  return buildUnavailableStatus('profile_health_check_failed', {
+  const lastError = errors.at(-1) || {};
+  return buildUnavailableStatus(lastError.reason || 'profile_not_enabled', {
     error: lastError.error,
     code: lastError.code,
     errorNum: lastError.errorNum,
-    profileName: config.profileName,
     attemptedModels: errors,
   });
 }
 
-async function fetchRuntimeStatus({ force = false, verify = false } = {}) {
-  const now = Date.now();
-  if (!force && statusCache.value && statusCache.expiresAt > now && (!verify || statusCache.value.verified)) {
-    return statusCache.value;
-  }
-  if (!force && statusCache.promise && (!verify || statusCache.promiseVerify)) {
-    return statusCache.promise;
-  }
+async function fetchProfileMetadata(force) {
+  if (statusCache.promise) return statusCache.promise;
+  if (!force && statusCache.value && statusCache.expiresAt > Date.now()) return statusCache.value;
 
-  statusCache.promiseVerify = verify;
   statusCache.promise = (async () => {
+    let status;
     try {
-      return await withAppConnection((connection, config) =>
-        ensureRuntimeStatus(connection, config, { verify })
+      status = await withAppConnection((connection, config) =>
+        timedPhase('profile_metadata', () => ensureRuntimeStatus(connection, config))
       );
-    } catch (err) {
-      return buildUnavailableStatus('connection_failed', {
-        error: err.message,
-        code: err.code,
-        errorNum: err.errorNum,
+    } catch (error) {
+      status = buildUnavailableStatus(error.statusCode === 504 ? 'profile_metadata_timeout' : 'connection_failed', {
+        error: error.message,
+        code: error.code,
+        errorNum: error.errorNum,
       });
     }
+    statusCache.value = status;
+    statusCache.expiresAt = Date.now() + (status.available ? STATUS_CACHE_TTL_MS : STATUS_FAILURE_TTL_MS);
+    return status;
   })();
 
   try {
-    const status = await statusCache.promise;
-    statusCache = { expiresAt: Date.now() + STATUS_CACHE_TTL_MS, value: status, promise: null, promiseVerify: false };
-    return status;
-  } catch (err) {
-    statusCache = { expiresAt: 0, value: null, promise: null, promiseVerify: false };
-    throw err;
+    return await statusCache.promise;
+  } finally {
+    statusCache.promise = null;
+  }
+}
+
+async function fetchRuntimeStatus({ force = false, verify = false } = {}) {
+  const status = await fetchProfileMetadata(force);
+  if (!verify || !status.available) return status;
+
+  try {
+    const verified = await withAppConnection((connection, config) =>
+      timedPhase('profile_probe', () => verifyProfileConnection(connection, config))
+    );
+    if (verified) return { ...status, verified: true, verifiedAt: new Date().toISOString() };
+    return buildUnavailableStatus('profile_health_check_failed');
+  } catch (error) {
+    return buildUnavailableStatus('profile_health_check_failed', {
+      error: error.message,
+      code: error.code,
+      errorNum: error.errorNum,
+    });
   }
 }
 
@@ -511,7 +534,7 @@ function selectAiProfileToCatalogEntry(status) {
 }
 
 async function getAvailableProfiles() {
-  const status = await fetchRuntimeStatus({ verify: true });
+  const status = await fetchRuntimeStatus();
   if (status.available) {
     return {
       profiles: [selectAiProfileToCatalogEntry(status)],
@@ -562,8 +585,11 @@ async function executeGeneratedSql(connection, sql, { maxRows = 200, schemaName 
   };
 }
 
-async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true, maxRows = 200 } = {}) {
-  const status = await fetchRuntimeStatus({ verify: true });
+async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true, maxRows = 200, signal } = {}) {
+  signal?.throwIfAborted();
+  const status = await fetchRuntimeStatus();
+  signal?.throwIfAborted();
+  if (status.reason === 'profile_metadata_timeout') throw selectAiTimeout('profile_metadata');
   if (!isSelectAiAvailableStatus(status)) {
     const error = new Error('Oracle Select AI is unavailable. Check the OCI GenAI profile and database connection.');
     error.statusCode = 503;
@@ -573,12 +599,16 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
   }
 
   return withAppConnection(async (connection, config) => {
+    const runPhase = (phase, callback) => {
+      signal?.throwIfAborted();
+      return timedPhase(phase, callback);
+    };
     if (mode === 'chat') {
-      const answer = await generateWithDbmsCloudAi(connection, {
+      const answer = await runPhase('chat', () => generateWithDbmsCloudAi(connection, {
         prompt: question,
         profileName: config.profileName,
         action: 'chat',
-      });
+      }));
       return {
         answer,
         sql: null,
@@ -590,11 +620,11 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
       };
     }
 
-    const generatedSql = await generateWithDbmsCloudAi(connection, {
+    const generatedSql = await runPhase('sql_generation', () => generateWithDbmsCloudAi(connection, {
       prompt: question,
       profileName: config.profileName,
       action: 'showsql',
-    });
+    }));
     const validation = validateGeneratedSql(generatedSql, config.user);
     if (!validation.ok) {
       const error = new Error(validation.reason);
@@ -617,10 +647,10 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
     }
 
     if (mode === 'runsql') {
-      const result = await executeGeneratedSql(connection, validation.sql, {
+      const result = await runPhase('sql_execution', () => executeGeneratedSql(connection, validation.sql, {
         maxRows,
         schemaName: config.user,
-      });
+      }));
       return {
         ...result,
         profile: config.profileName,
@@ -631,11 +661,11 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
       };
     }
 
-    const answer = await generateWithDbmsCloudAi(connection, {
+    const answer = await runPhase('narration', () => generateWithDbmsCloudAi(connection, {
       prompt: question,
       profileName: config.profileName,
       action: 'narrate',
-    });
+    }));
     return {
       answer,
       sql: showSql ? validation.sql : null,
@@ -645,12 +675,13 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
       runtimeLabel: 'Oracle Select AI',
       provider: 'OCI GenAI',
     };
-  });
+  }, signal);
 }
 
 module.exports = {
   fetchRuntimeStatus,
   getAvailableProfiles,
   runSelectAiQuestion,
+  selectAiTimeout,
   validateGeneratedSql,
 };
