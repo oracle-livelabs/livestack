@@ -293,8 +293,7 @@ require_text "${PAGE_FILE}" "api.sourceCatalogs.create()"
 require_text "${PAGE_FILE}" "api.sourceCatalogs.replace()"
 require_text "${ROUTE_FILE}" "router.get('/', (req, res) =>"
 require_text "${ROUTE_FILE}" 'mysql://${host}'
-require_text "${ROUTE_FILE}" "function sourcePort("
-require_text "${ROUTE_FILE}" "LOYALTY_MYSQL_CATALOG_PORT"
+require_text "${ROUTE_FILE}" "port('LOYALTY_MYSQL_PORT', 8503)"
 reject_text "${ROUTE_FILE}" 'postgresql://${host}'
 reject_text "${ROUTE_FILE}" 'mongodb://${host}'
 reject_text "${ROUTE_FILE}" 'oracle://${host}'
