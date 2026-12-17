@@ -26,6 +26,12 @@ Estimated Workshop Time: 133 minutes (about 2 hours 15 minutes), excluding optio
 
 Start in **Workshop & Guides** to obtain the training package, then continue through **Data Foundation** and Scenes 2–12. The route ends at **Scene 14: AI Opps**; the earlier Data-Room2 preview chapter is intentionally left out of this cut. Short Redwood inspired animations are placed beside the duality, vector, security, watch graph, Ask, agent and Data Room explanations.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026
+
+### Build notes
+
+Conceptual illustrations are original project assets.
