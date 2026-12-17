@@ -24,6 +24,8 @@ Estimated Time: 6 minutes
 
 Summarise one original source record, one computed comparison, one recorded link and one AI draft or action. State the active city, signed-in scope and any optional exercise that was unavailable in this session.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026
