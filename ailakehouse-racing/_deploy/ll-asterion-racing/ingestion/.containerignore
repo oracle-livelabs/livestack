@@ -1,0 +1,8 @@
+.git
+.env*
+wallet
+**/node_modules
+**/dist
+source-wallet
+
+bootstrap-state

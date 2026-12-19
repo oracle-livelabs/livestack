@@ -1,0 +1,8 @@
+Oracle Stream Analytics installer
+
+The GGSA/OSA container build expects the installer archive to be present at:
+
+  pg-stack/ggsa/V1054826-01.zip
+
+The installer is intentionally not stored in this repository or clean stack bundle.
+Download it manually on the target server before running the compose build.

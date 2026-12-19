@@ -1,0 +1,5 @@
+subject,relationship,object
+B,requires_part,BRACKET-B
+B,requires_check,Mounting inspection
+B,requires_check,Leak test
+Mounting inspection,requires,Inspection qualification

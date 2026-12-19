@@ -1,0 +1,1706 @@
+{
+  "race_session": [
+    [
+      "PREV",
+      "Completed race",
+      "COMPLETED",
+      0,
+      33,
+      108
+    ],
+    [
+      "NEXT",
+      "Next race",
+      "UPCOMING",
+      168,
+      36,
+      108
+    ],
+    [
+      "R-221",
+      "Coastal endurance race",
+      "COMPLETED",
+      -1248,
+      21,
+      108
+    ],
+    [
+      "R-229",
+      "Inland heat race",
+      "COMPLETED",
+      -912,
+      37,
+      108
+    ],
+    [
+      "T-184",
+      "Wet shakedown",
+      "TEST",
+      -744,
+      15,
+      108
+    ],
+    [
+      "T-191",
+      "Hot-air inlet validation",
+      "TEST",
+      -504,
+      36,
+      108
+    ],
+    [
+      "T-198",
+      "Drafting and pit-cycle test",
+      "TEST",
+      -336,
+      27,
+      108
+    ],
+    [
+      "R-236",
+      "Highland sprint race",
+      "COMPLETED",
+      -192,
+      31,
+      108
+    ],
+    [
+      "T-203",
+      "Independent hot-track evaluation",
+      "TEST",
+      -48,
+      38,
+      108
+    ]
+  ],
+  "engineering_document": [
+    [
+      "ENG-RPT-01",
+      "Fuel-pump overheating evidence",
+      "ENG-RPT-01.md"
+    ],
+    [
+      "SPEC-B",
+      "Fuel-pump design comparison and sourcing specification",
+      "SPEC-B.md"
+    ],
+    [
+      "TP-B-01",
+      "Design B pre-release physical test plan",
+      "TP-B-01.md"
+    ],
+    [
+      "ER-101",
+      "Post-race thermal investigation",
+      "ER-101.md"
+    ],
+    [
+      "DS-A",
+      "Design A baseline",
+      "DS-A.md"
+    ],
+    [
+      "DS-B",
+      "Design B specification",
+      "DS-B.md"
+    ],
+    [
+      "DS-C",
+      "Design C specification",
+      "DS-C.md"
+    ],
+    [
+      "TP-204",
+      "Design B mounting inspection and leak test",
+      "TP-204.md"
+    ],
+    [
+      "ER-221",
+      "Coastal race evidence",
+      "ER-221.md"
+    ],
+    [
+      "ER-229",
+      "Inland heat race review",
+      "ER-229.md"
+    ],
+    [
+      "TR-184",
+      "Wet shakedown report",
+      "TR-184.md"
+    ],
+    [
+      "TR-191",
+      "Hot-air inlet validation",
+      "TR-191.md"
+    ],
+    [
+      "TR-198",
+      "Drafting and pit-cycle test",
+      "TR-198.md"
+    ],
+    [
+      "ER-236",
+      "Highland sprint evidence",
+      "ER-236.md"
+    ],
+    [
+      "TR-203",
+      "Independent hot-track evaluation",
+      "TR-203.md"
+    ],
+    [
+      "EC-187",
+      "Baseline service-campaign closure",
+      "EC-187.md"
+    ],
+    [
+      "EC-196",
+      "High-capacity contingency hold",
+      "EC-196.md"
+    ],
+    [
+      "EC-201",
+      "Revised inlet pilot release",
+      "EC-201.md"
+    ],
+    [
+      "QA-44",
+      "Pressure-decay bench procedure",
+      "QA-44.md"
+    ],
+    [
+      "QA-52",
+      "Fixture and mounting interchangeability",
+      "QA-52.md"
+    ],
+    [
+      "LOG-09",
+      "Reserve logistics routing",
+      "LOG-09.md"
+    ],
+    [
+      "STAFF-17",
+      "Inspection shift qualifications",
+      "STAFF-17.md"
+    ],
+    [
+      "DRW-12",
+      "Inlet drawing revisions and recognition cues",
+      "DRW-12.md"
+    ]
+  ],
+  "cooling_design": [
+    [
+      "A",
+      "Design A",
+      "Baseline",
+      0,
+      "Installed baseline cooling design. Restricted inlet airflow and overheating during sustained high power.",
+      "/designs/a.png",
+      "DS-A"
+    ],
+    [
+      "B",
+      "Design B",
+      "Revised inlet",
+      0.4,
+      "Lightweight revised inlet for more airflow and sufficient cooling. Requires a revised mounting bracket, mounting inspection and leak test.",
+      "/designs/b.png",
+      "DS-B"
+    ],
+    [
+      "C",
+      "Design C",
+      "High capacity",
+      1.1,
+      "High-capacity cooling design with wider ducts and a larger heat exchanger. Meets the cooling target with greater added weight.",
+      "/designs/c.png",
+      "DS-C"
+    ]
+  ],
+  "simulation_run": [
+    [
+      "SIM-A-PREV",
+      "A",
+      "PREV",
+      116,
+      "Prepared",
+      "Illustrative prepared result"
+    ],
+    [
+      "SIM-B-PREV",
+      "B",
+      "PREV",
+      104,
+      "Prepared",
+      "Illustrative prepared result"
+    ],
+    [
+      "SIM-C-PREV",
+      "C",
+      "PREV",
+      101,
+      "Prepared",
+      "Illustrative prepared result"
+    ],
+    [
+      "SIM-B-NEXT",
+      "B",
+      "NEXT",
+      106,
+      "Prepared",
+      "Illustrative prepared result"
+    ]
+  ],
+  "readiness_site": [
+    [
+      "ENG",
+      "Engineering and assembly",
+      52.1,
+      -1.12
+    ],
+    [
+      "QA",
+      "Inspection and test",
+      52.16,
+      -1.02
+    ],
+    [
+      "TRACK",
+      "Circuit receiving",
+      52.07,
+      -0.99
+    ],
+    [
+      "WEST",
+      "West reserve assembly",
+      52.135,
+      -1.23
+    ],
+    [
+      "EAST",
+      "East circuit staging",
+      52.082,
+      -0.95
+    ],
+    [
+      "BENCH",
+      "North validation bench",
+      52.25,
+      -1.03
+    ],
+    [
+      "DEPOT",
+      "South carrier depot",
+      51.99,
+      -1.07
+    ]
+  ],
+  "design_site_capacity": [
+    [
+      "A-ENG",
+      "A",
+      "ENG",
+      2,
+      2
+    ],
+    [
+      "B-ENG",
+      "B",
+      "ENG",
+      6,
+      4
+    ],
+    [
+      "B-QA",
+      "B",
+      "QA",
+      4,
+      4
+    ],
+    [
+      "B-TRACK",
+      "B",
+      "TRACK",
+      6,
+      4
+    ],
+    [
+      "C-ENG",
+      "C",
+      "ENG",
+      2,
+      0
+    ],
+    [
+      "B-WEST",
+      "B",
+      "WEST",
+      8,
+      3
+    ],
+    [
+      "B-EAST",
+      "B",
+      "EAST",
+      5,
+      4
+    ],
+    [
+      "B-BENCH",
+      "B",
+      "BENCH",
+      2,
+      2
+    ],
+    [
+      "B-DEPOT",
+      "B",
+      "DEPOT",
+      6,
+      2
+    ],
+    [
+      "C-BENCH",
+      "C",
+      "BENCH",
+      4,
+      1
+    ],
+    [
+      "C-DEPOT",
+      "C",
+      "DEPOT",
+      5,
+      1
+    ],
+    [
+      "A-WEST",
+      "A",
+      "WEST",
+      4,
+      1
+    ],
+    [
+      "A-DEPOT",
+      "A",
+      "DEPOT",
+      3,
+      0
+    ]
+  ],
+  "design_requirement": [
+    [
+      "BRK-B",
+      "Part",
+      "Revised mounting bracket",
+      "DS-B"
+    ],
+    [
+      "MT-204",
+      "Inspection",
+      "Mounting inspection",
+      "TP-204"
+    ],
+    [
+      "LT-204",
+      "Test",
+      "Leak test",
+      "TP-204"
+    ],
+    [
+      "AIR-A",
+      "Part",
+      "Baseline narrow inlet throat",
+      "DS-A"
+    ],
+    [
+      "CORE-C",
+      "Part",
+      "High-capacity heat exchanger",
+      "DS-C"
+    ],
+    [
+      "CLR-C",
+      "Inspection",
+      "Exchanger and duct clearance",
+      "QA-52"
+    ],
+    [
+      "BENCH-44",
+      "Test",
+      "Pressure bench calibration",
+      "QA-44"
+    ],
+    [
+      "STG-09",
+      "Logistics",
+      "Reserve staging availability",
+      "LOG-09"
+    ],
+    [
+      "SCREEN-A",
+      "Inspection",
+      "Inlet screen condition",
+      "TR-184"
+    ],
+    [
+      "QA-SHIFT",
+      "Approval",
+      "Qualified inspection coverage",
+      "STAFF-17"
+    ],
+    [
+      "MT-A",
+      "Inspection",
+      "Baseline bracket mounting torque",
+      "EC-187"
+    ]
+  ],
+  "design_requires": [
+    [
+      "B",
+      "BRK-B"
+    ],
+    [
+      "B",
+      "MT-204"
+    ],
+    [
+      "B",
+      "LT-204"
+    ],
+    [
+      "A",
+      "AIR-A"
+    ],
+    [
+      "A",
+      "SCREEN-A"
+    ],
+    [
+      "A",
+      "BENCH-44"
+    ],
+    [
+      "B",
+      "BENCH-44"
+    ],
+    [
+      "B",
+      "STG-09"
+    ],
+    [
+      "B",
+      "QA-SHIFT"
+    ],
+    [
+      "C",
+      "CORE-C"
+    ],
+    [
+      "C",
+      "CLR-C"
+    ],
+    [
+      "C",
+      "MT-204"
+    ],
+    [
+      "C",
+      "BENCH-44"
+    ],
+    [
+      "C",
+      "STG-09"
+    ],
+    [
+      "A",
+      "MT-A"
+    ]
+  ],
+  "cooling_program": [
+    [
+      "COOL-1",
+      "B",
+      "EC-204",
+      "Approved for sourcing",
+      4,
+      120,
+      30000
+    ],
+    [
+      "HIST-187",
+      "A",
+      "EC-187",
+      "Closed",
+      2,
+      96,
+      18000
+    ],
+    [
+      "HIST-196",
+      "C",
+      "EC-196",
+      "Quality hold",
+      2,
+      104,
+      27000
+    ],
+    [
+      "HIST-201",
+      "B",
+      "EC-201",
+      "Closed",
+      2,
+      100,
+      23000
+    ]
+  ],
+  "supplier_scenario": [
+    [
+      "KEPLER",
+      "COOL-1",
+      "Kepler",
+      18000,
+      130,
+      1,
+      0
+    ],
+    [
+      "LUMEN",
+      "COOL-1",
+      "Lumen",
+      26000,
+      114,
+      1,
+      1
+    ],
+    [
+      "VELA",
+      "COOL-1",
+      "Vela",
+      34000,
+      110,
+      1,
+      0
+    ],
+    [
+      "187-KEPLER",
+      "HIST-187",
+      "Kepler",
+      15400,
+      90,
+      1,
+      0
+    ],
+    [
+      "187-VELA",
+      "HIST-187",
+      "Vela",
+      19900,
+      89,
+      1,
+      0
+    ],
+    [
+      "196-VELA",
+      "HIST-196",
+      "Vela",
+      24800,
+      102,
+      1,
+      0
+    ],
+    [
+      "196-LUMEN",
+      "HIST-196",
+      "Lumen",
+      21900,
+      113,
+      0,
+      1
+    ],
+    [
+      "201-LUMEN",
+      "HIST-201",
+      "Lumen",
+      21600,
+      93,
+      1,
+      0
+    ],
+    [
+      "201-KEPLER",
+      "HIST-201",
+      "Kepler",
+      19000,
+      108,
+      1,
+      0
+    ]
+  ],
+  "cooling_kit": [
+    [
+      "KIT-01",
+      "COOL-1",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-02",
+      "COOL-1",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-03",
+      "COOL-1",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-04",
+      "COOL-1",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-187-1",
+      "HIST-187",
+      "Passed",
+      "Passed",
+      "Released",
+      "Delivered",
+      "Installed",
+      "Passed"
+    ],
+    [
+      "KIT-187-2",
+      "HIST-187",
+      "Passed",
+      "Passed",
+      "Released",
+      "Delivered",
+      "Installed",
+      "Passed"
+    ],
+    [
+      "KIT-196-1",
+      "HIST-196",
+      "Passed",
+      "Passed",
+      "Held",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-196-2",
+      "HIST-196",
+      "Passed",
+      "Failed",
+      "Held",
+      "Pending",
+      "Pending",
+      "Pending"
+    ],
+    [
+      "KIT-201-1",
+      "HIST-201",
+      "Passed",
+      "Passed",
+      "Released",
+      "Delivered",
+      "Installed",
+      "Passed"
+    ],
+    [
+      "KIT-201-2",
+      "HIST-201",
+      "Passed",
+      "Passed",
+      "Released",
+      "Delivered",
+      "Installed",
+      "Passed"
+    ]
+  ],
+  "thermal_notice": [
+    [
+      "TN-101",
+      "PREV",
+      "PREV-AR-01-036",
+      "ER-101",
+      "Critical",
+      "Coolant alarm",
+      "AR-01 coolant exceeds the operating limit",
+      "Coolant temperature rose during sustained high-power running. The driver reduced power to protect the car."
+    ],
+    [
+      "TN-102",
+      "PREV",
+      "PREV-AR-02-044",
+      "ER-101",
+      "Critical",
+      "Coolant alarm",
+      "AR-02 coolant exceeds the operating limit",
+      "The second car also exceeded the coolant limit and recorded reduced power. Compare both traces before attributing the cause."
+    ],
+    [
+      "TN-103",
+      "PREV",
+      null,
+      "DS-A",
+      "Review",
+      "Engineering finding",
+      "Restricted inlet airflow under investigation",
+      "Post-race inspection identifies restricted airflow as a likely contributor. Use the installed baseline for the comparison."
+    ],
+    [
+      "TN-104",
+      "NEXT",
+      null,
+      "DS-B",
+      "Review",
+      "Design evidence",
+      "Revised inlet selected for sourcing",
+      "Design B meets the illustrated thermal target and adds less mass than Design C. Approval is for sourcing."
+    ],
+    [
+      "TN-105",
+      "NEXT",
+      null,
+      "TP-204",
+      "Open",
+      "Physical validation",
+      "Mounting inspection and leak test remain open",
+      "Inspect the revised bracket and perform a leak test for each completed kit before engineering release."
+    ],
+    [
+      "TN-201",
+      "R-229",
+      "R-229-AR-01-017",
+      "ER-229",
+      "Review",
+      "Historical evidence",
+      "Dry-heat baseline excursion",
+      "Historical or test trace peaked at 120.2 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ],
+    [
+      "TN-202",
+      "T-184",
+      "T-184-AR-01-016",
+      "TR-184",
+      "Review",
+      "Historical evidence",
+      "Inspect wet-weather inlet screen",
+      "Historical or test trace peaked at 99.6 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ],
+    [
+      "TN-203",
+      "T-191",
+      "T-191-AR-01-040",
+      "TR-191",
+      "Review",
+      "Historical evidence",
+      "Matched-airflow test comparison",
+      "Historical or test trace peaked at 118.4 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ],
+    [
+      "TN-204",
+      "T-198",
+      "T-198-AR-01-040",
+      "TR-198",
+      "Review",
+      "Historical evidence",
+      "Drafting heat soak and pit recovery",
+      "Historical or test trace peaked at 109.0 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ],
+    [
+      "TN-205",
+      "R-236",
+      "R-236-AR-01-058",
+      "ER-236",
+      "Review",
+      "Historical evidence",
+      "Sprint recovery evidence",
+      "Historical or test trace peaked at 113.5 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ],
+    [
+      "TN-206",
+      "T-203",
+      "T-203-AR-01-060",
+      "TR-203",
+      "Review",
+      "Historical evidence",
+      "Independent hot-track evaluation",
+      "Historical or test trace peaked at 118.6 \u00b0C for AR-01. See the event and engineering report for operating conditions."
+    ]
+  ],
+  "kit_order": [
+    [
+      "KIT-PO-204",
+      "COOL-1",
+      "LUMEN",
+      "Draft sourcing scenario"
+    ],
+    [
+      "KIT-PO-187",
+      "HIST-187",
+      "187-KEPLER",
+      "Delivered"
+    ],
+    [
+      "KIT-PO-196",
+      "HIST-196",
+      "196-VELA",
+      "Quality hold"
+    ],
+    [
+      "KIT-PO-201",
+      "HIST-201",
+      "201-LUMEN",
+      "Delivered"
+    ]
+  ],
+  "kit_order_line": [
+    [
+      "204-P",
+      "KIT-PO-204",
+      "Parts",
+      4,
+      4000
+    ],
+    [
+      "204-S",
+      "KIT-PO-204",
+      "Assembly and test supplies",
+      4,
+      1000
+    ],
+    [
+      "204-L",
+      "KIT-PO-204",
+      "Inspection labor",
+      1,
+      1200
+    ],
+    [
+      "204-T",
+      "KIT-PO-204",
+      "Transport",
+      1,
+      4800
+    ],
+    [
+      "187-H1",
+      "KIT-PO-187",
+      "Parts",
+      2,
+      5900
+    ],
+    [
+      "187-H2",
+      "KIT-PO-187",
+      "Verification labor",
+      1,
+      1400
+    ],
+    [
+      "187-H3",
+      "KIT-PO-187",
+      "Transport",
+      1,
+      2200
+    ],
+    [
+      "196-H1",
+      "KIT-PO-196",
+      "Parts",
+      2,
+      9300
+    ],
+    [
+      "196-H2",
+      "KIT-PO-196",
+      "Verification labor",
+      1,
+      2400
+    ],
+    [
+      "196-H3",
+      "KIT-PO-196",
+      "Transport",
+      1,
+      3800
+    ],
+    [
+      "201-H1",
+      "KIT-PO-201",
+      "Parts",
+      2,
+      7800
+    ],
+    [
+      "201-H2",
+      "KIT-PO-201",
+      "Verification labor",
+      1,
+      2400
+    ],
+    [
+      "201-H3",
+      "KIT-PO-201",
+      "Transport",
+      1,
+      3600
+    ]
+  ],
+  "kit_route_stop": [
+    [
+      "204-1",
+      "KIT-PO-204",
+      "ENG",
+      1,
+      "Parts received and kits assembled",
+      92
+    ],
+    [
+      "204-2",
+      "KIT-PO-204",
+      "QA",
+      2,
+      "Physical checks and release",
+      106
+    ],
+    [
+      "204-3",
+      "KIT-PO-204",
+      "TRACK",
+      3,
+      "Circuit receiving",
+      114
+    ],
+    [
+      "187-1",
+      "KIT-PO-187",
+      "WEST",
+      1,
+      "Assembly complete",
+      62
+    ],
+    [
+      "187-2",
+      "KIT-PO-187",
+      "BENCH",
+      2,
+      "Accepted and released",
+      76
+    ],
+    [
+      "187-3",
+      "KIT-PO-187",
+      "TRACK",
+      3,
+      "Received",
+      90
+    ],
+    [
+      "196-1",
+      "KIT-PO-196",
+      "ENG",
+      1,
+      "Assembly complete",
+      68
+    ],
+    [
+      "196-2",
+      "KIT-PO-196",
+      "BENCH",
+      2,
+      "Held at pressure bench",
+      88
+    ],
+    [
+      "196-3",
+      "KIT-PO-196",
+      "TRACK",
+      3,
+      "Planned receipt; canceled",
+      102
+    ],
+    [
+      "201-1",
+      "KIT-PO-201",
+      "WEST",
+      1,
+      "Pilot kit assembly",
+      58
+    ],
+    [
+      "201-2",
+      "KIT-PO-201",
+      "QA",
+      2,
+      "Accepted and released",
+      74
+    ],
+    [
+      "201-3",
+      "KIT-PO-201",
+      "EAST",
+      3,
+      "Reserve dispatch",
+      87
+    ],
+    [
+      "201-4",
+      "KIT-PO-201",
+      "TRACK",
+      4,
+      "Received",
+      93
+    ]
+  ],
+  "test_session": [
+    [
+      "PREV-AR-01",
+      "PREV",
+      "AR-01",
+      "A",
+      "Canonical completed race",
+      "Heat stress"
+    ],
+    [
+      "PREV-AR-02",
+      "PREV",
+      "AR-02",
+      "A",
+      "Canonical completed race",
+      "Heat stress"
+    ],
+    [
+      "R-221-AR-01",
+      "R-221",
+      "AR-01",
+      "A",
+      "Coastal endurance race",
+      "Coastal wind"
+    ],
+    [
+      "R-221-AR-02",
+      "R-221",
+      "AR-02",
+      "A",
+      "Coastal endurance race",
+      "Coastal wind"
+    ],
+    [
+      "R-229-AR-01",
+      "R-229",
+      "AR-01",
+      "A",
+      "Inland heat race",
+      "Dry heat"
+    ],
+    [
+      "R-229-AR-02",
+      "R-229",
+      "AR-02",
+      "C",
+      "Inland heat race",
+      "Dry heat"
+    ],
+    [
+      "T-184-AR-01",
+      "T-184",
+      "AR-01",
+      "B",
+      "Wet shakedown",
+      "Wet and cool"
+    ],
+    [
+      "T-184-AR-02",
+      "T-184",
+      "AR-02",
+      "B",
+      "Wet shakedown",
+      "Wet and cool"
+    ],
+    [
+      "T-191-AR-01",
+      "T-191",
+      "AR-01",
+      "A",
+      "Hot-air inlet validation",
+      "Bench heat"
+    ],
+    [
+      "T-191-AR-02",
+      "T-191",
+      "AR-02",
+      "B",
+      "Hot-air inlet validation",
+      "Bench heat"
+    ],
+    [
+      "T-198-AR-01",
+      "T-198",
+      "AR-01",
+      "B",
+      "Drafting and pit-cycle test",
+      "Drafting / pit cycle"
+    ],
+    [
+      "T-198-AR-02",
+      "T-198",
+      "AR-02",
+      "C",
+      "Drafting and pit-cycle test",
+      "Drafting / pit cycle"
+    ],
+    [
+      "R-236-AR-01",
+      "R-236",
+      "AR-01",
+      "A",
+      "Highland sprint race",
+      "Dry sprint"
+    ],
+    [
+      "R-236-AR-02",
+      "R-236",
+      "AR-02",
+      "B",
+      "Highland sprint race",
+      "Dry sprint"
+    ],
+    [
+      "T-203-AR-01",
+      "T-203",
+      "AR-01",
+      "B",
+      "Independent hot-track evaluation",
+      "Hot-track holdout"
+    ],
+    [
+      "T-203-AR-02",
+      "T-203",
+      "AR-02",
+      "C",
+      "Independent hot-track evaluation",
+      "Hot-track holdout"
+    ]
+  ],
+  "requirement_source": [
+    [
+      "MT-204",
+      "QA-52"
+    ],
+    [
+      "CLR-C",
+      "DS-C"
+    ],
+    [
+      "LT-204",
+      "QA-44"
+    ],
+    [
+      "BENCH-44",
+      "TP-204"
+    ],
+    [
+      "BRK-B",
+      "QA-52"
+    ],
+    [
+      "BRK-B",
+      "DRW-12"
+    ],
+    [
+      "SCREEN-A",
+      "DS-A"
+    ],
+    [
+      "STG-09",
+      "EC-201"
+    ],
+    [
+      "MT-A",
+      "QA-52"
+    ]
+  ],
+  "kit_inspection": [
+    [
+      "I-187-1-M",
+      "KIT-187-1",
+      "Mounting inspection",
+      "Passed",
+      19.900000000000002,
+      "Nm",
+      "MAYA"
+    ],
+    [
+      "I-187-1-L",
+      "KIT-187-1",
+      "Leak test",
+      "Passed",
+      0.8,
+      "kPa/min",
+      "MAYA"
+    ],
+    [
+      "I-187-2-M",
+      "KIT-187-2",
+      "Mounting inspection",
+      "Passed",
+      20.0,
+      "Nm",
+      "MAYA"
+    ],
+    [
+      "I-187-2-L",
+      "KIT-187-2",
+      "Leak test",
+      "Passed",
+      1.0,
+      "kPa/min",
+      "MAYA"
+    ],
+    [
+      "I-196-1-M",
+      "KIT-196-1",
+      "Mounting inspection",
+      "Passed",
+      19.900000000000002,
+      "Nm",
+      "THEO"
+    ],
+    [
+      "I-196-1-L",
+      "KIT-196-1",
+      "Leak test",
+      "Passed",
+      0.8,
+      "kPa/min",
+      "THEO"
+    ],
+    [
+      "I-196-2-M",
+      "KIT-196-2",
+      "Mounting inspection",
+      "Passed",
+      20.0,
+      "Nm",
+      "THEO"
+    ],
+    [
+      "I-196-2-L",
+      "KIT-196-2",
+      "Leak test",
+      "Failed",
+      3.4,
+      "kPa/min",
+      "THEO"
+    ],
+    [
+      "I-201-1-M",
+      "KIT-201-1",
+      "Mounting inspection",
+      "Passed",
+      19.900000000000002,
+      "Nm",
+      "THEO"
+    ],
+    [
+      "I-201-1-L",
+      "KIT-201-1",
+      "Leak test",
+      "Passed",
+      0.8,
+      "kPa/min",
+      "THEO"
+    ],
+    [
+      "I-201-2-M",
+      "KIT-201-2",
+      "Mounting inspection",
+      "Passed",
+      20.0,
+      "Nm",
+      "THEO"
+    ],
+    [
+      "I-201-2-L",
+      "KIT-201-2",
+      "Leak test",
+      "Passed",
+      1.0,
+      "kPa/min",
+      "THEO"
+    ],
+    [
+      "I-204-1-L",
+      "KIT-01",
+      "Leak test",
+      "Pending",
+      null,
+      "kPa/min",
+      null
+    ],
+    [
+      "I-204-1-M",
+      "KIT-01",
+      "Mounting inspection",
+      "Pending",
+      null,
+      "Nm",
+      null
+    ],
+    [
+      "I-204-2-L",
+      "KIT-02",
+      "Leak test",
+      "Pending",
+      null,
+      "kPa/min",
+      null
+    ],
+    [
+      "I-204-2-M",
+      "KIT-02",
+      "Mounting inspection",
+      "Pending",
+      null,
+      "Nm",
+      null
+    ],
+    [
+      "I-204-3-L",
+      "KIT-03",
+      "Leak test",
+      "Pending",
+      null,
+      "kPa/min",
+      null
+    ],
+    [
+      "I-204-3-M",
+      "KIT-03",
+      "Mounting inspection",
+      "Pending",
+      null,
+      "Nm",
+      null
+    ],
+    [
+      "I-204-4-L",
+      "KIT-04",
+      "Leak test",
+      "Pending",
+      null,
+      "kPa/min",
+      null
+    ],
+    [
+      "I-204-4-M",
+      "KIT-04",
+      "Mounting inspection",
+      "Pending",
+      null,
+      "Nm",
+      null
+    ]
+  ],
+  "staffing_assignment": [
+    [
+      "SH-187",
+      "HIST-187",
+      "MAYA",
+      "Pressure bench and mounting",
+      "Approved"
+    ],
+    [
+      "SH-196",
+      "HIST-196",
+      "THEO",
+      "Pressure bench and mounting",
+      "Approved"
+    ],
+    [
+      "SH-201",
+      "HIST-201",
+      "THEO",
+      "Pressure bench and mounting",
+      "Approved"
+    ],
+    [
+      "SH-204",
+      "COOL-1",
+      "MAYA",
+      "Additional inspection shift",
+      "Pending manager approval"
+    ],
+    [
+      "COVER-204",
+      "COOL-1",
+      "THEO",
+      "Qualified cover",
+      "Available"
+    ],
+    [
+      "CHK-204",
+      "COOL-1",
+      "ROWAN",
+      "Assembly-only candidate",
+      "Ineligible"
+    ]
+  ],
+  "approval_event": [
+    [
+      "APR-187",
+      "HIST-187",
+      "KIT-PO-187",
+      "Engineering release",
+      "Approved",
+      "MAYA",
+      76
+    ],
+    [
+      "APR-196",
+      "HIST-196",
+      "KIT-PO-196",
+      "Engineering release",
+      "Held",
+      "THEO",
+      88
+    ],
+    [
+      "APR-201",
+      "HIST-201",
+      "KIT-PO-201",
+      "Engineering release",
+      "Approved",
+      "THEO",
+      74
+    ],
+    [
+      "APR-204-STAFF",
+      "COOL-1",
+      "KIT-PO-204",
+      "Additional staffing",
+      "Pending",
+      "MAYA",
+      null
+    ],
+    [
+      "APR-204-REL",
+      "COOL-1",
+      "KIT-PO-204",
+      "Engineering release",
+      "Pending",
+      null,
+      null
+    ]
+  ],
+  "workshop_staff": [
+    [
+      "MAYA",
+      "Maya",
+      "Mounting, pressure bench",
+      "Eligible"
+    ],
+    [
+      "THEO",
+      "Theo",
+      "Mounting, pressure bench",
+      "Eligible"
+    ],
+    [
+      "ROWAN",
+      "Rowan",
+      "Assembly only",
+      "Ineligible"
+    ]
+  ],
+  "cooling_drawing": [
+    [
+      "A-MAIN",
+      "A",
+      "Original assembly",
+      "Assembly",
+      "/designs/a.png"
+    ],
+    [
+      "B-MAIN",
+      "B",
+      "Original assembly",
+      "Assembly",
+      "/designs/b.png"
+    ],
+    [
+      "C-MAIN",
+      "C",
+      "Original assembly",
+      "Assembly",
+      "/designs/c.png"
+    ],
+    [
+      "A-SECTION",
+      "A",
+      "Narrow baseline duct section",
+      "Section",
+      "/designs/a-section.png"
+    ],
+    [
+      "A-MOUNT",
+      "A",
+      "Baseline mounting bar",
+      "Component",
+      "/designs/a-mount.png"
+    ],
+    [
+      "B-R1",
+      "B",
+      "Revised inlet first issue",
+      "Revision",
+      "/designs/b-r1.png"
+    ],
+    [
+      "B-R2",
+      "B",
+      "Revised inlet with revised mounts",
+      "Revision",
+      "/designs/b-r2.png"
+    ],
+    [
+      "B-SIDE",
+      "B",
+      "Side projection of the revised inlet",
+      "Alternate view",
+      "/designs/b-side.png"
+    ],
+    [
+      "B-BRACKET",
+      "B",
+      "Two-ear bracket",
+      "Component",
+      "/designs/b-bracket.png"
+    ],
+    [
+      "C-SECTION",
+      "C",
+      "Stacked channels and wide exchanger",
+      "Section",
+      "/designs/c-section.png"
+    ],
+    [
+      "C-SIDE",
+      "C",
+      "High-capacity installation side",
+      "Alternate view",
+      "/designs/c-side.png"
+    ],
+    [
+      "C-CORE",
+      "C",
+      "Finned high-capacity exchanger",
+      "Component",
+      "/designs/c-core.png"
+    ]
+  ],
+  "supplier_history": [
+    [
+      "SHIP-196-01",
+      "196-VELA",
+      105,
+      "Carrier rebooked after bench hold",
+      "2025-04-12 08:00:00"
+    ],
+    [
+      "SHIP-196-02",
+      "196-VELA",
+      110,
+      "Pressure test failed; release and dispatch blocked",
+      "2025-04-12 11:30:00"
+    ],
+    [
+      "SHIP-201-01",
+      "201-LUMEN",
+      95,
+      "Reserve staging booked",
+      "2025-04-19 08:00:00"
+    ],
+    [
+      "SHIP-201-02",
+      "201-LUMEN",
+      93,
+      "Carrier confirmed expedited circuit slot",
+      "2025-04-19 12:30:00"
+    ]
+  ],
+  "kit_route_option": [
+    [
+      "R204-PRIMARY",
+      "COOL-1",
+      "Engineering via QA",
+      "ENG",
+      "QA",
+      "TRACK",
+      114,
+      4,
+      "Planned Lumen route"
+    ],
+    [
+      "R204-WEST",
+      "COOL-1",
+      "West reserve via north validation",
+      "WEST",
+      "BENCH",
+      "TRACK",
+      118,
+      5,
+      "Contingency; confirm bench slot"
+    ],
+    [
+      "R204-EAST",
+      "COOL-1",
+      "East staging via QA",
+      "EAST",
+      "QA",
+      "TRACK",
+      112,
+      1,
+      "Insufficient free kits"
+    ],
+    [
+      "R204-SOUTH",
+      "COOL-1",
+      "South depot via QA",
+      "DEPOT",
+      "QA",
+      "TRACK",
+      123,
+      4,
+      "Arrival past circuit deadline"
+    ]
+  ]
+}

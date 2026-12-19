@@ -1,0 +1,13 @@
+CREATE TABLE aiel3_kits (kit_id VARCHAR2(40) PRIMARY KEY, design_id VARCHAR2(8), install_ref VARCHAR2(40));
+CREATE TABLE aiel3_results (kit_id VARCHAR2(40), check_name VARCHAR2(40), result_id VARCHAR2(40), status VARCHAR2(8), PRIMARY KEY(kit_id,check_name));
+INSERT INTO aiel3_kits VALUES ('KIT-B-01','B','INSTALL-01');
+INSERT INTO aiel3_kits VALUES ('KIT-B-02','B','INSTALL-02');
+INSERT INTO aiel3_kits VALUES ('KIT-B-03','B','INSTALL-03');
+INSERT INTO aiel3_kits VALUES ('KIT-B-04','B','INSTALL-04');
+INSERT INTO aiel3_results VALUES ('KIT-B-01','Mounting inspection','INS-01','PASS');
+INSERT INTO aiel3_results VALUES ('KIT-B-01','Leak test','LEAK-01','PASS');
+INSERT INTO aiel3_results VALUES ('KIT-B-02','Leak test','LEAK-02','PASS');
+INSERT INTO aiel3_results VALUES ('KIT-B-03','Mounting inspection','INS-03','PASS');
+INSERT INTO aiel3_results VALUES ('KIT-B-04','Mounting inspection','INS-04','PASS');
+INSERT INTO aiel3_results VALUES ('KIT-B-04','Leak test','LEAK-04','FAIL');
+COMMIT;
