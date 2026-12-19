@@ -30,6 +30,8 @@ Estimated Time: 10 minutes
 
 Add approximate geographic context in **Incident Map**.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026

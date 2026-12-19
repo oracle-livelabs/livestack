@@ -143,7 +143,7 @@ Create and verify the margin-enriched product view:
   
   The `MARGIN_AMOUNT` column is available.
 
-  ![Table AI Assist](images/task-6-view.png)
+  ![Table AI Assist](images/task-7-view.png)
   
 
 This completes the Catalog workflow: find a product table, understand it, add a business column in a view, and make the result available in Catalog.

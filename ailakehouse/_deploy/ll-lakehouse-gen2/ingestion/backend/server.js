@@ -10,6 +10,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const path = require('path');
 const db = require('./config/database');
+const { serveFrontendAssets } = require('./lib/frontendAssets');
 const { scheduleOsaStreamingDeploymentSetup } = require('./lib/osaStreamingSetup');
 const { scheduleCustomerCdcSetup } = require('./lib/customerCdcSetup');
 
@@ -125,7 +126,7 @@ app.use('/api', (req, res) => {
 // ── Serve Frontend (Production) ────────────────────────────
 if (process.env.NODE_ENV === 'production') {
   app.use('/logos', express.static(path.join(__dirname, '../logos')));
-  app.use(express.static(path.join(__dirname, '../frontend/dist')));
+  app.use(serveFrontendAssets(path.join(__dirname, '../frontend/dist')));
   app.get('*', (req, res) => {
     if (!req.path.startsWith('/api')) {
       res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));

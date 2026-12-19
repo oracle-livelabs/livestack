@@ -20,12 +20,6 @@ function publicHost(req) {
   return host.includes(':') && !host.startsWith('[') ? `[${host}]` : host;
 }
 
-function sourcePort(loadBalancerPortName, loadBalancerDefault, directPortName, directDefault) {
-  return cleanText(process.env.SOURCE_PUBLIC_HOST)
-    ? port(loadBalancerPortName, loadBalancerDefault)
-    : port(directPortName, directDefault);
-}
-
 function sourcePassword() {
   return cleanText(process.env.DBPASSWORD)
     || cleanText(process.env.ADB_ADMIN_PASSWORD)
@@ -42,7 +36,7 @@ router.get('/', (req, res) => {
       id: 'loyalty-mysql',
       name: 'Loyalty MySQL source',
       engine: 'MySQL',
-      connectionString: `mysql://${host}:${sourcePort('LOYALTY_MYSQL_CATALOG_PORT', 3306, 'LOYALTY_MYSQL_PORT', 8503)}/${loyaltyDatabase}`,
+      connectionString: `mysql://${host}:${port('LOYALTY_MYSQL_PORT', 8503)}/${loyaltyDatabase}`,
       username: cleanText(process.env.LOYALTY_MYSQL_USER) || DEFAULT_USERNAME,
       password,
     },
@@ -52,4 +46,4 @@ router.get('/', (req, res) => {
 });
 
 module.exports = router;
-module.exports._private = { cleanText, port, publicHost, sourcePort, sourcePassword };
+module.exports._private = { cleanText, port, publicHost, sourcePassword };

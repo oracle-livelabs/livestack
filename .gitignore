@@ -12,3 +12,30 @@ sample-workshop/workshops/.DS_Store
 /ailakehouse/_deploy/auto_build/terraform/03-automation/.terraform
 *.tfvars
 ailakehouse/_deploy/ll-lakehouse-gen2/.par
+
+# macOS metadata
+.AppleDouble
+.LSOverride
+._*
+
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Editor files and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs and generated development artifacts
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.terraform/

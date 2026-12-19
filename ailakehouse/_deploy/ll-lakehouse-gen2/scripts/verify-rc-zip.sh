@@ -345,6 +345,7 @@ require_text "ingestion/db/data/create_user_pg.sql" 'GRANT CREATE DATABASE LINK 
 require_text "ingestion/frontend/src/pages/DataSources.jsx" "Data Catalog"
 require_text "ingestion/frontend/src/pages/DataSources.jsx" "Open Data Studio"
 require_text "ingestion/backend/routes/dataSources.js" 'mysql://${host}'
+require_text "ingestion/backend/routes/dataSources.js" "port('LOYALTY_MYSQL_PORT', 8503)"
 reject_text "ingestion/backend/routes/dataSources.js" 'postgresql://${host}'
 reject_text "ingestion/backend/routes/dataSources.js" 'mongodb://${host}'
 reject_text "ingestion/backend/routes/dataSources.js" 'oracle://${host}'
