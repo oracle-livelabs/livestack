@@ -17,6 +17,9 @@ Estimated Time: 8 minutes
 ## Task 1: Open Part 2
 
 1. In the app's left navigation, select **Workshop & Guides**.
+
+    ![Workshop & Guides page listing the companion guides](../images/workshop-guides-library.png)
+
 2. Choose **Part 2 — Data Room**. Read its preparation notes and locate its sample-download instruction. The Data Room ZIP Loader also exposes **Download sample ZIP** in builds where the guide points there.
 3. Download the sample package to a clearly named local folder. Keep the original download intact.
 

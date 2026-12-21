@@ -16,8 +16,11 @@ Estimated Time: 12 minutes
 
 ## Task 1: Select the watch
 
-1. Select **Incident Pattern Signals**. Under **Watched Crime Patterns**, choose the active city's payment-document watch. The verified Perth label was **Art-market payment document trail**; an instructor-prepared Adelaide profile may use **Payment-Document Anomaly Chain**. Wait for the source trail to finish loading.
-2. Read the selected watch's source-context panel. Record the actual linked-incident count, contextual-post count and case reference shown in this session.
+1. Select **Incident Pattern Signals**. Under **Watched Crime Patterns**, choose **Payment-Document Anomaly Chain** if it is available in the active Adelaide profile. Wait for the source trail to finish loading.
+2. Read **SCENARIO READY · AUTHORISED RECORDS + CONTEXTUAL SIGNALS**. Record the actual linked-incident count, contextual-post count and case reference shown in this session.
+
+    ![Payment-Document Anomaly Chain watch with its scenario summary](../images/scene-3-payment-document-watch.png)
+
 3. Explain that the watch identifies records to inspect. Simulated public posts are unverified context, not an incident report or corroboration.
 
 ## Task 2: Explore result relationships

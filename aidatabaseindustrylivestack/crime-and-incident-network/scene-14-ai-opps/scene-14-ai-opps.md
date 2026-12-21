@@ -16,13 +16,16 @@ Estimated Time: 6 minutes
 ## Task 1: Read the activity view
 
 1. Select **AI Opps**. Review activity filters, application areas, usage summary and token-coverage explanation.
+
+    ![AI Opps usage and traceability summary; figures shown are examples](../images/scene-14-ai-opps.png)
+
 2. Filter for any native Select AI question from Scene 10 and native agent action from Scene 11 that actually completed. Note the action, time, provider and reported tokens when those fields are present.
 3. Contrast those entries with the guided SQL and handler routes. A reviewed query can be useful without invoking an LLM; an empty AI activity list does not mean the guided exercise failed.
 4. Explain why native invocation tokens may be unavailable even when another usage measure is shown. Do not infer a missing count.
 
 ## Finish
 
-Summarise one original source record, one computed comparison, one recorded link and one AI draft or action. State the active city, signed-in scope and any optional exercise that was unavailable in this session.
+Summarise one original source record, one computed comparison, one recorded link and one AI draft or action. State the active Adelaide profile, signed-in scope and any optional exercise that was unavailable in this session.
 
 ## Credits and Build Notes
 
