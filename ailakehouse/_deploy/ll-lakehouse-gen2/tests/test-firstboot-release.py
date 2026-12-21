@@ -66,6 +66,22 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(firstboot.release_url(), 'https://objectstorage.us-ashburn-1.oraclecloud.com/o/r.zip')
             metadata.assert_called_once_with('release_zip_url')
 
+    def test_metadata_accepts_dedicated_object_storage_endpoint_hosts(self):
+        urls = (
+            'https://objectstorage.us-ashburn-1.oci.customer-oci.com/p/example/n/example/b/hosted-files/o/peakgear-host.zip',
+            'https://example.objectstorage.us-ashburn-1.oci.customer-oci.com/p/example/n/example/b/hosted-files/o/peakgear-host.zip',
+        )
+        for url in urls:
+            with self.subTest(url=url), patch.object(firstboot, 'metadata_value', return_value=url) as metadata:
+                self.assertEqual(firstboot.release_url(), url)
+                metadata.assert_called_once_with('release_zip_url')
+
+    def test_metadata_rejects_non_object_storage_host(self):
+        url = 'https://objectstorage.us-ashburn-1.example.com/o/r.zip'
+        with patch.object(firstboot, 'metadata_value', return_value=url):
+            with self.assertRaises(RuntimeError):
+                firstboot.release_url()
+
 
 if __name__ == '__main__':
     unittest.main()

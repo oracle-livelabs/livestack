@@ -2,6 +2,7 @@
 """Install the host payload before enabling PeakGear user services."""
 
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
@@ -69,11 +70,15 @@ def metadata_value(key):
 
 def release_url():
     url = metadata_value('release_zip_url')
-    host = urlsplit(url).hostname or ''
-    if urlsplit(url).scheme != 'https' or not (
-        host.startswith('objectstorage.') and
-        (host.endswith('.oraclecloud.com') or host.endswith('.oci.customer-oci.com'))
-    ):
+    parts = urlsplit(url)
+    host = parts.hostname or ''
+    public_endpoint = re.fullmatch(
+        r'objectstorage\.[a-z0-9-]+\.oraclecloud\.com', host)
+    dedicated_endpoint = re.fullmatch(
+        r'(?:[a-z0-9-]+\.)?objectstorage\.[a-z0-9-]+\.oci\.customer-oci\.com',
+        host,
+    )
+    if parts.scheme != 'https' or not (public_endpoint or dedicated_endpoint):
         raise RuntimeError('Release URL must be an HTTPS OCI Object Storage URL')
     return url
 
