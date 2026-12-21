@@ -2,11 +2,15 @@
 
 ## Introduction
 
-Follow a synthetic payment-document comparison in the active city profile. Start with the signed-in scope, examine a watch and its source records, compare search and graph views, and finish with the two Ask and agent routes plus the Data Room pipeline. The 2 November deployment check used Perth; an instructor can prepare another city before the session.
+Follow a synthetic payment-document comparison in the Adelaide V3 training profile. Start with the signed-in scope, examine a watch and its source records, compare search and graph views, and finish with the two Ask and agent routes plus the Data Room pipeline.
 
-Estimated Workshop Time: 133 minutes (about 2 hours 15 minutes), excluding optional OCI deployment.
+Estimated Workshop Time: 140 minutes (2 hours 20 minutes), excluding optional OCI deployment.
 
 ![Conceptual IncidentData learning journey](../images/incidentdata-overview.png)
+
+![IncidentData LiveStack welcome page with Adelaide active](../images/introduction-welcome.png)
+
+Franco’s screenshots show the Adelaide V3 demo. If a screenshot shows a **Demo user** menu, use the separate LiveLabs logins instead. Counts and prepared results can differ by account, filters, and batch state.
 
 ### Objectives
 

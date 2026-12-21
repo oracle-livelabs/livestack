@@ -16,8 +16,11 @@ Estimated Time: 8 minutes
 ## Task 1: Compare search methods
 
 1. Select **Incident Explorer** and allow records and filter lists to load.
+
+    ![Incident Explorer search and results for Adelaide](../images/scene-8-incident-explorer.png)
+
 2. Try **GENERIC INCIDENT SEARCH** with a phrase or the incident reference recorded in Scene 3. Move focus away from the field if needed, then wait for the result count to update.
-3. Clear that search. Compare category, suburb, patrol area, status and other available filters one at a time. Record which controls narrow the result set in your active city and account scope.
+3. Clear that search. Compare category, suburb, patrol area, status and other available filters one at a time. Record which controls narrow the result set in your Adelaide session and signed-in scope.
 
 ## Task 2: Read one result in detail
 

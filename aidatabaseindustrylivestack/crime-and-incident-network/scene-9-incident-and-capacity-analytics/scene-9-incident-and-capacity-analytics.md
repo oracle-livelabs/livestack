@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Place individual reports from the active city in descriptive historical context. Relative-time panels depend on the stored incident dates.
+Place individual Adelaide reports in descriptive historical context. Relative-time panels depend on the stored incident dates.
 
 Estimated Time: 6 minutes
 
@@ -16,6 +16,9 @@ Estimated Time: 6 minutes
 ## Task 1: Explore the panels
 
 1. Select **Incident and Capacity Analytics**. Start with **Incident Demand**.
+
+    ![Incident and Capacity Analytics panels for Adelaide](../images/scene-9-analytics.png)
+
 2. Inspect **Area Workload**, **Volume Trend**, **Vector Groups** and **Case Context** if populated. Record the date window and active persona alongside any figures you present.
 3. If a recent-period result is empty, compare the window with the dates in the active profile before interpreting it. **Vector Groups** currently groups recorded method/pattern labels through SQL; do not describe those groups as semantic vector clusters.
 
