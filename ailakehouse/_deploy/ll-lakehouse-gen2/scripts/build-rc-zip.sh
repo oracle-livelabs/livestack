@@ -54,6 +54,7 @@ zip -qr "${TMP_ZIP}" . \
   -x './.operator-shared/*' \
   -x './**/.operator-shared/*' \
   -x './ingestion/.demo-setup/*' \
+  -x './ingestion/ggsa/*.zip' \
   -x './.env*' \
   -x './**/.env*' \
   -x './Wallet_*.zip' \

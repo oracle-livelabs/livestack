@@ -79,7 +79,10 @@ chmod 600 .env.kev
 Edit `.env.kev` and check these build inputs:
 
 - `BUILD_ARCHIVE_URL`: a working read URL for `peakgear-release.zip`.
-- `GGSA_OSA_ARCHIVE_URL`: a working read URL for the GGSA/OSA installer ZIP.
+- `GGSA_OSA_ARCHIVE_URL`: a read URL for the separate Oracle installer
+  `p40171565_263000_Linux-x86-64.zip` (GGSA 26.3.0.0.0). The installer
+  verifies the ZIP against the pinned SHA-256 before building GGSA. See
+  [Oracle installer download details](ingestion/osa-installer/OSA_INSTALLER_DOWNLOAD.txt).
 - `GRAVITINO_ICEBERG_REST_SERVER_ARCHIVE_URL`: a working read URL or an absolute
   path to the archive on the build VM.
 - `CON_USER` and `CON_TOK`: valid Oracle Container Registry credentials for
