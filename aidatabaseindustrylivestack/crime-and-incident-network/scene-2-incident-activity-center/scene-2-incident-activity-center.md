@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Begin with descriptive activity in the active city before following one lead. Counts depend on the profile, signed-in scope, record dates and filters.
+Begin with descriptive Adelaide activity before following one lead. Counts depend on the profile, signed-in scope, record dates and filters.
 
 Estimated Time: 6 minutes
 
@@ -15,8 +15,11 @@ Estimated Time: 6 minutes
 
 ## Task 1: Read the cards
 
-1. Select **Incident Activity Center** with **Statewide administrator** selected. Record **Authorised incidents**, **Open records**, **Watched crime patterns**, **Community signals** and **Area coverage**.
-2. Read the areas actually returned by your city profile. If a short relative-time chart is empty, inspect its date window against the stored record dates before drawing a conclusion.
+1. As **Statewide administrator**, select **Incident Activity Center**. Record **Authorised incidents**, **Open records**, **Watched crime patterns**, **Community signals** and **Area coverage**.
+
+    ![Incident Activity Center overview for Adelaide V3](../images/scene-2-activity-center.png)
+
+2. Compare Adelaide Central, Northern & Western Adelaide, and Southern & Eastern Adelaide where they appear in your scope. If a short relative-time chart is empty, inspect its date window against the stored record dates before drawing a conclusion.
 3. Resource Manager scope is fixed by the account, so do not try to change the disabled selector. Optional: compare an instructor-assigned regional account in a separate browser profile or private session, then return to the original operator session. A second tab may reuse the operator login. Skip this comparison if no participant account was assigned. Only a local demo with an enabled selector uses in-page persona switching.
 
 ## Task 2: Explain the measures
@@ -28,6 +31,8 @@ Estimated Time: 6 minutes
 
 Use **Incident Pattern Signals** to move from the overall view to the payment-document watch.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026

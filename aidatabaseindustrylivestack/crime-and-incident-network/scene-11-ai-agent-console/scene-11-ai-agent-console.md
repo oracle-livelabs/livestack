@@ -19,6 +19,9 @@ Estimated Time: 10 minutes
 **Animated pause:** [Two ways to run an agent](../powtoons/index.html?story=agents).
 
 1. Select **AI Agent Console**. Review the Signals, Requests and Logistics cards and their available guided tools.
+
+    ![AI Agent Console specialist cards](../images/scene-11-agent-console.png)
+
 2. In the lower **Run agent** area, choose a prepared guided workflow. Inspect its reviewed, scoped query/result and any saved action in **Recent agent actions**.
 3. Explain the handler-wired route as a controlled way to package database work. The exact PL/SQL handler implementation should be confirmed from the deployed build before presenting code-level detail; a guided answer alone does not prove an LLM call.
 
@@ -32,6 +35,8 @@ Estimated Time: 10 minutes
 
 Move to the separate synthetic-document pipeline in **Data Room**.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026

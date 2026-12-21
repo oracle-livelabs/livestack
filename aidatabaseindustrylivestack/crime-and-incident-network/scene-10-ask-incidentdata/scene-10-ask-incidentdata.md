@@ -19,6 +19,9 @@ Estimated Time: 10 minutes
 **Animated pause:** [Two ways to ask](../powtoons/index.html?story=ask).
 
 1. In the lower **Ask** area, choose a displayed guided question. Select **Show SQL** before running it where that response mode is available.
+
+    ![Ask IncidentData page with the guided Ask area](../images/scene-10-ask-incidentdata.png)
+
 2. Read the reviewed SQL template, active scope, date conditions and returned row count. Use **Run query** or **Explain answer** to compare output modes.
 3. Explain why a handler-wired, read-only query can be efficient and predictable. It maps the question to approved SQL; it is not evidence that an LLM generated the query.
 
@@ -32,6 +35,8 @@ Estimated Time: 10 minutes
 
 Compare guided and native agent execution in **AI Agent Console**.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026

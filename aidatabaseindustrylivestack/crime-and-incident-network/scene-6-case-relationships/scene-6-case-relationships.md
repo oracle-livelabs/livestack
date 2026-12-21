@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Use a payment-document case that exists in the active city and signed-in scope. Compare the graph presentations while keeping the same case and underlying sources in view.
+Use a payment-document case that exists in the active Adelaide profile and signed-in scope. Compare the graph presentations while keeping the same case and underlying sources in view.
 
 Estimated Time: 10 minutes
 
@@ -16,6 +16,11 @@ Estimated Time: 10 minutes
 ## Task 1: Select a case and source
 
 1. Select **Case Relationships** and choose the case referenced by the payment-document watch. Record its actual reference before presenting the graph.
+
+    ![Case Relationships graph for the after-hours property case](../images/scene-6-case-relationships.png)
+
+    This screenshot shows the layout for a different case. Use the case from your payment-document watch for this exercise.
+
 2. Read the case summary and node/link counts. Open a connected incident or detail card and identify the original record behind one link.
 
 ## Task 2: Compare graph views
@@ -30,6 +35,8 @@ Estimated Time: 10 minutes
 
 Add approximate geographic context in **Incident Map**.
 
-## Acknowledgements
+## Credits and Build Notes
 
-Content: IncidentData LiveStack contributors. Deployment instructions: LiveLabs team, November 2026.
+- Author: Franco Ucci
+- Contributors: Matt Kowalik, Kevin Lazarz, Teodor Lavric
+- Last Updated: December 2026
