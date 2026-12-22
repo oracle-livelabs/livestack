@@ -13,6 +13,7 @@ Keep detailed procedure steps in those files; update this note only when a durab
 
 - Build both deployment ZIPs from one staged source snapshot with `scripts/build-rc-zip.sh`. It verifies the full image-build archive and the `init/` plus `ingestion/` host ZIP. Upload the resulting ZIPs manually to `peakgear/ai-lh-data/`.
 - Keep environment files, ADB wallet files, OCI credentials, generated keys, and transient runtime state out of release archives and captured images.
+- Keep the Oracle GGSA installer separate from both deployment ZIPs. `inst.sh` verifies its pinned SHA-256 before the GGSA container build.
 - Stop the user services and complete the cleanup preflight with `/home/opc/prepare-custom-image.sh` before capturing a custom image. The cleanup flow preserves required offline artifacts and aborts before deletion when its preflight fails.
 - The release archive excludes `.operator/` and `.operator-shared/`; `scripts/verify-rc-zip.sh` rejects either partition if it appears in the archive.
 - The copied Oracle JET runtime under `ingestion/frontend/public/jet/libs/oj/20.0.2/` is generated from locked frontend npm dependencies. Keep it out of source and release ZIPs; the frontend prebuild recreates it from dependencies cached in the image.

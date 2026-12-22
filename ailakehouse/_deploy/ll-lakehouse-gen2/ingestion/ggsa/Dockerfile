@@ -1,11 +1,11 @@
 # Apache Kafka 4.2.2 linux/amd64 fixes CVE-2026-111108 and CVE-2026-111115.
 FROM docker.io/apache/kafka@sha256:daa39dc85acd37b148fad74d6b22b60fa5f7fa05048a5c8aa3b654140c63dd58 AS kafka-runtime
-FROM docker.io/apache/spark@sha256:989054f2e005c50d4a2f78bd054b0a32de8ee7619a5658e5f4280c61241c9f6d AS spark-runtime
+FROM docker.io/apache/spark@sha256:786b96ed0058a0f1411475b218105f556ae4dabb2849c8dd23f4a701e94dd2ca AS spark-runtime
 FROM oraclelinux:8
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-ARG OSA_ARCHIVE=V1054826-01.zip
+ARG OSA_ARCHIVE=p40171565_263000_Linux-x86-64.zip
 ARG MYSQL80_REPO_RPM=https://repo.mysql.com/mysql80-community-release-el8.rpm
 
 ENV LANG=C.UTF-8 \
@@ -86,7 +86,7 @@ RUN test -x /u01/kafka/bin/kafka-server-start.sh \
 COPY ${OSA_ARCHIVE} /tmp/osa.zip
 
 RUN unzip -q /tmp/osa.zip -d /u01 \
- && mv /u01/OSA-26.1.0.0.0 /u01/osa \
+ && mv /u01/OSA-26.3.0.0.0 /u01/osa \
  && rm -f /tmp/osa.zip \
  && chmod +x /u01/osa/osa-base/bin/*.sh \
  && mkdir -p \
