@@ -249,19 +249,32 @@ chmod 600 "${AIHUB_IMAGE_DEFAULT_TMP}"
 mv -f "${AIHUB_IMAGE_DEFAULT_TMP}" "${AIHUB_IMAGE_DEFAULT_FILE}"
 unset AIHUB_IMAGE_DEFAULT AIHUB_IMAGE_DEFAULT_FILE AIHUB_IMAGE_DEFAULT_TMP
 
-OSA_ARCHIVE_NAME="${GGSA_OSA_ARCHIVE:-V1054826-01.zip}"
+OSA_ARCHIVE_NAME="${GGSA_OSA_ARCHIVE:-p40171565_263000_Linux-x86-64.zip}"
+OSA_ARCHIVE_SHA256="86a233f17142d76e72f7c3e63ec907bee759e0debbda1eb7ec747392a239b0ae"
 OSA_ARCHIVE_URL="${GGSA_OSA_ARCHIVE_URL}"
 OSA_ARCHIVE_DIR="/home/opc/ingestion/ggsa"
 OSA_ARCHIVE_PATH="${OSA_ARCHIVE_DIR}/${OSA_ARCHIVE_NAME}"
-OSA_ARCHIVE_TMP="/tmp/${OSA_ARCHIVE_NAME}.$$"
 
 progress 10 "Preparing GoldenGate installer"
 mkdir -p "${OSA_ARCHIVE_DIR}"
-if [ ! -s "${OSA_ARCHIVE_PATH}" ]; then
-  curl --fail --silent --show-error --output "${OSA_ARCHIVE_TMP}" "${OSA_ARCHIVE_URL}" \
-    && mv "${OSA_ARCHIVE_TMP}" "${OSA_ARCHIVE_PATH}" \
-    && chmod 644 "${OSA_ARCHIVE_PATH}" \
-    || { rm -f "${OSA_ARCHIVE_TMP}"; echo "Failed to download OSA installer archive."; exit 1; }
+verify_osa_archive() {
+  printf '%s  %s\n' "${OSA_ARCHIVE_SHA256}" "$1" | sha256sum --check --status
+}
+
+if [[ ! -s "${OSA_ARCHIVE_PATH}" ]] || ! verify_osa_archive "${OSA_ARCHIVE_PATH}"; then
+  OSA_ARCHIVE_TMP="$(mktemp "${OSA_ARCHIVE_DIR}/.osa-download.XXXXXX")"
+  if ! curl --fail --silent --show-error --output "${OSA_ARCHIVE_TMP}" "${OSA_ARCHIVE_URL}"; then
+    rm -f "${OSA_ARCHIVE_TMP}"
+    echo "Failed to download OSA installer archive." >&2
+    exit 1
+  fi
+  if ! verify_osa_archive "${OSA_ARCHIVE_TMP}"; then
+    rm -f "${OSA_ARCHIVE_TMP}"
+    echo "GoldenGate installer SHA-256 mismatch. GGSA_OSA_ARCHIVE_URL must point to Oracle patch 40171565 for Linux x86-64." >&2
+    exit 1
+  fi
+  chmod 644 "${OSA_ARCHIVE_TMP}"
+  mv -f "${OSA_ARCHIVE_TMP}" "${OSA_ARCHIVE_PATH}"
 fi
 
 GRAVITINO_ARCHIVE_NAME="${GRAVITINO_ICEBERG_REST_SERVER_ARCHIVE:-gravitino-iceberg-rest-server-0.7.0-incubating-SNAPSHOT-bin.zip}"

@@ -16,6 +16,9 @@ Estimated Time: 5 minutes
 ## Task 1: Inspect availability
 
 1. Select **Evidence Intelligence**. Wait for the summary cards and filters to load.
+
+    ![Evidence Intelligence summary cards and filters](../images/scene-5-evidence-intelligence.png)
+
 2. Record the visible evidence-item, incident, case and fictional-person counts. If the screen says no pack is visible, state that limitation and do not demonstrate an imaginary result.
 3. If items exist, choose one, inspect its source label and link type, and distinguish original content from AI descriptions or similarity suggestions.
 

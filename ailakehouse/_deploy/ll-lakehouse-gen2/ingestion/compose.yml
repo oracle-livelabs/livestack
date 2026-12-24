@@ -239,7 +239,7 @@ services:
       context: ./ggsa
       dockerfile: Dockerfile
       args:
-        OSA_ARCHIVE: ${GGSA_OSA_ARCHIVE:-V1054826-01.zip}
+        OSA_ARCHIVE: ${GGSA_OSA_ARCHIVE:-p40171565_263000_Linux-x86-64.zip}
     environment:
       PUBLISH_HOST: ${PUBLISH_HOST:-auto}
       GGSA_PUBLIC_HOST: ${GGSA_PUBLIC_HOST:-auto}

@@ -2,9 +2,9 @@
 
 This repository builds a single `linux/amd64` Oracle Linux 8 container that bundles:
 
-- Oracle Stream Analytics 26ai from an OSA distribution archive downloaded from `edelivery.oracle.com`
+- Oracle Stream Analytics 26.3.0.0.0 from My Oracle Support patch 40171565
 - Apache Kafka 4.2.2 in single-node KRaft mode
-- Apache Spark 4.0.1 with standalone master, workers, and history server
+- Apache Spark 4.2.0 with standalone master, workers, and history server
 - MySQL 8.0 as the OSA metadata store
 
 This project is intended for local development, demos, and sandboxing. It is not tuned for production, and it is not maintained or supported by Oracle.
@@ -16,9 +16,8 @@ This project is intended for local development, demos, and sandboxing. It is not
 - A Docker-compatible container CLI:
   - Docker, or
   - Podman, including rootful Podman on Linux
-- An OSA distribution archive in the repository root
-  - `V1054826-01.zip` is one example filename
-  - patch releases may use a different filename
+- `p40171565_263000_Linux-x86-64.zip` alongside the Dockerfile. See
+  [download and SHA-256 details](../osa-installer/OSA_INSTALLER_DOWNLOAD.txt).
 - Enough memory for the full stack. OSA, Spark, Kafka, and MySQL together are heavy.
 
 ### Repository layout

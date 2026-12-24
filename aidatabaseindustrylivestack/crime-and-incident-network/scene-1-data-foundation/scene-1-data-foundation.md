@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Establish the active city and signed-in scope, then use the five presenter tiles to introduce the database capabilities. The tile examples are local teaching simulations, not edits to incident records.
+Establish the active Adelaide data and signed-in scope, then use the five presenter tiles to introduce the database capabilities. The tile examples are local teaching simulations, not edits to Adelaide records.
 
 Estimated Time: 25 minutes
 
@@ -16,12 +16,18 @@ Estimated Time: 25 minutes
 
 ## Task 1: Read the foundation screen
 
-1. Select **Data Foundation**. Confirm the app title, active city and **Statewide administrator**. Read the incident, category, persona and watched-pattern cards as current-session values rather than fixed numbers.
+1. Select **Data Foundation**. Confirm that **Adelaide V3** (`ADELAIDE_DATA_V3`) is active and that you are signed in as **Statewide administrator**. Read the incident, category, persona and watched-pattern cards as current-session values rather than fixed numbers.
+
+    ![Data Foundation summary cards and capability tiles](../images/scene-1-data-foundation.png)
+
 2. Talk through **Relational & JSON**, **Vector-ready narratives**, **Graph & spatial context** and **Deep Data Security**. Each panel introduces a capability; later scenes reveal the specific execution path.
 3. Scroll to the saved dataset profile library beneath the foundation tiles. The nine city choices are Adelaide, Perth, Brisbane, Amsterdam, Brussels, Dublin, Boston, Chicago and Las Vegas. Review the saved profile information without changing the active data.
+
+    ![Saved dataset profile library with Adelaide V3 active; use the profile review only](../images/scene-1-profile-library.png)
+
 4. Keep the active dataset unchanged. If the instructor requires a different city, prepare it before the workshop under the approved backup/recovery procedure. **Restore** replaces shared operational data for every user; it is not a learner step. Wait for profile metadata before interpreting counts.
 
-**Presenter note:** The verified Perth profile had 33,511 incidents across three workshop patrol areas. These are dated examples, not fixed pass counts. Use another city only after checking its exercise prerequisites. Resource Manager scope follows the account; the selector is disabled.
+**Presenter note:** The Adelaide V3 baseline has **21,532 synthetic incidents** and 394 suburb labels. The three patrol areas are Adelaide Central (5,488 incidents), Northern & Western Adelaide (8,883), and Southern & Eastern Adelaide (7,161). Each regional analyst sees only their area. The earlier Adelaide V2 profile is listed under **Other saved profiles**. In the hosted workshop, scope follows the signed-in account.
 
 ## Task 2: JSON Relational Duality Views
 
@@ -59,7 +65,7 @@ Estimated Time: 25 minutes
 
 ## Continue
 
-Open **Incident Activity Center** to read current authorised activity in the active city.
+Open **Incident Activity Center** to read current authorised Adelaide activity.
 
 ## Credits and Build Notes
 
