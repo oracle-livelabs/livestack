@@ -1,0 +1,3 @@
+entity_id,entity_key,display_name,entity_type,review_score,review_level,region,city,channel,total_amount,event_count,is_confirmed_returns
+1,ASTERION-ORDER-1,Bracket sourcing record,order,0,low,OH,Columbus,order_service,0,1,0
+2,SKU-100001,BRACKET-B,product,0,low,OH,Columbus,order_service,0,1,0

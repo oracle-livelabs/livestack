@@ -48,7 +48,7 @@ BEGIN
   SELECT COUNT(*) INTO l_customer_tables
   FROM dba_tables
   WHERE owner = 'NETSUITE'
-    AND table_name = 'SUPPLIER_SHIPMENT_UPDATE';
+    AND table_name = 'CUSTOMERS';
 
   IF l_open_users != 2 OR l_customer_tables != 1 THEN
     RAISE_APPLICATION_ERROR(-20000, 'NetSuite CDC bootstrap state is incomplete');
@@ -133,52 +133,127 @@ EXCEPTION
 END;
 /
 
-ALTER SESSION SET CURRENT_SCHEMA=NETSUITE;
--- Run as the supplier schema or from the source container with CURRENT_SCHEMA set.
 DECLARE
-  n NUMBER;
+  l_count NUMBER;
 BEGIN
-  SELECT COUNT(*) INTO n FROM all_tables
-  WHERE owner = SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')
-    AND table_name = 'SUPPLIER_SHIPMENT_UPDATE';
-  IF n = 0 THEN
-    EXECUTE IMMEDIATE 'CREATE TABLE supplier_shipment_update (
-      update_id VARCHAR2(64) PRIMARY KEY,
-      supplier_id VARCHAR2(16) NOT NULL,
-      projected_arrival_hour NUMBER NOT NULL,
-      reason VARCHAR2(500) NOT NULL,
-      changed_at TIMESTAMP NOT NULL)';
-  END IF;
-  SELECT COUNT(*) INTO n FROM all_log_groups
-  WHERE owner = SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA')
-    AND table_name = 'SUPPLIER_SHIPMENT_UPDATE' AND log_group_type = 'ALL COLUMN LOGGING';
-  IF n = 0 THEN
-    EXECUTE IMMEDIATE 'ALTER TABLE supplier_shipment_update ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS';
+  SELECT COUNT(*) INTO l_count FROM dba_tables WHERE owner = 'NETSUITE' AND table_name = 'CUSTOMERS';
+  IF l_count = 0 THEN
+    EXECUTE IMMEDIATE q'[
+      CREATE TABLE NETSUITE.CUSTOMERS (
+        SOURCE_CUSTOMER_ID VARCHAR2(50) PRIMARY KEY,
+        CUSTOMER_NAME      VARCHAR2(200) NOT NULL,
+        CUSTOMER_TYPE      VARCHAR2(30) NOT NULL,
+        EMAIL              VARCHAR2(300),
+        PHONE              VARCHAR2(40),
+        LOYALTY_TIER       VARCHAR2(40),
+        MARKET_SEGMENT     VARCHAR2(120),
+        AGE                NUMBER(3),
+        INCOME             NUMBER(12,2),
+        REGISTRATION_DATE  TIMESTAMP,
+        SOURCE_SYSTEM      VARCHAR2(40) DEFAULT 'NetSuite' NOT NULL,
+        CREATED_AT         TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+        UPDATED_AT         TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL
+      )
+    ]';
   END IF;
 END;
 /
-MERGE INTO supplier_shipment_update t
-USING (SELECT 'SHIP-196-01' AS update_id FROM dual) s ON (s.update_id = t.update_id)
-WHEN NOT MATCHED THEN INSERT (update_id, supplier_id, projected_arrival_hour, reason, changed_at)
-VALUES ('SHIP-196-01', '196-VELA', 105, 'Carrier rebooked after bench hold', TIMESTAMP '2025-04-12 08:00:00');
-MERGE INTO supplier_shipment_update t
-USING (SELECT 'SHIP-196-02' AS update_id FROM dual) s ON (s.update_id = t.update_id)
-WHEN NOT MATCHED THEN INSERT (update_id, supplier_id, projected_arrival_hour, reason, changed_at)
-VALUES ('SHIP-196-02', '196-VELA', 110, 'Pressure test failed; release and dispatch blocked', TIMESTAMP '2025-04-12 11:30:00');
-MERGE INTO supplier_shipment_update t
-USING (SELECT 'SHIP-201-01' AS update_id FROM dual) s ON (s.update_id = t.update_id)
-WHEN NOT MATCHED THEN INSERT (update_id, supplier_id, projected_arrival_hour, reason, changed_at)
-VALUES ('SHIP-201-01', '201-LUMEN', 95, 'Reserve staging booked', TIMESTAMP '2025-04-19 08:00:00');
-MERGE INTO supplier_shipment_update t
-USING (SELECT 'SHIP-201-02' AS update_id FROM dual) s ON (s.update_id = t.update_id)
-WHEN NOT MATCHED THEN INSERT (update_id, supplier_id, projected_arrival_hour, reason, changed_at)
-VALUES ('SHIP-201-02', '201-LUMEN', 93, 'Carrier confirmed expedited circuit slot', TIMESTAMP '2025-04-19 12:30:00');
-COMMIT;
-GRANT SELECT, INSERT, UPDATE, DELETE ON NETSUITE.SUPPLIER_SHIPMENT_UPDATE TO GGADMIN;
 
+CREATE OR REPLACE TRIGGER NETSUITE.CUSTOMERS_BIU
+BEFORE INSERT OR UPDATE ON NETSUITE.CUSTOMERS
+FOR EACH ROW
+BEGIN
+  IF INSERTING THEN
+    :NEW.CREATED_AT := COALESCE(:NEW.CREATED_AT, SYSTIMESTAMP);
+  END IF;
+  :NEW.UPDATED_AT := SYSTIMESTAMP;
+  :NEW.SOURCE_SYSTEM := COALESCE(:NEW.SOURCE_SYSTEM, 'NetSuite');
+END;
+/
+
+MERGE INTO NETSUITE.CUSTOMERS target
+USING (
+  SELECT 'NS10001' SOURCE_CUSTOMER_ID, 'Maya Chen' CUSTOMER_NAME, 'B2C' CUSTOMER_TYPE, 'maya.chen@peakgear.example' EMAIL, '+1-415-555-0101' PHONE, 'GOLD' LOYALTY_TIER, 'Trail Running' MARKET_SEGMENT, 34 AGE, 118500 INCOME, TIMESTAMP '2024-01-12 09:30:00' REGISTRATION_DATE FROM dual UNION ALL
+  SELECT 'NS10002', 'Jordan Ellis', 'B2C', 'jordan.ellis@trailmail.example', '+1-503-555-0184', 'SILVER', 'Outdoor Fitness', 41, 94200, TIMESTAMP '2023-11-03 14:15:00' FROM dual UNION ALL
+  SELECT 'NS10003', 'Priya Nair', 'B2B', 'priya.nair@summitco.example', '+1-650-555-0128', 'PLATINUM', 'Corporate Wellness', 38, 164000, TIMESTAMP '2022-08-19 10:45:00' FROM dual UNION ALL
+  SELECT 'NS10004', 'Diego Ramirez', 'B2C', 'diego.ramirez@outdoorhub.example', '+1-512-555-0142', 'BRONZE', 'Cycling', 29, 72000, TIMESTAMP '2025-02-07 16:20:00' FROM dual UNION ALL
+  SELECT 'NS10005', 'Avery Brooks', 'B2C', 'avery.brooks@peakgear.example', '+1-206-555-0193', 'GOLD', 'Hiking', 46, 132750, TIMESTAMP '2023-04-22 11:10:00' FROM dual UNION ALL
+  SELECT 'NS10006', 'Noah Stein', 'B2B', 'noah.stein@northclub.example', '+1-312-555-0165', 'SILVER', 'Team Sports', 52, 109400, TIMESTAMP '2021-12-14 13:05:00' FROM dual UNION ALL
+  SELECT 'NS10007', 'Lina Okafor', 'B2C', 'lina.okafor@trailmail.example', '+1-404-555-0119', 'PLATINUM', 'Performance Training', 31, 151200, TIMESTAMP '2024-07-09 08:55:00' FROM dual UNION ALL
+  SELECT 'NS10008', 'Sofia Martinez', 'B2C', 'sofia.martinez@peakgear.example', '+1-786-555-0136', 'SILVER', 'Yoga', 27, 68500, TIMESTAMP '2025-01-28 15:40:00' FROM dual UNION ALL
+  SELECT 'NS10009', 'Ethan Park', 'B2C', 'ethan.park@outdoorhub.example', '+1-213-555-0181', 'GOLD', 'Climbing', 36, 124300, TIMESTAMP '2022-10-05 12:25:00' FROM dual UNION ALL
+  SELECT 'NS10010', 'Amara Johnson', 'B2B', 'amara.johnson@urbanfit.example', '+1-646-555-0177', 'BRONZE', 'Retail Partner', 44, 98750, TIMESTAMP '2023-06-17 09:05:00' FROM dual UNION ALL
+  SELECT 'NS10011', 'Felix Weber', 'B2C', 'felix.weber@summitco.example', '+1-720-555-0123', 'SILVER', 'Skiing', 39, 116800, TIMESTAMP '2024-12-02 17:30:00' FROM dual UNION ALL
+  SELECT 'NS10012', 'Nora Haddad', 'B2C', 'nora.haddad@peakgear.example', '+1-617-555-0162', 'GOLD', 'Running', 33, 105600, TIMESTAMP '2023-09-25 10:00:00' FROM dual UNION ALL
+  SELECT 'NS10013', 'Kai Thompson', 'B2C', 'kai.thompson@trailmail.example', '+1-808-555-0149', 'BRONZE', 'Surf Training', 25, 59300, TIMESTAMP '2025-03-18 14:50:00' FROM dual UNION ALL
+  SELECT 'NS10014', 'Elena Rossi', 'B2B', 'elena.rossi@alpineworks.example', '+1-303-555-0198', 'PLATINUM', 'Wholesale', 48, 188200, TIMESTAMP '2022-05-31 11:35:00' FROM dual UNION ALL
+  SELECT 'NS10015', 'Marcus Green', 'B2C', 'marcus.green@outdoorhub.example', '+1-901-555-0115', 'SILVER', 'Basketball', 42, 87400, TIMESTAMP '2021-07-16 13:45:00' FROM dual UNION ALL
+  SELECT 'NS10016', 'Tessa Morgan', 'B2C', 'tessa.morgan@peakgear.example', '+1-602-555-0188', 'GOLD', 'Triathlon', 37, 143900, TIMESTAMP '2024-03-08 09:25:00' FROM dual UNION ALL
+  SELECT 'NS10017', 'Ravi Shah', 'B2B', 'ravi.shah@fitfleet.example', '+1-214-555-0166', 'SILVER', 'Corporate Fitness', 45, 129500, TIMESTAMP '2023-01-20 12:10:00' FROM dual UNION ALL
+  SELECT 'NS10018', 'Isla Campbell', 'B2C', 'isla.campbell@trailmail.example', '+1-801-555-0172', 'BRONZE', 'Camping', 28, 64100, TIMESTAMP '2025-04-04 16:05:00' FROM dual UNION ALL
+  SELECT 'NS10019', 'Owen Miller', 'B2C', 'owen.miller@summitco.example', '+1-314-555-0131', 'GOLD', 'Golf', 54, 158700, TIMESTAMP '2022-09-13 10:30:00' FROM dual UNION ALL
+  SELECT 'NS10020', 'Grace Turner', 'B2C', 'grace.turner@peakgear.example', '+1-704-555-0191', 'SILVER', 'Women Fitness', 32, 93400, TIMESTAMP '2024-05-27 08:40:00' FROM dual UNION ALL
+  SELECT 'NS10021', 'Leo Svensson', 'B2B', 'leo.svensson@nordictrail.example', '+1-971-555-0157', 'PLATINUM', 'Outdoor Retail', 50, 201600, TIMESTAMP '2021-11-11 15:55:00' FROM dual UNION ALL
+  SELECT 'NS10022', 'Hannah Bauer', 'B2C', 'hannah.bauer@outdoorhub.example', '+1-414-555-0124', 'BRONZE', 'Family Recreation', 40, 81200, TIMESTAMP '2023-08-06 11:50:00' FROM dual UNION ALL
+  SELECT 'NS10023', 'Mateo Alvarez', 'B2C', 'mateo.alvarez@trailmail.example', '+1-915-555-0186', 'GOLD', 'Soccer', 30, 101900, TIMESTAMP '2024-10-21 14:35:00' FROM dual UNION ALL
+  SELECT 'NS10024', 'Chloe Bennett', 'B2C', 'chloe.bennett@peakgear.example', '+1-615-555-0169', 'SILVER', 'Pilates', 35, 97750, TIMESTAMP '2022-02-24 09:15:00' FROM dual
+) source
+ON (target.SOURCE_CUSTOMER_ID = source.SOURCE_CUSTOMER_ID)
+WHEN MATCHED THEN UPDATE SET
+  target.CUSTOMER_NAME = source.CUSTOMER_NAME,
+  target.CUSTOMER_TYPE = source.CUSTOMER_TYPE,
+  target.EMAIL = source.EMAIL,
+  target.PHONE = source.PHONE,
+  target.LOYALTY_TIER = source.LOYALTY_TIER,
+  target.MARKET_SEGMENT = source.MARKET_SEGMENT,
+  target.AGE = source.AGE,
+  target.INCOME = source.INCOME,
+  target.REGISTRATION_DATE = source.REGISTRATION_DATE
+WHEN NOT MATCHED THEN INSERT (
+  SOURCE_CUSTOMER_ID,
+  CUSTOMER_NAME,
+  CUSTOMER_TYPE,
+  EMAIL,
+  PHONE,
+  LOYALTY_TIER,
+  MARKET_SEGMENT,
+  AGE,
+  INCOME,
+  REGISTRATION_DATE
+) VALUES (
+  source.SOURCE_CUSTOMER_ID,
+  source.CUSTOMER_NAME,
+  source.CUSTOMER_TYPE,
+  source.EMAIL,
+  source.PHONE,
+  source.LOYALTY_TIER,
+  source.MARKET_SEGMENT,
+  source.AGE,
+  source.INCOME,
+  source.REGISTRATION_DATE
+);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON NETSUITE.CUSTOMERS TO GGADMIN;
+
+DECLARE
+  l_count NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO l_count
+  FROM dba_log_groups
+  WHERE owner = 'NETSUITE'
+    AND table_name = 'CUSTOMERS'
+    AND log_group_type = 'ALL COLUMN LOGGING';
+
+  IF l_count = 0 THEN
+    EXECUTE IMMEDIATE 'ALTER TABLE NETSUITE.CUSTOMERS ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS';
+  END IF;
+END;
+/
+
+COMMIT;
 SQL
 
-echo "Bootstrapping NETSUITE.SUPPLIER_SHIPMENT_UPDATE and GoldenGate privileges"
+echo "Bootstrapping NETSUITE.CUSTOMERS and GoldenGate privileges"
 sqlplus -L -s "/ as sysdba" @"${BOOTSTRAP_SQL}"
 touch "${MARKER_FILE}"
 printf '%s\n' "${PASSWORD_FINGERPRINT}" > "${PASSWORD_MARKER_FILE}"

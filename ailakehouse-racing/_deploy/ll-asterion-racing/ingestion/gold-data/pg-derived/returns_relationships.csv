@@ -1,0 +1,2 @@
+relationship_id,from_entity,to_entity,relationship_type,strength,event_count,total_amount
+1,1,2,same_product,1,1,0

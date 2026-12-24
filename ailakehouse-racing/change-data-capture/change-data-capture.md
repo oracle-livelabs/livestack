@@ -1,100 +1,190 @@
-# Supplier Shipment Change Capture
+
+# Change Data Capture Ingest
 
 ## Introduction
 
-Commit a shipment timing change in the source database and verify it arrives in ADB through GoldenGate.
+**Asterion Racing** manages customer accounts and other business records in operational source systems. Changes to these records need to reach the **AI Lakehouse** so that downstream applications and analytics can work with current information.
 
-A committed Oracle source change is captured by GoldenGate Extract and applied to the ADB mirror by Replicat. A Silver view selects the newest update per supplier. Gold uses the effective ETA to recompute delivery margin and eligibility.
+Without change data capture (CDC), new customer records and account changes may not become available until the next batch load.
 
-Estimated Time: **12 minutes**
+**Oracle GoldenGate** captures committed changes from operational databases and replicates them to target systems. **Oracle GoldenGate Studio** provides an interface for configuring, starting, and monitoring replication pipelines.
+
+In this scene, you will review a prepared CDC pipeline, start replication, insert a customer record into a NetSuite-style source database, and verify that the record reaches the Bronze layer.
+
+*Asterion video placeholder: Change Data Capture.*
+
+Estimated Time: **10 minutes**
 
 ### Objectives
 
-- Open the CDC workspace
-- Inspect the mapping
-- Start capture
-- Commit a supplier change
-- Verify the Bronze mirror
-- Verify an update
+In this scene, you will:
 
-## Prerequisites
+- Review a prepared Oracle GoldenGate CDC pipeline.
+- Identify the operational source and Bronze target tables.
+- Start the replication pipeline and review its runtime status.
+- Insert a customer record into the source database.
+- Verify that the same record reaches the Bronze layer.
+- See how CDC keeps lakehouse data current.
 
-Use a workshop Oracle source with supplemental logging, GoldenGate Studio and runtime, and the Asterion ADB target. [Deployment guide](../_deploy/ll-asterion-racing/README.md)
+## Task 1: Open the Change Data Capture demo
 
-<!-- VIDEO LOCATION
-Capture: A walkthrough of change data capture from the opening navigation through the final verification step.
--->
+![Asterion screenshot placeholder: Sidebar navigation showing Ingest and Change Data Capture](images/task-1-open-change-data-capture.png)
 
-## Task 1 Open the CDC workspace
+Open the **Change Data Capture** demo:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-1-open-the-cdc-workspace.png
-Capture: The CDC workspace and GoldenGate Studio link.
--->
+1. In the left sidebar, expand **Ingest**.
+2. Select **Change Data Capture (GoldenGate Studio)**.
+3. Confirm that the page title is **Change Data Capture**.
 
-1. In **Ingest**, open **Change Data Capture (GoldenGate Studio)**.
-2. Check source configuration and open GoldenGate Studio.
+This scene demonstrates how committed changes in an operational database can be replicated into the Bronze layer of the AI Lakehouse.
 
-## Task 2 Inspect the mapping
+## Task 2: Review GoldenGate access and CDC readiness
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-2-inspect-the-mapping.png
-Capture: The source and ADB target mapping in Studio.
--->
+![Asterion screenshot placeholder: Change Data Capture page showing GoldenGate access and CDC readiness cards](images/task-2-goldengate-access-and-readiness.png)
 
-1. Open the supplier change pipeline.
-2. Map source SUPPLIER_SHIPMENT_UPDATE to target BRONZE_SUPPLIER_CDC.
-3. Verify the update ID key and the supplier, projected hour, reason and timestamp fields.
+Review GoldenGate access and CDC readiness:
 
-## Task 3 Start capture
+1. Locate **Login information** on the Change Data Capture page.
+2. Click **Open GoldenGate** to open Oracle GoldenGate Studio in a new browser tab.
+3. Sign in using the displayed username and password.
+4. Return to the LiveStack page and review the following readiness indicators:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-3-start-capture.png
-Capture: The job details showing Extract and Replicat running.
--->
+    | Indicator | Expected status |
+    | --- | --- |
+    | NetSuite Source DB | Ready |
+    | Oracle GoldenGate Studio Free | Ready |
+    | ADB Bronze Customer Mirror | Ready |
+    | CDC Flow | Ready or Pending |
 
-1. Validate and deploy the pipeline.
-2. Confirm that both Extract and Replicat are running before making a source change.
+If **CDC Flow** shows **Pending**, the replication pipeline may not yet be running. Continue to the next tasks.
 
-## Task 4 Commit a supplier change
+## Task 3: Review the source-to-Bronze CDC configuration
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-4-commit-a-supplier-change.png
-Capture: The submitted source update with its returned identifier.
--->
+![Asterion screenshot placeholder: GoldenGate Studio CDC configuration showing source, target, and baseline counts](images/task-3-review-cdc-configuration.png)
 
-1. Select Lumen and enter projected arrival hour 123 and a delay reason.
-2. Select **Save source change** and record the returned update ID.
+Review the **GoldenGate Studio CDC Configuration**:
 
-## Task 5 Verify the Bronze mirror
+1. Confirm the source and target tables:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-5-verify-the-bronze-mirror.png
-Capture: The matching Bronze row and its projected arrival.
--->
+    | Configuration | Value |
+    | --- | --- |
+    | Source Table | `NETSUITE.CUSTOMERS` |
+    | Target Table | `PG.BRONZE_NETSUITE_CUSTOMERS` |
+    | Replication key | `SOURCE_CUSTOMER_ID` |
 
-1. Refresh the mirror and locate the exact update ID.
-2. Verify the source timestamp and projected hour.
-3. If the record is pending, inspect GoldenGate lag and diagnostics before sending another change.
+2. Review the **Extract** and **Replicat** information.
 
-## Task 6 Verify an update
+    - Extract captures committed changes from the source database.
+    - Replicat applies the captured changes to the target database.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-6-verify-an-update.png
-Capture: The revised projection for the same update ID in the dashboard sourcing view.
--->
+3. Review **Source Rows** and **Bronze Rows**.
+4. Record the starting row counts for both tables.
+5. Confirm that the baseline status shows **Baseline Synced**.
 
-1. From the replicated row, select **Edit source record**.
-2. Change the projected hour and save the update.
-3. Confirm the source returns the original update ID.
-4. After replication, refresh Bronze and verify that the hour changed on that row.
-5. Open **Operations Dashboard**. Verify the supplier’s updated arrival, delivery margin, eligibility and matching CDC change ID. For the initial T+123 projection, Lumen becomes late relative to the T+120 deadline. Set the source record back to T+114 at the end of the exercise and verify the dashboard again shows six hours of lead time.
+The baseline represents the customer records available before new changes are introduced.
 
-## Conclusion and Business Outcome
+**Note:** The initial row counts may vary if the exercise has already been performed. A clean baseline contains 24 customer records.
 
-Operations can trace a changed sourcing decision to the supplier update and compare it against the original estimate.
+## Task 4: Start the prepared CDC pipeline
 
+Start the prepared replication pipeline in Oracle GoldenGate Studio:
 
-### Compare an earlier change
+1. Return to the Oracle GoldenGate Studio browser tab.
+2. Select **Pipelines**.
+3. Open the prepared pipeline:
 
-Open **Baseline and effective supplier ETAs**. The historical EC-196 Vela quote started at T+102, and two source timing snapshots moved its effective ETA to T+110. Use EC-204 Lumen for the live insert and update exercise. This keeps the historical quality hold separate from the current sourcing decision.
+    ```text
+    PeakGear_NetSuite_Customers_CDC
+    ```
+
+![Asterion screenshot placeholder: GoldenGate Studio Pipelines page showing the prepared CDC pipeline](images/task-4-goldengate-pipeline-list.png)
+
+**Note:** Asterion retains the original Gen2 pipeline name. Do not create a new pipeline.
+
+4. Review the pipeline details.
+5. Click **Start** if the pipeline is not already running.
+
+![Asterion screenshot placeholder: GoldenGate Studio pipeline details showing the Start button](images/task-4-start-cdc-pipeline.png)
+
+6. Wait for the pipeline status to show **RUNNING**.
+
+![Asterion screenshot placeholder: GoldenGate Studio Pipelines page showing the running CDC pipeline](images/task-4-pipeline-running-list.png)
+
+7. Open the **Runtime** view and confirm that the Extract and Replicat processes are running.
+
+![Asterion screenshot placeholder: GoldenGate Studio Runtime view showing Extract and Replicat processes](images/task-4-pipeline-running-runtime.png)
+
+8. Return to the LiveStack page.
+9. Wait for **CDC Flow** to show **Ready**.
+
+If the pipeline is already running, leave it running and continue.
+
+The running Extract and Replicat processes indicate that the replication pipeline is active. In the next task, you will verify that an actual source change reaches the target.
+
+## Task 5: Insert a customer record
+
+![Asterion screenshot placeholder: Simulate Customer Changes panel showing CDC Flow ready and Insert Customer enabled](images/task-5-insert-customer-change.png)
+
+Insert a new customer record into the operational source database:
+
+1. Locate **Simulate Customer Changes**.
+2. Confirm that **CDC Flow** shows **Ready**.
+3. Click **Insert Customer**.
+4. Wait for the application to display the result.
+5. Locate the newly inserted customer in the **Source** panel.
+6. Record the customer ID, account tier, and email address.
+
+The generated customer ID begins with `CDC_DEMO_`.
+
+The application inserts and commits the customer record in the NetSuite-style source database. Oracle GoldenGate captures the committed change for replication to the Bronze target.
+
+## Task 6: Verify the Bronze customer mirror
+
+![Asterion screenshot placeholder: Source and Bronze Mirror panels showing the matching customer record](images/task-6-verify-bronze-mirror.png)
+
+Verify that the inserted customer record reaches the Bronze layer:
+
+1. Locate the new customer in the **Source** panel.
+2. Find the same customer ID in the **Bronze Mirror** panel.
+3. Compare the following values:
+
+    - Customer ID
+    - Customer name
+    - Account tier
+    - Email address
+
+4. Confirm that the application reports **Replicated**.
+5. Compare the current source and Bronze row counts with the counts recorded in Task 3.
+
+For a clean baseline, one successful insert produces the following result:
+
+| Measurement | Before insert | After replication |
+| --- | ---: | ---: |
+| Source Rows | 24 | 25 |
+| Bronze Rows | 24 | 25 |
+
+**Note:** Your row counts may differ if the exercise has already been performed. The important result is that the new customer appears in both tables with matching values and that both row counts increase by one.
+
+If replication shows **Pending**, allow time for the page to refresh and check the same customer ID again. Review the GoldenGate runtime status if the record does not appear.
+
+A running pipeline alone does not establish that a specific change reached the target. Comparing the customer ID and its values provides evidence that the record is available in Bronze.
+
+Use **Clear Demo Rows** only if you need to reset the exercise. After clearing the demo records, verify the source and Bronze row counts.
+
+## Conclusion: Business Outcome
+
+Change data capture helps Asterion Racing keep operational data current without waiting for the next batch-loading cycle.
+
+Oracle GoldenGate captures committed changes from the operational source database and replicates them into the AI Lakehouse Bronze layer.
+
+Bronze preserves the source records. Silver processing can standardize and validate them, while Gold data products can support customer analytics, operational reporting, applications, and AI experiences.
+
+The same CDC approach can be applied to other operational datasets, including procurement records, component inventory, supplier information, and engineering changes.
+
+For Asterion, CDC reduces the delay between an operational change and the availability of that data for business use.
+
+## Acknowledgements
+
+- **Author** - Ley Sylvester December 2026
+- **Contributor** - Kevin Lazarz
+- **Last Updated By/Date** - Ley Sylvester December 2026

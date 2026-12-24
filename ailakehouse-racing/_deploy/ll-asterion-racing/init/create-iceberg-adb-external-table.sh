@@ -37,15 +37,27 @@ source "${ENV_FILE}"
 set +a
 set -u
 
-APP_SCHEMA=PG
+APP_SCHEMA="${APP_SCHEMA:-PG}"
 ICEBERG_NAMESPACE="${ICEBERG_SEED_NAMESPACE:-bronze}"
-ICEBERG_TABLE=cooling_design_raw
-ADB_TABLE=BRONZE_COOLING_DESIGN_ICEBERG
+ICEBERG_TABLE="${ICEBERG_SEED_TABLE:-product_master_raw}"
+ADB_TABLE="${ICEBERG_ADB_EXTERNAL_TABLE:-PRODUCT_MASTER_RAW_ICEBERG_EXT}"
 ADB_CREDENTIAL="${ICEBERG_ADB_CREDENTIAL_NAME:-${OCI_GENAI_CREDENTIAL_NAME:-PG_OCI_GENAI_CRED}}"
 ADB_METADATA_PREFIX="${ICEBERG_SEED_ADB_METADATA_PREFIX:-adb_oci}"
 RECREATE_TABLE="${ICEBERG_ADB_EXTERNAL_TABLE_RECREATE:-false}"
 SERVICE_ALIAS="${GRAVITINO_JDBC_SERVICE_NAME:-${SERVICE_NAME:-}}"
 GRAVITINO_PORT="${GRAVITINO_HTTP_PORT:-1525}"
+
+case "${1:-}" in
+  '')          registration_mode=product ;;
+  --telemetry)
+    registration_mode=telemetry
+    [[ "${APP_SCHEMA^^}" == PG ]] || fail "F1 telemetry requires the PG schema"
+    ICEBERG_TABLE=telemetry
+    ADB_TABLE=AIEL_TELEMETRY_ICEBERG
+    RECREATE_TABLE=false
+    ;;
+  *) fail "Usage: $0 [--telemetry]" ;;
+esac
 
 require_env DBPASSWORD
 require_env GRAVITINO_S3_ENDPOINT
@@ -62,8 +74,6 @@ ADB_CREDENTIAL="${ADB_CREDENTIAL^^}"
 export TNS_ADMIN="${WALLET_DIR}"
 export JAVA_TOOL_OPTIONS="-Doracle.net.tns_admin=${WALLET_DIR} -Doracle.net.wallet_location=${WALLET_DIR}${JAVA_TOOL_OPTIONS:+ ${JAVA_TOOL_OPTIONS}}"
 
-register_table() {
-  local ICEBERG_TABLE="$1" ADB_TABLE="$2"
 metadata_location="$(
   curl -fsS "http://127.0.0.1:${GRAVITINO_PORT}/iceberg/v1/namespaces/${ICEBERG_NAMESPACE}/tables/${ICEBERG_TABLE}" \
     | python3 -c 'import json,sys; print(json.load(sys.stdin)["metadata-location"])'
@@ -139,6 +149,9 @@ DECLARE
       END IF;
   END;
 BEGIN
+  IF '${registration_mode}' = 'telemetry' THEN
+    RETURN;
+  END IF;
   grant_role('GRANT DWROLE TO "$(sql_literal "${APP_SCHEMA}")"', 'DWROLE grant');
   grant_role('GRANT EXECUTE ON DBMS_CLOUD TO "$(sql_literal "${APP_SCHEMA}")"', 'DBMS_CLOUD grant');
   add_ace('http', 443, 443);
@@ -193,17 +206,27 @@ BEGIN
   END IF;
 
   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || DBMS_ASSERT.SIMPLE_SQL_NAME(l_table) INTO l_rows;
-  IF l_rows = 0 THEN RAISE_APPLICATION_ERROR(-20002, 'Racing Iceberg source is empty'); END IF;
   DBMS_OUTPUT.PUT_LINE('ROW_COUNT=' || l_rows);
 END;
 /
 
+DECLARE
+  l_exists NUMBER;
+BEGIN
+  IF '${registration_mode}' = 'telemetry' THEN
+    RETURN;
+  END IF;
+  SELECT COUNT(*) INTO l_exists FROM user_tables WHERE table_name = 'GOLD_PRODUCTS';
+  IF l_exists = 0 THEN
+    EXECUTE IMMEDIATE 'CREATE TABLE GOLD_PRODUCTS AS SELECT * FROM ' || DBMS_ASSERT.SIMPLE_SQL_NAME(UPPER('$(sql_literal "${ADB_TABLE}")')) || ' WHERE 1=0';
+    DBMS_OUTPUT.PUT_LINE('Created writable target table GOLD_PRODUCTS.');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Writable target table GOLD_PRODUCTS already exists.');
+  END IF;
+END;
+/
 
 EXIT
 SQL
 
 log "ADB Iceberg external table is ready: ${APP_SCHEMA}.${ADB_TABLE}"
-}
-register_table cooling_design_raw BRONZE_COOLING_DESIGN_ICEBERG
-register_table cooling_design_changes BRONZE_COOLING_CHANGES_ICEBERG
-register_table fuel_pump_telemetry BRONZE_FUEL_PUMP_ICEBERG

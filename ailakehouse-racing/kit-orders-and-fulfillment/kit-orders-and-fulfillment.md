@@ -1,67 +1,182 @@
-# Kit Orders and Fulfillment Flow
+
+# Kit Orders & Fulfillment Flow
 
 ## Introduction
 
-Choose **Kit Orders & Fulfillment Flow** under **Serve Data**. Select KIT-PO-204 and identify its supplier and draft status.. Each activity uses the Asterion workspace and its connected Oracle services.
+**Asterion Racing** needs to coordinate engineering component requirements, procurement orders, and logistics planning.
 
-The relational API computes the order total from line quantities and costs. JSON Relational Duality exposes the same underlying lines and route as a nested document.
+Procurement teams need to inspect order lines and quantities, application developers need JSON documents, and logistics teams need location context.
+
+**Kit Orders & Fulfillment Flow** presents these perspectives using prepared data from the **AI Lakehouse**.
+
+**Oracle JSON Relational Duality Views** expose relational order data as JSON documents, allowing applications and database users to work with the same underlying records.
+
+**Oracle Spatial** provides geographic operations that can support route and distance analysis.
+
+In this scene, you will inspect a synthetic draft procurement order from a later stage of the Asterion engineering scenario and compare its relational, JSON, and transfer-route views.
 
 Estimated Time: **10 minutes**
 
 ### Objectives
 
-- Open the kit order workspace
-- Review relational order details
-- Compare JSON Relational Duality
-- Review the transfer route
+In this scene, you will:
 
-## Prerequisites
+- Locate a draft engineering procurement order.
+- Review its relational order details and component quantities.
+- Inspect the same order through a JSON Relational Duality View.
+- Compare relational order lines with nested JSON items.
+- Review the order's geographic and transfer context.
+- Distinguish procurement planning from actual delivery and engineering release.
 
-Use the provisioned Asterion LiveStack with the shared racing seed data loaded. [Deployment guide](../_deploy/ll-asterion-racing/README.md)
+## Task 1: Open Kit Orders & Fulfillment Flow
 
-## Task 1 Open the kit order workspace
+![Asterion screenshot placeholder: Sidebar navigation showing Serve Data and Kit Orders & Fulfillment Flow](images/task-1-open-kit-orders.png)
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-1-open-the-kit-order-workspace.png
-Capture: The selected KIT-PO-204 draft order.
--->
+Open **Kit Orders & Fulfillment Flow**:
 
-1. Choose **Kit Orders & Fulfillment Flow** under **Serve Data**.
-2. Select KIT-PO-204 and identify its supplier and draft status.
+1. In the left sidebar, expand **Serve Data**.
+2. Select **Kit Orders & Fulfillment Flow**.
+3. Confirm that the page title is **Kit Orders & Fulfillment Flow**.
+4. Review the order table and available status filters.
 
-## Task 2 Review relational order details
+This page belongs to Serve Data because it presents curated procurement and fulfillment records prepared through the AI Lakehouse.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-2-review-relational-order-details.png
-Capture: The four cost rows and the calculated order total.
--->
+## Task 2: Select the draft kit order
 
-1. Check the four cost lines and verify that they extend to $26,000.
-2. Compare planned receipt at T+114 with the T+120 deadline.
+Locate the draft procurement order:
 
-## Task 3 Compare JSON Relational Duality
+1. Click **Find draft KIT-PO-204**.
+2. Review the returned order record.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-3-compare-json-relational-duality.png
-Capture: The JSON Duality document showing the order identifier and nested lines.
--->
+![Asterion screenshot placeholder: Filtered procurement order table showing KIT-PO-204](images/task-2-find-draft-kit-order.png)
 
-1. Open **JSON Duality View**.
-2. Locate the order identifier, supplier, nested cost lines and route.
-3. Copy the JSON and compare line quantities with the relational view.
+3. Confirm the following order details:
 
-## Task 4 Review the transfer route
+    | Field | Expected value |
+    | --- | --- |
+    | Order # | KIT-PO-204 |
+    | Requesting Engineering Team | Inspection Crew 2 |
+    | Location | Columbus, OH |
+    | Status | pending |
+    | Items | 2 |
+    | Fulfillment Facility | Engineering and Assembly |
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-4-review-the-transfer-route.png
-Capture: The transfer route linking assembly, inspection and the circuit.
--->
+4. Click the `KIT-PO-204` row to open its details.
 
-1. Open **Transfer route**.
-2. Select the three markers in order and compare their milestone and planned times with the table.
-3. Confirm that the final stop is circuit receiving.
+**Note:** KIT-PO-204 is a synthetic draft procurement order representing a later planning snapshot in the Asterion engineering scenario. Its recorded status is `pending`.
 
-## Conclusion and Business Outcome
+The order contains two component line items. The Items column counts order lines rather than individual component units.
 
-Teams can reconcile the proposed commitment and distinguish planned arrival, updated supplier projection and actual physical readiness.
+## Task 3: Review the relational order detail
 
+![Asterion screenshot placeholder: Expanded KIT-PO-204 order showing the Relational tab and component line items](images/task-3-relational-order-detail.png)
+
+Review the relational order detail:
+
+1. Confirm that the **Relational** tab is selected.
+2. Review the requesting engineering team and location.
+3. Review the component line items.
+
+    | Item # | Component | Category | Qty |
+    | --- | --- | --- | ---: |
+    | 407 | Velocityworks BRACKET-B | Pump Mounting | 5 |
+    | 408 | Velocityworks Bench adapter series 9 | Inspection Equipment | 3 |
+
+4. Locate the revised mounting bracket, **Velocityworks BRACKET-B**.
+5. Record its item number and quantity.
+6. Confirm that the two order lines represent eight component units in total.
+
+The relational view presents order and component information in a familiar row-and-column format.
+
+Procurement teams can use this information to verify the components and quantities associated with an order.
+
+## Task 4: Compare the JSON Duality View
+
+Select **JSON Duality View** to inspect the same procurement order as a JSON document.
+
+![Asterion screenshot placeholder: JSON Duality View showing Source ORDERS_DV and the KIT-PO-204 JSON document](images/task-4-json-duality-document.png)
+
+1. Confirm that the source is `ORDERS_DV`.
+2. Review the **JSON Document** panel.
+3. Locate the following order attributes:
+
+    | JSON attribute | Expected value |
+    | --- | --- |
+    | `_id` | 204 |
+    | `status` | pending |
+    | `items` | Two nested items |
+
+4. Locate the nested item with `itemId` equal to `407`.
+5. Confirm that its attributes include:
+
+    ```json
+    {
+      "itemId": 407,
+      "productId": 1,
+      "quantity": 5
+    }
+    ```
+
+![Asterion screenshot placeholder: Nested JSON item showing itemId 407, productId 1, and quantity 5](images/task-4-verify-json-order-item.png)
+
+6. Compare the item identifier and quantity with the BRACKET-B line in the **Relational** tab.
+7. Review **SQL Executed** to see how the application retrieves the JSON document.
+
+![Asterion screenshot placeholder: SQL Executed showing the query against ORDERS_DV](images/task-4-json-duality-sql.png)
+
+8. Optionally click **Copy** to inspect the JSON document outside the application.
+
+The `ORDERS_DV` JSON Relational Duality View exposes the order and its nested items as a JSON document using the underlying relational data.
+
+**Note:** The JSON document identifies components through their product IDs. Component names and SKUs are not included in this view. Match the nested item to its relational counterpart using the item identifier.
+
+The relational and JSON views represent the same underlying procurement order.
+
+## Task 5: Review the transfer route
+
+Select **Transfer Route** to inspect the geographic context associated with the order.
+
+![Asterion screenshot placeholder: Transfer Route showing Engineering and Assembly and Inspection Crew 2](images/task-5-order-transfer-route.png)
+
+1. Locate the **Center** marker for Engineering and Assembly in Dallas, Texas.
+2. Locate the **Requesting Engineering Team** marker for Inspection Crew 2 in Columbus, Ohio.
+3. Review the displayed distance, estimated travel time, and status.
+4. If available, use **Driving Route** and **Arc Only** to compare the driving route with the schematic endpoint connection.
+
+![Asterion screenshot placeholder: Order transfer route showing distance, travel time, and pending status](images/task-5-transfer-route-metrics.png)
+
+Oracle Spatial can calculate route or endpoint-distance information using the recorded geographic locations.
+
+When driving-route information is unavailable, the application can display a schematic connection and an endpoint-distance estimate.
+
+**Note:** The displayed route connects the fulfillment facility and requesting team. It does not establish that a shipment has been dispatched or delivered.
+
+For the separate proposed three-facility logistics sequence, open [Kit Logistics Map](?lab=kit-logistics-map).
+
+That exercise shows the draft handoff plan connecting:
+
+- Engineering and Assembly
+- Inspection
+- Circuit Receiving
+
+The proposed logistics sequence is separate from the two-endpoint route displayed on this order page.
+
+**Important:** A draft procurement order, estimated route, or planned inspection stop does not establish completed delivery, successful inspection, or final engineering release.
+
+## Conclusion: Business Outcome
+
+Kit Orders & Fulfillment Flow shows how Asterion Racing can use prepared procurement data across relational, JSON, and geographic views.
+
+Bronze captures source order and component records. Silver standardizes identifiers and relationships. Gold provides curated procurement data for operational use.
+
+Oracle JSON Relational Duality Views allow applications and database users to work with the same underlying order data through JSON and relational representations.
+
+Oracle Spatial adds geographic context that can support logistics planning.
+
+For Asterion, these capabilities help engineering, procurement, and logistics teams work from consistent order information while maintaining the distinction between planning and verified operational outcomes.
+
+## Acknowledgements
+
+- **Author** - Ley Sylvester December 2026
+- **Contributor** - Kevin Lazarz
+- **Last Updated By/Date** - Ley Sylvester December 2026

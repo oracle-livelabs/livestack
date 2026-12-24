@@ -1,4 +1,0 @@
-design_id,design_name,family,added_kg,description,drawing_path,document_id
-A,Design A,Baseline,0,Installed baseline cooling design. Restricted inlet airflow and overheating during sustained high power.,/designs/a.png,DS-A
-B,Design B,Revised inlet,0.4,"Lightweight revised inlet for more airflow and sufficient cooling. Requires a revised mounting bracket, mounting inspection and leak test.",/designs/b.png,DS-B
-C,Design C,High capacity,1.1,High-capacity cooling design with wider ducts and a larger heat exchanger. Meets the cooling target with greater added weight.,/designs/c.png,DS-C

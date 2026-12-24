@@ -87,14 +87,6 @@ case "$public_host" in
     ;;
 esac
 
-# Gen2 launchers consume the protected runtime file instead of a project dotenv.
-if [[ "$PROJECT_ROOT" == /home/opc/ingestion && "$ENV_FILE" == "$PROJECT_ROOT/.env" &&
-      -x /home/opc/init/setenv.sh ]]; then
-  /home/opc/init/setenv.sh refresh "$public_host"
-  echo "Updated the Gen2 middleware hostname to $public_host. Recreate the affected containers to apply it."
-  exit 0
-fi
-
 if [ ! -f "$ENV_FILE" ]; then
   cp "$PROJECT_ROOT/.env.example" "$ENV_FILE"
 fi

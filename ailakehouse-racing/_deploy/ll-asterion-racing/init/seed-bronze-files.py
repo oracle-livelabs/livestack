@@ -7,9 +7,11 @@ import sys
 DATA = Path('/home/opc/ingestion/demodata/bronze')
 ENV = Path('/home/opc/ingestion/.env')
 FILES = (
-    'cooling_design_raw.csv',
-    'telemetry.jsonl',
-    'fuel_pump_telemetry.csv',
+    'product_master_raw.csv',
+    'inventory_snapshot_raw.csv',
+    'orders_pos_raw.csv',
+    'demand_signals_raw.jsonl',
+    'product_images_manifest_raw.csv',
 )
 
 

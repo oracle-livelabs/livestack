@@ -1,0 +1,2 @@
+customer_id,email,first_name,last_name,city,state_province,postal_code,country,latitude,longitude,customer_tier,lifetime_value,created_at
+1,crew01@asterion.example,Powertrain,Crew 1,Dallas,TX,75206,US,32.74442,-96.8569,standard,5670.71,

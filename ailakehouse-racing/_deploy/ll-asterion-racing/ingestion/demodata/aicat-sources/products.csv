@@ -1,0 +1,201 @@
+product_id,product_name,category,cost_price,retail_price,sku
+1,Velocityworks BRACKET-B,PUMP_MOUNTING,7.91,12.03,SKU-100001
+2,Trailforge Mounting sleeve series 1,PUMP_MOUNTING,204.57,257.07,SKU-100002
+3,Velocityworks Fuel Pump Assembly,FUEL_DELIVERY,69.1,162.66,SKU-100003
+4,Hydrawave Bench adapter series 1,INSPECTION_EQUIPMENT,18.11,25.07,SKU-100004
+5,Trailforge Connector housing series 1,ELECTRICAL_SYSTEMS,24.49,46.51,SKU-100005
+6,Ironkinetic Feed line seal series 1,FLUID_SYSTEMS,77.19,111.68,SKU-100006
+7,Canyonridge Alignment pin series 1,WORKSHOP_TOOLING,88.75,172.1,SKU-100007
+8,Velocityworks Pump Inlet Adapter,FUEL_DELIVERY,183.5,283.78,SKU-100008
+9,Trailforge Pump Temperature Probe,INSTRUMENTATION,13.91,29.61,SKU-100009
+10,Summitpulse Mounting sleeve series 2,PUMP_MOUNTING,68.78,141.81,SKU-100010
+11,Ironkinetic Mounting Inspection Gauge,INSPECTION_EQUIPMENT,102.88,163.13,SKU-100011
+12,Ironkinetic Bench adapter series 2,INSPECTION_EQUIPMENT,217.88,274.41,SKU-100012
+13,Asterion Works Connector housing series 2,ELECTRICAL_SYSTEMS,55.76,122.11,SKU-100013
+14,Summitpulse Feed line seal series 2,FLUID_SYSTEMS,40.15,62.44,SKU-100014
+15,Summitpulse Alignment pin series 2,WORKSHOP_TOOLING,319.48,477.9,SKU-100015
+16,Ironkinetic Leak Test Fixture,INSPECTION_EQUIPMENT,251.37,365.59,SKU-100016
+17,Nordcrest Fuel line coupling series 3,FUEL_DELIVERY,21.33,41.61,SKU-100017
+18,Nordcrest Mounting sleeve series 3,PUMP_MOUNTING,48.17,77.98,SKU-100018
+19,Nordcrest Sensor harness series 3,INSTRUMENTATION,13.68,24.54,SKU-100019
+20,Hydrawave Bench adapter series 3,INSPECTION_EQUIPMENT,146.96,230.76,SKU-100020
+21,Ironkinetic Connector housing series 3,ELECTRICAL_SYSTEMS,57.22,81.2,SKU-100021
+22,Canyonridge Feed line seal series 3,FLUID_SYSTEMS,300.36,422.72,SKU-100022
+23,Velocityworks Pump Outlet Fitting,FUEL_DELIVERY,6.84,9.91,SKU-100023
+24,Ironkinetic Inspection Mirror,INSPECTION_EQUIPMENT,122.34,196.2,SKU-100024
+25,Summitpulse Fuel line coupling series 4,FUEL_DELIVERY,51.55,105.01,SKU-100025
+26,Ironkinetic Mounting sleeve series 4,PUMP_MOUNTING,161.5,220.98,SKU-100026
+27,Nordcrest Sensor harness series 4,INSTRUMENTATION,38.35,91.01,SKU-100027
+28,Nordcrest Bench adapter series 4,INSPECTION_EQUIPMENT,41.14,90.46,SKU-100028
+29,Trailforge Fuel Pressure Transducer,INSTRUMENTATION,118.23,191.99,SKU-100029
+30,Hydrawave Feed line seal series 4,FLUID_SYSTEMS,14.71,26.27,SKU-100030
+31,Asterion Works Alignment pin series 4,WORKSHOP_TOOLING,181.34,340.92,SKU-100031
+32,Hydrawave Probe clamp series 4,THERMAL_INSTRUMENTATION,42.48,72.97,SKU-100032
+33,Aerostride Fuel line coupling series 5,FUEL_DELIVERY,59.67,132.1,SKU-100033
+34,Velocityworks Mounting sleeve series 5,PUMP_MOUNTING,120.94,250.78,SKU-100034
+35,Velocityworks Sensor harness series 5,INSTRUMENTATION,41.05,72.37,SKU-100035
+36,Velocityworks Bench adapter series 5,INSPECTION_EQUIPMENT,29.31,43.4,SKU-100036
+37,Trailforge Connector housing series 5,ELECTRICAL_SYSTEMS,23.88,56.02,SKU-100037
+38,Velocityworks Feed line seal series 5,FLUID_SYSTEMS,136.29,211.05,SKU-100038
+39,Hydrawave Alignment pin series 5,WORKSHOP_TOOLING,40.56,88.58,SKU-100039
+40,Aerostride Probe clamp series 5,THERMAL_INSTRUMENTATION,71.6,138.47,SKU-100040
+41,Velocityworks Pump Mount Spacer,PUMP_MOUNTING,68.13,138,SKU-100041
+42,Ironkinetic Mounting sleeve series 6,PUMP_MOUNTING,7.69,10.44,SKU-100042
+43,Nordcrest Sensor harness series 6,INSTRUMENTATION,114.51,231.72,SKU-100043
+44,Ironkinetic Torque Wrench,INSPECTION_EQUIPMENT,121.58,201.84,SKU-100044
+45,Canyonridge Connector housing series 6,ELECTRICAL_SYSTEMS,188.96,399.11,SKU-100045
+46,Velocityworks Feed line seal series 6,FLUID_SYSTEMS,20.38,33.45,SKU-100046
+47,Asterion Works Alignment pin series 6,WORKSHOP_TOOLING,82.43,154.45,SKU-100047
+48,Hydrawave Probe clamp series 6,THERMAL_INSTRUMENTATION,121.55,266.82,SKU-100048
+49,Summitpulse Fuel line coupling series 7,FUEL_DELIVERY,139.74,220.43,SKU-100049
+50,Trailforge Mounting sleeve series 7,PUMP_MOUNTING,54.52,111.19,SKU-100050
+51,Velocityworks Sensor harness series 7,INSTRUMENTATION,143.86,264.93,SKU-100051
+52,Canyonridge Bench adapter series 7,INSPECTION_EQUIPMENT,29.74,55.33,SKU-100052
+53,Summitpulse Connector housing series 7,ELECTRICAL_SYSTEMS,63.98,106.98,SKU-100053
+54,Aerostride Feed line seal series 7,FLUID_SYSTEMS,129.08,177.64,SKU-100054
+55,Aerostride Alignment pin series 7,WORKSHOP_TOOLING,78.66,112.89,SKU-100055
+56,Ironkinetic Probe clamp series 7,THERMAL_INSTRUMENTATION,130.52,204.04,SKU-100056
+57,Trailforge Fuel line coupling series 8,FUEL_DELIVERY,110.01,228.53,SKU-100057
+58,Velocityworks Mounting sleeve series 8,PUMP_MOUNTING,105.14,138.82,SKU-100058
+59,Summitpulse Sensor harness series 8,INSTRUMENTATION,194.49,365.1,SKU-100059
+60,Trailforge Bench adapter series 8,INSPECTION_EQUIPMENT,179.13,290.58,SKU-100060
+61,Hydrawave Connector housing series 8,ELECTRICAL_SYSTEMS,346.2,442.95,SKU-100061
+62,Canyonridge Feed line seal series 8,FLUID_SYSTEMS,27.03,52.96,SKU-100062
+63,Canyonridge Alignment pin series 8,WORKSHOP_TOOLING,229.5,343.2,SKU-100063
+64,Asterion Works Probe clamp series 8,THERMAL_INSTRUMENTATION,95.54,182.06,SKU-100064
+65,Hydrawave Fuel line coupling series 9,FUEL_DELIVERY,345.56,535.63,SKU-100065
+66,Velocityworks Mounting sleeve series 9,PUMP_MOUNTING,248.39,383.04,SKU-100066
+67,Aerostride Sensor harness series 9,INSTRUMENTATION,117.66,226.7,SKU-100067
+68,Velocityworks Bench adapter series 9,INSPECTION_EQUIPMENT,190.03,350.94,SKU-100068
+69,Summitpulse Connector housing series 9,ELECTRICAL_SYSTEMS,345.77,487.87,SKU-100069
+70,Ironkinetic Feed line seal series 9,FLUID_SYSTEMS,50.03,90.22,SKU-100070
+71,Velocityworks Alignment pin series 9,WORKSHOP_TOOLING,186.79,374.02,SKU-100071
+72,Asterion Works Probe clamp series 9,THERMAL_INSTRUMENTATION,320.13,566.28,SKU-100072
+73,Hydrawave Fuel line coupling series 10,FUEL_DELIVERY,36.85,75.84,SKU-100073
+74,Canyonridge Mounting sleeve series 10,PUMP_MOUNTING,62.5,89.61,SKU-100074
+75,Summitpulse Sensor harness series 10,INSTRUMENTATION,18.47,31.88,SKU-100075
+76,Trailforge Bench adapter series 10,INSPECTION_EQUIPMENT,67.03,126.17,SKU-100076
+77,Aerostride Connector housing series 10,ELECTRICAL_SYSTEMS,55.24,90.25,SKU-100077
+78,Hydrawave Feed line seal series 10,FLUID_SYSTEMS,38.29,80.48,SKU-100078
+79,Ironkinetic Alignment pin series 10,WORKSHOP_TOOLING,30.55,69.22,SKU-100079
+80,Velocityworks Probe clamp series 10,THERMAL_INSTRUMENTATION,108.46,170.35,SKU-100080
+81,Aerostride Fuel line coupling series 11,FUEL_DELIVERY,212.18,413.9,SKU-100081
+82,Asterion Works Mounting sleeve series 11,PUMP_MOUNTING,116.25,177.94,SKU-100082
+83,Ironkinetic Sensor harness series 11,INSTRUMENTATION,32.81,56.63,SKU-100083
+84,Canyonridge Bench adapter series 11,INSPECTION_EQUIPMENT,215.34,305.85,SKU-100084
+85,Trailforge Connector housing series 11,ELECTRICAL_SYSTEMS,197.08,339.88,SKU-100085
+86,Velocityworks Feed line seal series 11,FLUID_SYSTEMS,69.81,86.04,SKU-100086
+87,Summitpulse Alignment pin series 11,WORKSHOP_TOOLING,53.17,86.3,SKU-100087
+88,Trailforge Fuel Flow Sensor,INSTRUMENTATION,8.53,15.17,SKU-100088
+89,Velocityworks BRACKET-B,PUMP_MOUNTING,7.91,12.03,SKU-100089
+90,Trailforge Mounting sleeve series 1,PUMP_MOUNTING,204.57,257.07,SKU-100090
+91,Velocityworks Fuel Pump Assembly,FUEL_DELIVERY,69.1,162.66,SKU-100091
+92,Hydrawave Bench adapter series 1,INSPECTION_EQUIPMENT,18.11,25.07,SKU-100092
+93,Trailforge Connector housing series 1,ELECTRICAL_SYSTEMS,24.49,46.51,SKU-100093
+94,Ironkinetic Feed line seal series 1,FLUID_SYSTEMS,77.19,111.68,SKU-100094
+95,Canyonridge Alignment pin series 1,WORKSHOP_TOOLING,88.75,172.1,SKU-100095
+96,Velocityworks Pump Inlet Adapter,FUEL_DELIVERY,183.5,283.78,SKU-100096
+97,Trailforge Pump Temperature Probe,INSTRUMENTATION,13.91,29.61,SKU-100097
+98,Summitpulse Mounting sleeve series 2,PUMP_MOUNTING,68.78,141.81,SKU-100098
+99,Ironkinetic Mounting Inspection Gauge,INSPECTION_EQUIPMENT,102.88,163.13,SKU-100099
+100,Ironkinetic Bench adapter series 2,INSPECTION_EQUIPMENT,217.88,274.41,SKU-100100
+101,Asterion Works Connector housing series 2,ELECTRICAL_SYSTEMS,55.76,122.11,SKU-100101
+102,Summitpulse Feed line seal series 2,FLUID_SYSTEMS,40.15,62.44,SKU-100102
+103,Summitpulse Alignment pin series 2,WORKSHOP_TOOLING,319.48,477.9,SKU-100103
+104,Ironkinetic Leak Test Fixture,INSPECTION_EQUIPMENT,251.37,365.59,SKU-100104
+105,Nordcrest Fuel line coupling series 3,FUEL_DELIVERY,21.33,41.61,SKU-100105
+106,Nordcrest Mounting sleeve series 3,PUMP_MOUNTING,48.17,77.98,SKU-100106
+107,Nordcrest Sensor harness series 3,INSTRUMENTATION,13.68,24.54,SKU-100107
+108,Hydrawave Bench adapter series 3,INSPECTION_EQUIPMENT,146.96,230.76,SKU-100108
+109,Ironkinetic Connector housing series 3,ELECTRICAL_SYSTEMS,57.22,81.2,SKU-100109
+110,Canyonridge Feed line seal series 3,FLUID_SYSTEMS,300.36,422.72,SKU-100110
+111,Velocityworks Pump Outlet Fitting,FUEL_DELIVERY,6.84,9.91,SKU-100111
+112,Ironkinetic Inspection Mirror,INSPECTION_EQUIPMENT,122.34,196.2,SKU-100112
+113,Summitpulse Fuel line coupling series 4,FUEL_DELIVERY,51.55,105.01,SKU-100113
+114,Ironkinetic Mounting sleeve series 4,PUMP_MOUNTING,161.5,220.98,SKU-100114
+115,Nordcrest Sensor harness series 4,INSTRUMENTATION,38.35,91.01,SKU-100115
+116,Nordcrest Bench adapter series 4,INSPECTION_EQUIPMENT,41.14,90.46,SKU-100116
+117,Trailforge Fuel Pressure Transducer,INSTRUMENTATION,118.23,191.99,SKU-100117
+118,Hydrawave Feed line seal series 4,FLUID_SYSTEMS,14.71,26.27,SKU-100118
+119,Asterion Works Alignment pin series 4,WORKSHOP_TOOLING,181.34,340.92,SKU-100119
+120,Hydrawave Probe clamp series 4,THERMAL_INSTRUMENTATION,42.48,72.97,SKU-100120
+121,Aerostride Fuel line coupling series 5,FUEL_DELIVERY,59.67,132.1,SKU-100121
+122,Velocityworks Mounting sleeve series 5,PUMP_MOUNTING,120.94,250.78,SKU-100122
+123,Velocityworks Sensor harness series 5,INSTRUMENTATION,41.05,72.37,SKU-100123
+124,Velocityworks Bench adapter series 5,INSPECTION_EQUIPMENT,29.31,43.4,SKU-100124
+125,Trailforge Connector housing series 5,ELECTRICAL_SYSTEMS,23.88,56.02,SKU-100125
+126,Velocityworks Feed line seal series 5,FLUID_SYSTEMS,136.29,211.05,SKU-100126
+127,Hydrawave Alignment pin series 5,WORKSHOP_TOOLING,40.56,88.58,SKU-100127
+128,Aerostride Probe clamp series 5,THERMAL_INSTRUMENTATION,71.6,138.47,SKU-100128
+129,Velocityworks Pump Mount Spacer,PUMP_MOUNTING,68.13,138,SKU-100129
+130,Ironkinetic Mounting sleeve series 6,PUMP_MOUNTING,7.69,10.44,SKU-100130
+131,Nordcrest Sensor harness series 6,INSTRUMENTATION,114.51,231.72,SKU-100131
+132,Ironkinetic Torque Wrench,INSPECTION_EQUIPMENT,121.58,201.84,SKU-100132
+133,Canyonridge Connector housing series 6,ELECTRICAL_SYSTEMS,188.96,399.11,SKU-100133
+134,Velocityworks Feed line seal series 6,FLUID_SYSTEMS,20.38,33.45,SKU-100134
+135,Asterion Works Alignment pin series 6,WORKSHOP_TOOLING,82.43,154.45,SKU-100135
+136,Hydrawave Probe clamp series 6,THERMAL_INSTRUMENTATION,121.55,266.82,SKU-100136
+137,Summitpulse Fuel line coupling series 7,FUEL_DELIVERY,139.74,220.43,SKU-100137
+138,Trailforge Mounting sleeve series 7,PUMP_MOUNTING,54.52,111.19,SKU-100138
+139,Velocityworks Sensor harness series 7,INSTRUMENTATION,143.86,264.93,SKU-100139
+140,Canyonridge Bench adapter series 7,INSPECTION_EQUIPMENT,29.74,55.33,SKU-100140
+141,Summitpulse Connector housing series 7,ELECTRICAL_SYSTEMS,63.98,106.98,SKU-100141
+142,Aerostride Feed line seal series 7,FLUID_SYSTEMS,129.08,177.64,SKU-100142
+143,Aerostride Alignment pin series 7,WORKSHOP_TOOLING,78.66,112.89,SKU-100143
+144,Ironkinetic Probe clamp series 7,THERMAL_INSTRUMENTATION,130.52,204.04,SKU-100144
+145,Trailforge Fuel line coupling series 8,FUEL_DELIVERY,110.01,228.53,SKU-100145
+146,Velocityworks Mounting sleeve series 8,PUMP_MOUNTING,105.14,138.82,SKU-100146
+147,Summitpulse Sensor harness series 8,INSTRUMENTATION,194.49,365.1,SKU-100147
+148,Trailforge Bench adapter series 8,INSPECTION_EQUIPMENT,179.13,290.58,SKU-100148
+149,Hydrawave Connector housing series 8,ELECTRICAL_SYSTEMS,346.2,442.95,SKU-100149
+150,Canyonridge Feed line seal series 8,FLUID_SYSTEMS,27.03,52.96,SKU-100150
+151,Canyonridge Alignment pin series 8,WORKSHOP_TOOLING,229.5,343.2,SKU-100151
+152,Asterion Works Probe clamp series 8,THERMAL_INSTRUMENTATION,95.54,182.06,SKU-100152
+153,Hydrawave Fuel line coupling series 9,FUEL_DELIVERY,345.56,535.63,SKU-100153
+154,Velocityworks Mounting sleeve series 9,PUMP_MOUNTING,248.39,383.04,SKU-100154
+155,Aerostride Sensor harness series 9,INSTRUMENTATION,117.66,226.7,SKU-100155
+156,Velocityworks Bench adapter series 9,INSPECTION_EQUIPMENT,190.03,350.94,SKU-100156
+157,Summitpulse Connector housing series 9,ELECTRICAL_SYSTEMS,345.77,487.87,SKU-100157
+158,Ironkinetic Feed line seal series 9,FLUID_SYSTEMS,50.03,90.22,SKU-100158
+159,Velocityworks Alignment pin series 9,WORKSHOP_TOOLING,186.79,374.02,SKU-100159
+160,Asterion Works Probe clamp series 9,THERMAL_INSTRUMENTATION,320.13,566.28,SKU-100160
+161,Hydrawave Fuel line coupling series 10,FUEL_DELIVERY,36.85,75.84,SKU-100161
+162,Canyonridge Mounting sleeve series 10,PUMP_MOUNTING,62.5,89.61,SKU-100162
+163,Summitpulse Sensor harness series 10,INSTRUMENTATION,18.47,31.88,SKU-100163
+164,Trailforge Bench adapter series 10,INSPECTION_EQUIPMENT,67.03,126.17,SKU-100164
+165,Aerostride Connector housing series 10,ELECTRICAL_SYSTEMS,55.24,90.25,SKU-100165
+166,Hydrawave Feed line seal series 10,FLUID_SYSTEMS,38.29,80.48,SKU-100166
+167,Ironkinetic Alignment pin series 10,WORKSHOP_TOOLING,30.55,69.22,SKU-100167
+168,Velocityworks Probe clamp series 10,THERMAL_INSTRUMENTATION,108.46,170.35,SKU-100168
+169,Aerostride Fuel line coupling series 11,FUEL_DELIVERY,212.18,413.9,SKU-100169
+170,Asterion Works Mounting sleeve series 11,PUMP_MOUNTING,116.25,177.94,SKU-100170
+171,Ironkinetic Sensor harness series 11,INSTRUMENTATION,32.81,56.63,SKU-100171
+172,Canyonridge Bench adapter series 11,INSPECTION_EQUIPMENT,215.34,305.85,SKU-100172
+173,Trailforge Connector housing series 11,ELECTRICAL_SYSTEMS,197.08,339.88,SKU-100173
+174,Velocityworks Feed line seal series 11,FLUID_SYSTEMS,69.81,86.04,SKU-100174
+175,Summitpulse Alignment pin series 11,WORKSHOP_TOOLING,53.17,86.3,SKU-100175
+176,Trailforge Fuel Flow Sensor,INSTRUMENTATION,8.53,15.17,SKU-100176
+177,Velocityworks BRACKET-B,PUMP_MOUNTING,7.91,12.03,SKU-100177
+178,Trailforge Mounting sleeve series 1,PUMP_MOUNTING,204.57,257.07,SKU-100178
+179,Velocityworks Fuel Pump Assembly,FUEL_DELIVERY,69.1,162.66,SKU-100179
+180,Hydrawave Bench adapter series 1,INSPECTION_EQUIPMENT,18.11,25.07,SKU-100180
+181,Trailforge Connector housing series 1,ELECTRICAL_SYSTEMS,24.49,46.51,SKU-100181
+182,Ironkinetic Feed line seal series 1,FLUID_SYSTEMS,77.19,111.68,SKU-100182
+183,Canyonridge Alignment pin series 1,WORKSHOP_TOOLING,88.75,172.1,SKU-100183
+184,Velocityworks Pump Inlet Adapter,FUEL_DELIVERY,183.5,283.78,SKU-100184
+185,Trailforge Pump Temperature Probe,INSTRUMENTATION,13.91,29.61,SKU-100185
+186,Summitpulse Mounting sleeve series 2,PUMP_MOUNTING,68.78,141.81,SKU-100186
+187,Ironkinetic Mounting Inspection Gauge,INSPECTION_EQUIPMENT,102.88,163.13,SKU-100187
+188,Ironkinetic Bench adapter series 2,INSPECTION_EQUIPMENT,217.88,274.41,SKU-100188
+189,Asterion Works Connector housing series 2,ELECTRICAL_SYSTEMS,55.76,122.11,SKU-100189
+190,Summitpulse Feed line seal series 2,FLUID_SYSTEMS,40.15,62.44,SKU-100190
+191,Summitpulse Alignment pin series 2,WORKSHOP_TOOLING,319.48,477.9,SKU-100191
+192,Ironkinetic Leak Test Fixture,INSPECTION_EQUIPMENT,251.37,365.59,SKU-100192
+193,Nordcrest Fuel line coupling series 3,FUEL_DELIVERY,21.33,41.61,SKU-100193
+194,Nordcrest Mounting sleeve series 3,PUMP_MOUNTING,48.17,77.98,SKU-100194
+195,Nordcrest Sensor harness series 3,INSTRUMENTATION,13.68,24.54,SKU-100195
+196,Hydrawave Bench adapter series 3,INSPECTION_EQUIPMENT,146.96,230.76,SKU-100196
+197,Ironkinetic Connector housing series 3,ELECTRICAL_SYSTEMS,57.22,81.2,SKU-100197
+198,Canyonridge Feed line seal series 3,FLUID_SYSTEMS,300.36,422.72,SKU-100198
+199,Velocityworks Pump Outlet Fitting,FUEL_DELIVERY,6.84,9.91,SKU-100199
+200,Ironkinetic Inspection Mirror,INSPECTION_EQUIPMENT,122.34,196.2,SKU-100200

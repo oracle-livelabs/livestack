@@ -1,0 +1,13 @@
+product_id,sku,product_name,category,core_name,image_file,width,height,source_name,source_query,source_title,source_thumbnail,source_image,source_page
+1,SKU-100001,Velocityworks BRACKET-B,Pump Mounting,BRACKET-B,SKU-100001_bracket-b.jpg,383,277,AI-generated,,BRACKET-B — Asterion engineering component illustration,,,
+3,SKU-100003,Velocityworks Fuel Pump Assembly,Fuel Delivery,Fuel Pump Assembly,SKU-100003_fuel-pump-assembly.jpg,1200,800,AI-generated,,Fuel Pump Assembly — Asterion engineering component illustration,,,
+8,SKU-100008,Velocityworks Pump Inlet Adapter,Fuel Delivery,Pump Inlet Adapter,SKU-100008_pump-inlet-adapter.jpg,1200,800,AI-generated,,Pump Inlet Adapter — Asterion engineering component illustration,,,
+9,SKU-100009,Trailforge Pump Temperature Probe,Instrumentation,Pump Temperature Probe,SKU-100009_pump-temperature-probe.jpg,1200,800,AI-generated,,Pump Temperature Probe — Asterion engineering component illustration,,,
+11,SKU-100011,Ironkinetic Mounting Inspection Gauge,Inspection Equipment,Mounting Inspection Gauge,SKU-100011_mounting-inspection-gauge.jpg,1200,675,AI-generated,,Mounting Inspection Gauge — Asterion engineering component illustration,,,
+16,SKU-100016,Ironkinetic Leak Test Fixture,Inspection Equipment,Leak Test Fixture,SKU-100016_leak-test-fixture.jpg,1200,800,AI-generated,,Leak Test Fixture — Asterion engineering component illustration,,,
+23,SKU-100023,Velocityworks Pump Outlet Fitting,Fuel Delivery,Pump Outlet Fitting,SKU-100023_pump-outlet-fitting.jpg,1200,800,AI-generated,,Pump Outlet Fitting — Asterion engineering component illustration,,,
+24,SKU-100024,Ironkinetic Inspection Mirror,Inspection Equipment,Inspection Mirror,SKU-100024_inspection-mirror.jpg,1200,675,AI-generated,,Inspection Mirror — Asterion engineering component illustration,,,
+29,SKU-100029,Trailforge Fuel Pressure Transducer,Instrumentation,Fuel Pressure Transducer,SKU-100029_fuel-pressure-transducer.jpg,383,270,AI-generated,,Fuel Pressure Transducer — Asterion engineering component illustration,,,
+41,SKU-100041,Velocityworks Pump Mount Spacer,Pump Mounting,Pump Mount Spacer,SKU-100041_pump-mount-spacer.jpg,378,270,AI-generated,,Pump Mount Spacer — Asterion engineering component illustration,,,
+44,SKU-100044,Ironkinetic Torque Wrench,Inspection Equipment,Torque Wrench,SKU-100044_torque-wrench.jpg,364,270,AI-generated,,Torque Wrench — Asterion engineering component illustration,,,
+88,SKU-100088,Trailforge Fuel Flow Sensor,Instrumentation,Fuel Flow Sensor,SKU-100088_fuel-flow-sensor.jpg,383,270,AI-generated,,Fuel Flow Sensor — Asterion engineering component illustration,,,

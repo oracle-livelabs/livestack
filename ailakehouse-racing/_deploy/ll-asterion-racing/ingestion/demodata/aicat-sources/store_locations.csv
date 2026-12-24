@@ -1,0 +1,7 @@
+store_id,location,manager,opened_date,channel_type,store_type
+1,"6769 Sunset Ln, Dallas, TX 75206",Engineering and Assembly Operations,2022-06-07,ENGINEERING,WAREHOUSE
+2,"6221 Washington Ln, San Diego, CA 92105",Inspection Operations,2023-02-17,ENGINEERING,MICRO
+3,"1821 Broad Ct, Columbus, OH 43203",Circuit Receiving Operations,2025-09-08,ENGINEERING,DISTRIBUTION
+4,"1906 Oak Blvd, Austin, TX 78702",Austin Test Operations 04 Operations,2022-06-30,ENGINEERING,WAREHOUSE
+5,"120 Magnolia Ln, Indianapolis, IN 46202",Indianapolis Parts Depot 05 Operations,2022-10-13,ENGINEERING,MICRO
+6,"2500 Park St, Austin, TX 78702",Austin Engine Workshop 06 Operations,2021-01-19,ENGINEERING,DISTRIBUTION

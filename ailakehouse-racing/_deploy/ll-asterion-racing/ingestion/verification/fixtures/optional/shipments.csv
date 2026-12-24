@@ -1,0 +1,2 @@
+shipment_id,order_id,center_id,carrier,tracking_number,ship_status,distance_km,estimated_hours,ship_cost,routed_at,completed_at,created_at
+1,1,1,Asterion Track Logistics,AST-TR-00003,in_transit,43,7,6.00,2026-05-03T08:00:00+00:00,,

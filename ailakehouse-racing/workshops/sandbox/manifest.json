@@ -11,7 +11,7 @@
     },
     {
       "title": "Foundation Event Path (75 Minutes)",
-      "filename": "../../foundation-event/foundation-event.md"
+      "filename": "../../foundation-path/foundation-path.md"
     },
     {
       "title": "10 Minute Recommended Path",
@@ -26,12 +26,8 @@
       "filename": "../../extended/extended.md"
     },
     {
-      "title": "Catalog: Data Catalog and AI Assist",
+      "title": "Catalog: Data Catalog and AI Table Explain",
       "filename": "../../data-catalog/data-catalog.md"
-    },
-    {
-      "title": "Process: Table AI Assist",
-      "filename": "../../table-ai-assist/table-ai-assist.md"
     },
     {
       "title": "Ingest: Batch and File Loading",
@@ -46,7 +42,7 @@
       "filename": "../../change-data-capture/change-data-capture.md"
     },
     {
-      "title": "Process: Add an Iceberg Catalog Server",
+      "title": "Process: Explore an Apache Iceberg Catalog Server",
       "filename": "../../add-catalog-server/add-catalog-server.md"
     },
     {
@@ -82,7 +78,7 @@
       "filename": "../../kit-orders-and-fulfillment/kit-orders-and-fulfillment.md"
     },
     {
-      "title": "Serve AI: Semantic and Visual Discovery",
+      "title": "Serve AI: Engineering Discovery",
       "filename": "../../engineering-discovery/engineering-discovery.md"
     },
     {
@@ -94,11 +90,11 @@
       "filename": "../../racing-operations-agents/racing-operations-agents.md"
     },
     {
-      "title": "Serve AI: Cooling and Readiness Predictions",
+      "title": "Serve AI: Procurement & Inventory Predictions",
       "filename": "../../cooling-and-readiness-predictions/cooling-and-readiness-predictions.md"
     },
     {
-      "title": "Admin: LiveStack Configuration",
+      "title": "LiveStack Administration: LiveStack Configuration",
       "filename": "../../livestack-configuration/livestack-configuration.md"
     },
     {

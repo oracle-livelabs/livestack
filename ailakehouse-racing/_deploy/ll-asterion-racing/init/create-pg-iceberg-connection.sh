@@ -1707,7 +1707,8 @@ payload = {"bulkLoadName": os.environ["DEMO_DATA_LOAD_NAME"], "parentProjectID":
            "parentProjectName": project["name"], "parentFolder": "DefaultFolder", "bulkLoadMode": "ICEBERG_INCREMENTAL",
            "sourceTechno": "ORACLE", "targetTechno": "APACHE_ICEBERG", "sourceModel": model(source_schema, "ORACLE", ["TABLE", "VIEW"]),
            "targetModel": model(target_schema, "APACHE_ICEBERG", ["TABLE"]), "chunkSize": 5,
-           "sourceTables": [{"sourceTableName": os.environ["DEMO_DATA_LOAD_SOURCE_TABLE"], "targetPreloadAction": "APPEND"}]}
+           "sourceTables": [{"sourceTableName": table, "targetPreloadAction": "APPEND"}
+                            for table in dict.fromkeys([os.environ["DEMO_DATA_LOAD_SOURCE_TABLE"], "AIEL_PUMP_SOURCE"])]}
 json.dump(payload, open(sys.argv[4], "w", encoding="utf-8"), separators=(",", ":"))
 PY
   [[ -s "${payload_file}" ]] || return 1

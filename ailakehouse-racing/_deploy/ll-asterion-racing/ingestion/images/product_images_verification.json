@@ -1,0 +1,12 @@
+{
+  "catalog_rows": 88,
+  "manifest_rows": 0,
+  "image_files": 650,
+  "unique_image_hashes": 650,
+  "dimension_failures": [],
+  "duplicate_groups": [],
+  "render_failures": [],
+  "cores": 0,
+  "source_names": {},
+  "output_dir": "ingestion/images"
+}

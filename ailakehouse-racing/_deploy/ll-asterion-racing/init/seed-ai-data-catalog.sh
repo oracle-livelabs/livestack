@@ -28,29 +28,46 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 main() {
   local name
   local env_args=()
-  export ASTERION_NATIVE_CATALOG_SEED=true
-  export ORACLE_USER=PG ORACLE_PASSWORD="${ADB_STREAM_SCHEMA_PASSWORD:-$DBPASSWORD}"
-  for name in ASTERION_NATIVE_CATALOG_SEED ORACLE_USER ORACLE_PASSWORD AI_DATA_CATALOG_ENABLED AI_DATA_CATALOG_URL AI_DATA_CATALOG_WAREHOUSE \
+  for name in AI_DATA_CATALOG_ENABLED AI_DATA_CATALOG_URL AI_DATA_CATALOG_WAREHOUSE \
     AI_DATA_CATALOG_SCHEMA AI_DATA_CATALOG_NAME AI_DATA_CATALOG_STORAGE_CREDENTIAL AI_DATA_CATALOG_S3_ENDPOINT \
     GRAVITINO_S3_ENDPOINT GRAVITINO_S3_REGION GRAVITINO_S3_ACCESS_KEY_ID \
     GRAVITINO_S3_SECRET_ACCESS_KEY DBPASSWORD ADB_STREAM_SCHEMA_PASSWORD; do
-    [[ -n "${!name:-}" ]] && env_args+=(--env "${name}")
+    [[ -v "${name}" ]] && env_args+=(--env "${name}")
   done
   podman run --rm --userns=keep-id --network=host "${env_args[@]}" \
     -v "${INGESTION_DIR}/iceberg-seeder:/workspace/seeder:ro,z" \
-    -v "${INGESTION_DIR}/demodata/bronze:/workspace/app/demodata/bronze:ro,z" \
-    --entrypoint python localhost/iceberg-seeder:latest /workspace/seeder/seed_designs.py || return 1
+    -v "${INGESTION_DIR}/demodata/aicat-sources:/sources:ro,z" \
+    -v "${WORK_DIR}:/output:Z" --entrypoint python \
+    localhost/iceberg-seeder:latest /workspace/seeder/seed_ai_catalog.py || return 1
+  [[ -s "${WORK_DIR}/external-tables.sql" ]] || return 1
 
-  export ORACLE_CONNECTION_STRING="$SERVICE_NAME" ORACLE_WALLET_LOCATION=/wallet
-  export ORACLE_WALLET_PASSWORD="${ADB_WALLET_PASSWORD:-$DBPASSWORD}"
-  for name in ORACLE_CONNECTION_STRING ORACLE_WALLET_LOCATION ORACLE_WALLET_PASSWORD; do
-    env_args+=(--env "$name")
-  done
-  podman run --rm --pull=never --userns=keep-id --network=host "${env_args[@]}" \
-    -v "${INGESTION_DIR}:/workspace/app:ro,z" -v "${WALLET_DIR}:/wallet:ro,z" \
-    -v ingestion_app-node-modules:/workspace/app/node_modules -w /workspace/app \
-    docker.io/node:26-bookworm node scripts/register-iceberg.js --native
-
+  [[ "${SERVICE_NAME:-}" =~ ^[A-Za-z0-9_]+$ ]] || return 1
+  [[ "${AI_DATA_CATALOG_SCHEMA:-PG}" =~ ^[A-Za-z][A-Za-z0-9_]*$ ]] || return 1
+  [[ -f "${WALLET_DIR}/tnsnames.ora" ]] || return 1
+  mkdir "${WORK_DIR}/wallet" || return 1
+  cp -R "${WALLET_DIR}/." "${WORK_DIR}/wallet/" || return 1
+  if [[ -f "${WORK_DIR}/wallet/ojdbc.properties" ]]; then
+    sed -i "s#/wallet#${WORK_DIR}/wallet#g" "${WORK_DIR}/wallet/ojdbc.properties" || return 1
+  fi
+  export TNS_ADMIN="${WORK_DIR}/wallet"
+  local password="${ADB_STREAM_SCHEMA_PASSWORD:-${DBPASSWORD}}"
+  password="${password//\"/\"\"}"
+  # Keep SQLcl error context (which may echo SQL literals) out of service logs.
+  if ! sql -s /nolog >"${WORK_DIR}/sql.log" 2>&1 <<SQL
+SET ECHO OFF
+SET DEFINE OFF
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+CONNECT "${AI_DATA_CATALOG_SCHEMA:-PG}"/"${password}"@"${SERVICE_NAME}"
+@${WORK_DIR}/external-tables.sql
+SQL
+  then
+    log "External-table setup failed ($(grep -oE 'ORA-[0-9]+|SP2-[0-9]+' "${WORK_DIR}/sql.log" | sort -u | tr '\n' ' ')); no existing tables dropped."
+    return 1
+  fi
+  [[ "$(grep -c '^VERIFIED EXT_' "${WORK_DIR}/sql.log")" == 4 ]] || return 1
+  grep '^VERIFIED ' "${WORK_DIR}/sql.log"
+  log 'All four AI Catalog bronze tables and PG external tables verified.'
 }
 
 if ! main; then

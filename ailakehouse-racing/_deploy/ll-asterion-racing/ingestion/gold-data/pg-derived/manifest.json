@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-22T04:23:30.387670+00:00",
+  "source_files": [
+    "DIM_PRODUCT.csv",
+    "DIM_CUSTOMER.csv",
+    "DIM_STORE.csv",
+    "STORE_ADDRESS.csv",
+    "STORE_GEOCODE.csv",
+    "FACT_SALES.csv",
+    "FACT_INVENTORY_MOVEMENT.csv",
+    "DIM_VENDOR.csv",
+    "PRODUCT_VECTOR_STORE.csv",
+    "RETURNS_AUDIT_BY_STORE.csv"
+  ],
+  "derived_counts": {
+    "brands": 9,
+    "products": 88,
+    "centers": 50,
+    "customers": 32,
+    "orders": 204,
+    "order_items": 408,
+    "inventory": 700,
+    "influencers": 8,
+    "social_posts": 88,
+    "mentions": 88,
+    "forecasts": 278,
+    "regions": 10,
+    "shipments": 101,
+    "connections": 8,
+    "brand_links": 9,
+    "return_entities": 2,
+    "return_relationships": 1,
+    "return_cases": 1,
+    "return_case_entities": 2
+  },
+  "sql_outputs": [
+    "pg-stack/db/data/load_all_data.sql",
+    "pg-stack/db/data/load_gold_seed.sql",
+    "pg-stack/db/data/load_fraud_graph.sql",
+    "pg-stack/db/data/seed_fulfillment_zones.sql"
+  ]
+}

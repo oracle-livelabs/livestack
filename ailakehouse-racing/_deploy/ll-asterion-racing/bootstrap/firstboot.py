@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the host payload before enabling Asterion user services."""
+"""Install the host payload before enabling PeakGear user services."""
 
 import os
 from pathlib import Path, PurePosixPath
@@ -23,13 +23,11 @@ REQUIRED = (
     'init/user-podman.service',
     'init/bronze-files-seed.service',
     'init/seed-bronze-files.py',
-    'ingestion/demodata/bronze/telemetry.jsonl',
-    'ingestion/demodata/bronze/racing.json',
-    'ingestion/demodata/bronze/cooling_design_raw.csv',
-    'ingestion/demodata/bronze/cooling_design_changes.csv',
-    'ingestion/demodata/bronze/cooling_requirements.csv',
-    'ingestion/demodata/bronze/cooling_test_sessions.csv',
-    'ingestion/demodata/bronze/fuel_pump_telemetry.csv',
+    'ingestion/demodata/bronze/product_master_raw.csv',
+    'ingestion/demodata/bronze/inventory_snapshot_raw.csv',
+    'ingestion/demodata/bronze/orders_pos_raw.csv',
+    'ingestion/demodata/bronze/demand_signals_raw.jsonl',
+    'ingestion/demodata/bronze/product_images_manifest_raw.csv',
     'ingestion/compose.yml',
     'ingestion/backend/server.js',
     'ingestion/frontend/package.json',
@@ -190,7 +188,7 @@ def main():
             raise RuntimeError('Installed release marker exists without complete payload')
     start_user_services(HOME)
     (HOME / '.peakgear-release-ready').touch(mode=0o600)
-    print('Asterion release installed and services started')
+    print('PeakGear release installed and services started')
 
 
 if __name__ == '__main__':
@@ -199,5 +197,5 @@ if __name__ == '__main__':
     except Exception as exc:
         # The PAR is a credential. Never include the URL or the underlying
         # urllib exception in systemd logs.
-        print(f'Asterion first boot failed: {exc}', file=sys.stderr)
+        print(f'PeakGear first boot failed: {exc}', file=sys.stderr)
         raise SystemExit(1)

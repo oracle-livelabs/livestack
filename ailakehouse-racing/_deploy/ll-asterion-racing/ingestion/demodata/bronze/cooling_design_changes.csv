@@ -1,3 +1,0 @@
-design_id,design_name,family,added_kg,description,drawing_path,document_id
-B,Design B,Revised inlet,0.4,Revised inlet. Incremental lab update adds fixture-interchangeability evidence; thermal baseline unchanged.,/designs/b.png,DS-B
-B-R2,Design B R2,Revised inlet,0.4,Staging-only drawing revision for the incremental lab. No simulation or sourcing approval.,/designs/b-r2.png,DRW-12

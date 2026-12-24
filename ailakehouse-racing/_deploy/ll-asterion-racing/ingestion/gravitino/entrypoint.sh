@@ -102,18 +102,6 @@ derive_config_values() {
   require_value GRAVITINO_S3_REGION
 }
 
-# A Java properties value has its own escaping rules after shell expansion.
-properties_value() {
-  local value="$1"
-  value="${value//\\/\\\\}"
-  value="${value//$'\t'/\\t}"
-  value="${value//$'\r'/\\r}"
-  value="${value//$'\n'/\\n}"
-  value="${value//$'\f'/\\f}"
-  value="${value// /\\ }"
-  printf '%s' "$value"
-}
-
 write_config() {
   mkdir -p "${CONF_DIR}" "${LOG_DIR}"
   cp -n "${SERVER_DIR}/conf/"* "${CONF_DIR}/" 2>/dev/null || true
@@ -135,16 +123,16 @@ gravitino.iceberg-rest.catalog-backend = custom
 gravitino.iceberg-rest.catalog-backend-impl = ${GRAVITINO_CATALOG_BACKEND_IMPL}
 gravitino.iceberg-rest.catalog-backend-name = ${GRAVITINO_CATALOG_BACKEND_NAME}
 gravitino.iceberg-rest.driver = ${GRAVITINO_JDBC_DRIVER}
-gravitino.iceberg-rest.uri = $(properties_value "$GRAVITINO_JDBC_URI")
-gravitino.iceberg-rest.jdbc.user = $(properties_value "$GRAVITINO_JDBC_USER")
-gravitino.iceberg-rest.jdbc.password = $(properties_value "$GRAVITINO_JDBC_PASSWORD")
+gravitino.iceberg-rest.uri = ${GRAVITINO_JDBC_URI}
+gravitino.iceberg-rest.jdbc.user = ${GRAVITINO_JDBC_USER}
+gravitino.iceberg-rest.jdbc.password = ${GRAVITINO_JDBC_PASSWORD}
 gravitino.iceberg-rest.initialize = ${GRAVITINO_INITIALIZE}
 
-gravitino.iceberg-rest.warehouse = $(properties_value "$GRAVITINO_WAREHOUSE")
+gravitino.iceberg-rest.warehouse = ${GRAVITINO_WAREHOUSE}
 gravitino.iceberg-rest.io-impl = ${GRAVITINO_IO_IMPL:-org.apache.iceberg.aws.s3.S3FileIO}
-gravitino.iceberg-rest.s3-access-key-id = $(properties_value "$GRAVITINO_S3_ACCESS_KEY_ID")
-gravitino.iceberg-rest.s3-secret-access-key = $(properties_value "$GRAVITINO_S3_SECRET_ACCESS_KEY")
-gravitino.iceberg-rest.s3-endpoint = $(properties_value "$GRAVITINO_S3_ENDPOINT")
+gravitino.iceberg-rest.s3-access-key-id = ${GRAVITINO_S3_ACCESS_KEY_ID}
+gravitino.iceberg-rest.s3-secret-access-key = ${GRAVITINO_S3_SECRET_ACCESS_KEY}
+gravitino.iceberg-rest.s3-endpoint = ${GRAVITINO_S3_ENDPOINT}
 gravitino.iceberg-rest.s3-path-style-access = ${GRAVITINO_S3_PATH_STYLE_ACCESS}
 gravitino.iceberg-rest.s3.path-style-access = ${GRAVITINO_S3_PATH_STYLE_ACCESS}
 gravitino.iceberg-rest.s3-region = ${GRAVITINO_S3_REGION}

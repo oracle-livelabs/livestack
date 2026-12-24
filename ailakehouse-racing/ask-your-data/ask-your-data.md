@@ -1,70 +1,113 @@
+
 # Ask Your Data
 
 ## Introduction
 
-In **Serve AI**, select **Ask Your Data**. Each activity uses the Asterion workspace and its connected Oracle services.
+Asterion engineers need answers about simulation results, component availability, and engineering requirements without waiting for a new report. When comparing cooling designs, engineers must determine which designs satisfy the thermal limit before considering the additional mass.
 
-Select AI uses the configured OCI GenAI profile and racing object list to generate SQL and explain results. The Run SQL action checks generated statements, executes the displayed query in a read-only transaction and returns up to 200 rows.
+**Ask Your Data** lets engineers ask these questions in plain language and review the SQL behind database-backed answers. It is a data question interface, not a general-purpose chatbot.
 
-Estimated Time: **8 minutes**
+**Oracle Select AI** in the **Oracle AI Database** translates natural-language questions into SQL against prepared data in the **AI Lakehouse**.
+
+In this scene, you will compare cooling designs using simulation measurements and inspect the generated SQL behind your analysis.
+
+*Asterion video placeholder: Ask Your Data.*
+
+Estimated Time: **10 minutes**
 
 ### Objectives
 
-- Open Ask Your Data
-- Review actions and suggested questions
-- Ask and inspect SQL
-- Compare ways to inspect the response
+In this scene, you will:
 
-## Prerequisites
+- Ask an engineering question about Asterion simulation data.
+- Review the available response modes.
+- Inspect and execute the generated SQL.
+- Compare thermally eligible designs by added mass.
+- See how prepared lakehouse data supports engineering decisions.
 
-The Asterion schema needs an enabled Select AI profile. See the deployment guide for `npm run setup:ai`. [Deployment guide](../_deploy/ll-asterion-racing/README.md)
+## Task 1: Open Ask Your Data
 
-<!-- VIDEO LOCATION
-Capture: A walkthrough of ask your data from the opening navigation through the final verification step.
--->
+![Asterion screenshot placeholder: Sidebar navigation showing Serve AI and Ask Your Data](images/task-1-open-ask-your-data.png)
 
-## Task 1 Open Ask Your Data
+Open **Ask Your Data**:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-1-open-ask-your-data.png
-Capture: Ask Your Data showing the enabled Asterion profile.
--->
+1. In the left sidebar, expand **Serve AI**.
+2. Select **Ask Your Data**.
+3. Confirm that the page title is **Ask Your Data**.
 
-1. In **Serve AI**, select **Ask Your Data**.
-2. Confirm the racing Select AI profile is shown as enabled.
+This page belongs to Serve AI. It provides natural-language access to data that has been prepared for analysis through the AI Lakehouse.
 
-## Task 2 Review actions and suggested questions
+## Task 2: Review the runtime and question options
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-2-review-actions-and-suggested-questions.png
-Capture: The action selector and selected peak-temperature question.
--->
+![Asterion screenshot placeholder: Ask Your Data runtime profile, response modes, and suggested questions](images/task-2-runtime-and-examples.png)
 
-1. Inspect the available actions.
-2. Select the suggested question about peak coolant temperature for each car.
+Review the runtime and question options:
 
-## Task 3 Ask and inspect SQL
+1. Review the active **Oracle Select AI** profile.
+2. Review the available modes: **Narrate**, **Chat**, **Show SQL**, and **Run SQL**.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-3-ask-and-inspect-sql.png
-Capture: The response and generated SQL in the same workspace.
--->
+    | Mode | Description |
+    | --- | --- |
+    | Narrate | Returns a natural-language answer based on database query results. |
+    | Chat | Returns a conversational response from the language model. |
+    | Show SQL | Displays the generated SQL for review. |
+    | Run SQL | Executes the generated SQL and returns the query results. |
 
-1. Choose **Narrate with SQL** and submit.
-2. Review the generated SQL and identify the aggregation and racing data objects.
-3. Use the Operations Dashboard telemetry to compare the result.
+3. Select **Show SQL** under **Mode for the next question**.
+4. Review the suggested questions and locate **Simulation evidence**.
 
-## Task 4 Compare ways to inspect the response
+These modes allow engineers to obtain answers, inspect generated SQL, or review the underlying query results.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-4-compare-ways-to-inspect-the-response.png
-Capture: Run SQL result rows for the sourcing question.
--->
+## Task 3: Compare cooling designs and inspect the SQL
 
-1. Run **Show SQL** for the supplier deadline and budget question, then try **Run SQL**.
-2. Compare the returned supplier with the sourcing scenarios in Operations Dashboard.
+Ask an engineering question about the simulation results and inspect the generated SQL:
 
-## Conclusion and Business Outcome
+1. Select **Simulation evidence** and edit the question:
 
-Racing engineers can use questions as an entry point and inspect the database evidence that supports the response.
+    ```text
+    How close does each design come to the thermal limit, how much mass does it add in kilograms, and which simulation supports each figure?
+    ```
 
+2. Click **Send · Show SQL**.
+3. Under **Inspect generated SQL**, review the generated statement.
+
+![Asterion screenshot placeholder: Simulation evidence question and generated SQL](images/task-3-simulation-generated-sql.png)
+
+4. Confirm that the query retrieves the simulation measurements from `AIEL_SIMS`, including the following columns:
+
+    | Column | Description |
+    | --- | --- |
+    | `DESIGN` | Cooling design alternative |
+    | `PEAK_PCT` | Peak temperature as a percentage of the thermal limit |
+    | `ADDED_KG` | Added mass in kilograms |
+    | `SOURCE_ID` | Supporting simulation identifier |
+
+5. Click **Run this query**.
+6. Review the measurements for `SIM-A`, `SIM-B`, and `SIM-C`.
+
+![Asterion screenshot placeholder: Executed simulation query showing thermal measurements, added mass, and source identifiers](images/task-3-simulation-query-results.png)
+
+7. Identify which designs satisfy the thermal limit.
+8. Compare the added mass of the thermally eligible designs.
+9. Use the **Design selection** suggested question to cross-check your findings.
+
+    > **Note:** A design must satisfy the thermal limit before its added mass is considered. Exclude designs that exceed 100% of the thermal limit.
+
+10. If the generated SQL compares added mass without first establishing thermal eligibility, use **Reuse question** to clarify the requirement and inspect the revised SQL.
+11. Use **Inspect simulation measurements** to verify the difference in added mass between the eligible designs.
+
+The simulation measurements and their source identifiers provide the evidence needed to support an engineering recommendation.
+
+## Conclusion: Business Outcome
+
+Ask Your Data shows how Asterion can make prepared lakehouse data accessible to engineers without hiding how database-backed answers are produced.
+
+**Oracle Select AI** enables engineers to ask questions in plain language, inspect generated SQL, and review the underlying simulation measurements.
+
+For Asterion, this shortens the path from an engineering question to an evidence-based recommendation. Engineers can compare design alternatives using thermal eligibility, added mass, and traceable simulation evidence.
+
+## Acknowledgements
+
+- **Author** - Ley Sylvester December 2026
+- **Contributor** - Kevin Lazarz
+- **Last Updated By/Date** - Ley Sylvester December 2026

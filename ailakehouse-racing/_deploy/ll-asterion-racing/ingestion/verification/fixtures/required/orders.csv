@@ -1,0 +1,2 @@
+order_id,customer_id,order_status,order_total,shipping_cost,fulfillment_center_id,shipping_lat,shipping_lon,estimated_delivery,actual_delivery,social_source_id,demand_score,created_at,updated_at
+1,1,confirmed,1159.18,4.00,1,39.90162,-83.10825,2026-05-05,,1,21,2026-05-01T08:00:00+00:00,

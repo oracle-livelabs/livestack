@@ -399,8 +399,6 @@ services:
       GRAVITINO_S3_PATH_STYLE_ACCESS: ${GRAVITINO_S3_PATH_STYLE_ACCESS:-true}
     volumes:
       - ./demodata/bronze:/workspace/app/demodata/bronze:ro,z
-      - ./iceberg-seeder/seed_designs.py:/workspace/seeder/seed_product_master.py:ro,z
-      - ./iceberg-seeder/oci_file_io.py:/workspace/seeder/oci_file_io.py:ro,z
     networks:
       default:
         aliases:
@@ -429,7 +427,6 @@ services:
           - app
     environment:
       NODE_ENV: production
-      ASTERION_ADMIN_TOKEN: ${ASTERION_ADMIN_TOKEN:-}
       BRONZE_DATA_PAR_URL: ${BRONZE_DATA_PAR_URL:-}
       PORT: 3001
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8505}

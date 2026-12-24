@@ -1,0 +1,2 @@
+center_id,center_name,center_type,address_line1,city,state_province,postal_code,country,latitude,longitude,capacity_units,current_load_pct,is_active,operating_hours,created_at
+1,Engineering and Assembly,warehouse,6769 Sunset Ln,Dallas,TX,75206,US,32.74442,-96.8569,76500,36,1,,

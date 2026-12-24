@@ -1,66 +1,145 @@
-# Cooling Design Catalog
+
+# Engineering Component Catalog
 
 ## Introduction
 
-Expand **Serve Data** and choose **Cooling Design Catalog**. Each activity uses the Asterion workspace and its connected Oracle services.
+**Asterion Racing** engineers and procurement teams need a consistent way to identify components, review their engineering descriptions, and determine inventory availability.
 
-Oracle joins the curated design facts, evidence references and comparison metrics into the Gold cooling watch view. The catalog browses those records and opens their detailed simulation and site data.
+The **Engineering Component Catalog** provides a curated component data product prepared through the **AI Lakehouse**.
 
-Estimated Time: **8 minutes**
+The **Oracle AI Database** brings component identifiers, categories, descriptions, inventory, and engineering signals together in one operational view.
+
+In this scene, you will search the component catalog, verify a mounting bracket by its engineering designation and catalog SKU, and review its availability across engineering facilities.
+
+*Asterion video placeholder: Engineering Component Catalog.*
+
+Estimated Time: **5 minutes**
 
 ### Objectives
 
-- Open the design catalog
-- Review the curated records
-- Search and filter the catalog
-- Open a design detail
+In this scene, you will:
 
-## Prerequisites
+- Review the curated engineering component catalog.
+- Search and filter components by name, SKU, and category.
+- Verify a component's engineering designation and catalog SKU.
+- Review component inventory and available quantities by location.
+- See how curated component data supports engineering and procurement.
 
-Use the provisioned Asterion LiveStack with the shared racing seed data loaded. [Deployment guide](../_deploy/ll-asterion-racing/README.md)
+## Task 1: Open the Engineering Component Catalog
 
-## Task 1 Open the design catalog
+![Asterion screenshot placeholder: Sidebar navigation showing Serve Data and Engineering Component Catalog](images/task-1-open-engineering-component-catalog.png)
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-1-open-the-design-catalog.png
-Capture: The three curated design cards and family filters.
--->
+Open **Engineering Component Catalog**:
 
-1. Expand **Serve Data** and choose **Cooling Design Catalog**.
-2. Confirm all three cooling alternatives appear.
+1. In the left sidebar, expand **Serve Data**.
+2. Select **Engineering Component Catalog**.
+3. Confirm that the page title is **Engineering Component Catalog**.
 
-## Task 2 Review the curated records
+The catalog belongs to Serve Data because it presents curated component data prepared for operational use.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-2-review-the-curated-records.png
-Capture: The Design A, B and C cards with their masses and cooling families visible.
--->
+## Task 2: Review the curated component catalog
 
-1. Compare the drawing, family and added mass on each card.
-2. Identify the installed baseline and the two alternative designs.
+![Asterion screenshot placeholder: Engineering Component Catalog showing summary cards, categories, and component table](images/task-2-review-component-catalog.png)
 
-## Task 3 Search and filter the catalog
+Review the component catalog:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-3-search-and-filter-the-catalog.png
-Capture: The catalog narrowed to Revised inlet with the search input visible.
--->
+1. Review the summary cards:
 
-1. Search for `inlet`, select **Revised inlet** and review the resulting record.
-2. Clear the search and change the filter to **High capacity**.
+    - **Catalog components**
+    - **Categories**
+    - **Source**
 
-## Task 4 Open a design detail
+2. Review the available component categories.
+3. Review the component table and its columns:
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-4-open-a-design-detail.png
-Capture: Design B detail with the two simulation records and specification link.
--->
+    - Component
+    - SKU
+    - Category
+    - Brand
+    - On-hand units
+    - Signals · latest 7 data days
 
-1. Open Design B.
-2. Compare its completed-race and next-race simulation records.
-3. Open the specification and test plan and confirm the revised mounting bracket and physical validation requirements.
+4. Select **Pump Mounting** from the category list.
+5. Review the filtered component records.
 
-## Conclusion and Business Outcome
+![Asterion screenshot placeholder: Component catalog filtered by Pump Mounting](images/task-2-pump-mounting-category.png)
 
-Engineers can find the right design and open its source specification before comparing it with the alternatives.
+The catalog gives engineering and procurement teams a shared reference for component identifiers and operational inventory information.
 
+## Task 3: Search and verify a component
+
+Search for mounting hardware:
+
+1. In the search field, enter:
+
+    ```text
+    bracket
+    ```
+
+2. Click **Search**.
+3. Locate **Velocityworks BRACKET-B**.
+
+![Asterion screenshot placeholder: Component catalog search results showing Velocityworks BRACKET-B](images/task-3-search-bracket.png)
+
+4. Review its engineering designation, SKU, category, and on-hand units.
+5. Confirm that the catalog SKU is:
+
+    ```text
+    SKU-100001
+    ```
+
+6. Replace the search term with `SKU-100001`.
+7. Click **Search** and confirm that the same component is returned.
+
+![Asterion screenshot placeholder: SKU search returning the BRACKET-B component record](images/task-3-verify-component-sku.png)
+
+The engineering designation identifies the part, while the catalog SKU identifies its corresponding procurement record.
+
+**Note:** Catalog search uses case-insensitive text matching against component names, SKUs, categories, and brands. Semantic search by engineering intent is covered in Engineering Component Discovery.
+
+## Task 4: Review component details and inventory
+
+1. Select **Velocityworks BRACKET-B** from the component table.
+2. Review the **Engineering Component Detail** panel.
+3. Review the component image, SKU, category, and engineering description.
+
+![Asterion screenshot placeholder: Engineering Component Detail showing BRACKET-B and its engineering description](images/task-4-bracket-component-detail.png)
+
+4. Locate **Inventory by Location**.
+5. Find the **Engineering and Assembly** facility.
+6. Review its on-hand, reserved, and available quantities.
+
+![Asterion screenshot placeholder: BRACKET-B inventory by location showing on-hand, reserved, and available quantities](images/task-4-component-inventory-by-location.png)
+
+7. Confirm that the available quantity represents:
+
+    ```text
+    Available units = On-hand units - Reserved units
+    ```
+
+8. Review the inventory quantities at another facility, if available.
+9. Review **Linked engineering signals · all dates (top five)**.
+
+![Asterion screenshot placeholder: Linked engineering signals associated with the selected component](images/task-4-linked-engineering-signals.png)
+
+The component detail brings engineering descriptions, inventory balances, and related operational signals together.
+
+**Note:** Inventory quantities and signal counts may change after data refreshes. The catalog table reports recent signals, while the detail panel displays selected linked signals across all dates.
+
+Inventory availability does not establish that a component has passed inspection or received engineering release.
+
+## Conclusion: Business Outcome
+
+The Engineering Component Catalog gives Asterion Racing a shared reference for engineering components and procurement identifiers.
+
+Bronze captures source component and inventory records. Silver standardizes component identifiers and relationships. Gold provides curated component data for operational use.
+
+The catalog allows engineering and procurement teams to verify component identities, review engineering descriptions, and compare available inventory across facilities.
+
+For Asterion, this helps teams identify the correct procurement item and assess its availability using consistent data.
+
+## Acknowledgements
+
+- **Author** - Ley Sylvester December 2026
+- **Contributor** - Kevin Lazarz
+- **Last Updated By/Date** - Ley Sylvester December 2026

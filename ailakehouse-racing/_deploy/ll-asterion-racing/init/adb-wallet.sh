@@ -413,21 +413,6 @@ PY
   mv "${tmp_zip}" "${STUDIO_WALLET_ZIP}"
 }
 
-if [[ ! -s "${WALLET_DIR}/ewallet.pem" ]]; then
-  pem_temp="$(mktemp "${WALLET_DIR}/.ewallet.XXXXXX")"
-  for pkcs12_options in '' '-legacy'; do
-    args=()
-    [[ -z "$pkcs12_options" ]] || args+=("$pkcs12_options")
-    if printf '%s\n%s\n' "$dbpassword" "$dbpassword" | openssl pkcs12 "${args[@]}" \
-      -aes256 -in "${WALLET_DIR}/ewallet.p12" -out "$pem_temp" -passin stdin -passout stdin \
-      >/dev/null 2>&1 && [[ -s "$pem_temp" ]]; then
-      mv -f "$pem_temp" "${WALLET_DIR}/ewallet.pem"
-      break
-    fi
-  done
-  rm -f "$pem_temp"
-  [[ -s "${WALLET_DIR}/ewallet.pem" ]] || { echo 'Unable to prepare the Oracle Thin wallet.' >&2; exit 1; }
-fi
 create_studio_wallet_zip
 
 chmod 700 "${WALLET_DIR}"

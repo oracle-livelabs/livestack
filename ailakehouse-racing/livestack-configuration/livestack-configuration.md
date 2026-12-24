@@ -2,66 +2,62 @@
 
 ## Introduction
 
-Review the service setup and check the shared racing baseline.
+Asterion uses database, streaming, and AI services across its workshop exercises. Before investigating an empty result, check the active connection and whether the required data is available.
 
-The LiveStack configuration view reports service endpoints and the configured ADB schema. Each module separately verifies its database-backed readiness, such as the enabled AI profile or ability to list Iceberg tables.
+Use LiveStack Configuration to inspect service readiness and choose the maintenance action appropriate to the reservation.
 
-Estimated Time: **8 minutes**
+Estimated Time: **5 minutes**
 
 ### Objectives
 
-- Review service endpoints
-- Verify the racing baseline
-- Check optional services
+In this scene, you will:
 
-## Prerequisites
+- Check database and service connections.
+- Verify the demo baseline.
+- Identify when a warehouse load or conversation reset is needed.
 
-Use the deployed Asterion workshop endpoint. [Deployment guide](../_deploy/ll-asterion-racing/README.md)
+## Task 1: Check LiveStack Configuration
 
-## Task 1 Review service endpoints
+![Asterion screenshot placeholder — Active database and LiveStack service status](images/placeholder-asterion-task-1-1.png)
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-1-review-service-endpoints.png
-Capture: LiveStack Configuration listing the configured endpoints with secrets excluded.
--->
+1. Open **LiveStack Admin → LiveStack Configuration**.
 
-1. Open **LiveStack Admin → LiveStack Configuration** and check the assigned ADB schema and configured service endpoints.
-2. Open each required service to verify its workshop sign-in page.
+2. Check the active Autonomous Database service and connected user. Use the **PG** sign-in details here when a Data Studio exercise asks for them.
 
-## Task 2 Verify the racing baseline
+3. Review GoldenGate Stream Analytics and OCI GenAI connectivity for exercises that use those services.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-2-verify-the-racing-baseline.png
-Capture: The dashboard baseline with both cars and all three designs.
--->
+## Task 2: Verify the demo baseline
 
-1. Open Operations Dashboard.
-2. Confirm both cars and all three designs are present.
-3. Open Design B and verify its evidence and pending physical tests.
-4. If seed data is missing, a workshop maintainer can run the repeatable loader.
+Use a preparation or recovery reservation for maintenance that refreshes shared data.
 
-## Task 3 Check optional services
+![Asterion screenshot placeholder — Demo Maintenance baseline readiness and refresh](images/placeholder-asterion-task-2-1.png)
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-3-check-optional-services.png
-Capture: The selected service’s readiness view or successful dataset listing.
--->
+1. Open **Demo Maintenance** and review the current baseline status.
 
-1. Verify the Select AI profile and agent team in their workspaces.
-2. Refresh the streaming and CDC Bronze views and inspect the Iceberg catalog when those services are configured.
+2. When a baseline refresh is required for this reservation, use **Verify & Refresh Demo** or **Load Demo Data**, according to the label shown.
 
-## Task 4 Validate a dataset bundle
+3. Inspect the completion result and the reported data counts. Keep the job identifier and diagnostic if the refresh fails.
 
-<!-- SCREENSHOT REQUIRED
-File: images/task-4-validate-dataset-bundle.png
-Capture: The dataset controls showing the validated ZIP counts and database readiness counts, with the operator token excluded.
--->
+**Note:** A healthy connection and a populated dataset are separate checks. Verify both for the exercise you plan to run.
 
-1. In the operator section, enter the assigned operator token and choose **Check database readiness**. Confirm the baseline race, telemetry, design and image-index counts.
-2. Choose **Download dataset ZIP**. Inspect the manifest, telemetry file, and engineering documents on your workstation.
-3. Select the downloaded ZIP and choose **Validate ZIP**. Compare the reported file counts with the database readiness output.
-4. If your workshop lead has assigned an import exercise, choose **Import records** and monitor the dataset job through completion. Recheck the baseline. The standard import preserves records for keys that already exist.
+## Task 3: Check whether the full warehouse load is needed
 
-## Conclusion and Business Outcome
+The standard baseline supports the prepared walkthrough. The full CSV-backed warehouse load is a separate maintenance operation.
 
-A workshop maintainer can identify which service needs attention before attendees start a lab.
+1. Inspect the warehouse load status and determine whether your assigned activity needs the full dataset.
+
+2. If it does, run the optional full load in the preparation reservation and check its completion status before querying the data.
+
+## Task 4: Reset a conversation only for a replay
+
+![Asterion screenshot placeholder — Conversation state before a clean sourcing replay](images/placeholder-asterion-task-4-1.png)
+
+1. For a fresh sourcing conversation, open **Engineering Sourcing Assistant** and check which conversation is active.
+
+2. Clear the conversation only when you intend to replay that exchange. Start a fresh question and verify that it begins a new conversation.
+
+## Conclusion: Business Outcome
+
+Asterion can distinguish a service connection issue from missing baseline data or an old conversation. Choosing the appropriate operation keeps a workshop reservation ready for engineering work.
+
+## Acknowledgements
