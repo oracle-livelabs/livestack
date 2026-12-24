@@ -1,8 +1,11 @@
-Oracle Stream Analytics installer
+Oracle Stream Analytics 26.3.0.0.0 installer for Linux x86-64
 
-The GGSA/OSA container build expects the installer archive to be present at:
+Download patch 40171565 from My Oracle Support (https://support.oracle.com/).
+Use the original p40171565_263000_Linux-x86-64.zip.
 
-  pg-stack/ggsa/V1054826-01.zip
+SHA-256
+86a233f17142d76e72f7c3e63ec907bee759e0debbda1eb7ec747392a239b0ae
 
-The installer is intentionally not stored in this repository or clean stack bundle.
-Download it manually on the target server before running the compose build.
+For inst.sh, set GGSA_OSA_ARCHIVE_URL to a read-only URL for this file.
+For a direct Compose build, place it in ingestion/ggsa/.
+The PeakGear release and host ZIPs omit the Oracle installer.

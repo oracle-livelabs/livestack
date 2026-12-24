@@ -704,7 +704,7 @@ EOF
   fi
 
   cat > "${OSA_RUNTIME_DIR}/standalone-env.sh" <<EOF
-export OSA_VERSION=26.1.0.0.0
+export OSA_VERSION=26.3.0.0.0
 
 export OSA_API_SERVER_PORT=${OSA_API_SERVER_PORT}
 export OSA_API_SERVER_SPORT=${OSA_API_SERVER_SPORT}
