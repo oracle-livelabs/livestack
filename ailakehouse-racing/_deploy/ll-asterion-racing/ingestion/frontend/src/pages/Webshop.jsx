@@ -10,10 +10,10 @@ import { IMPORTANCE_CONTENT } from '../content/importanceContent';
 
 const PAGE_SIZE = 16;
 const examples = [
-  'Find the revised mounting bracket for the Design B assembly',
-  'Measure pump temperature with a probe during a test run',
-  'Find an inspection gauge to check the installed bracket',
-  'Find an adapter for the fuel pump inlet',
+  'Find a component that secures the fuel pump to the Design B mount.',
+  'Find a temperature probe for measuring fuel-pump temperature during a race simulation.',
+  'Find an inspection gauge for checking the installed mounting bracket.',
+  'Find an adapter for connecting the fuel supply line to the pump inlet.',
 ];
 
 function ComponentCard({ component, showImage, onSample }) {
@@ -218,15 +218,18 @@ FETCH FIRST :topK ROWS ONLY`} />
                 value={queryInput}
                 onChange={(event) => setQueryInput(event.target.value)}
                 aria-label="Search by engineering function"
-                placeholder="Describe a function, test or mounting requirement"
+                placeholder="Describe the component you need..."
               />
               <button type="submit" className="btn-primary text-sm" disabled={loading}>
                 {loading ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Search size={15} aria-hidden="true" />}
                 Search
               </button>
             </form>
-            <div className="component-examples" aria-label="Suggested searches">{examples.map(text =>
-              <button type="button" key={text} disabled={imageLoading} onClick={() => searchCatalog(text)}>{text}</button>)}</div>
+            <details className="component-suggestions">
+              <summary>Suggested searches</summary>
+              <div className="component-examples">{examples.map(text =>
+                <button type="button" key={text} disabled={imageLoading} onClick={() => searchCatalog(text)}>{text}</button>)}</div>
+            </details>
           </div>
 
           <div className="webshop-discovery-option">

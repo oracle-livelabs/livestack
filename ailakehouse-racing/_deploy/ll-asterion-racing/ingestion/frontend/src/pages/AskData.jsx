@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { useData } from '../hooks/useData';
-import { api, apiFetch } from '../utils/api';
+import { api } from '../utils/api';
 import ImportanceModal, { ImportanceButton } from '../components/ImportanceModal';
 import { FeatureBadge, SqlBlock, DiagramBox } from '../components/OracleInfoPanel';
 import { RegisterOraclePanel } from '../context/OraclePanelContext';
@@ -55,36 +54,7 @@ function AssistantMarkdown({ children }) {
   );
 }
 
-function SimulationComparison() {
-  const evidence = useData(() => apiFetch('/engineering/evidence'), []);
-  const simulations = evidence.data?.simulations || [];
-  const massScale = Math.max(0, ...simulations.map(row => row.ADDED_KG ?? 0));
-  return <section className="engineering-panel">
-    <h3>Simulation measurements</h3>
-    <p>Check thermal eligibility first, then compare added mass among the qualifying designs.</p>
-          {evidence.loading ? <p role="status">Reading simulations…</p>
-            : evidence.error ? <p role="alert">Simulation comparison is unavailable. Refresh measurements to retry.</p>
-            : !simulations.length ? <p>No simulations returned.</p>
-            : <div className="simulation-scroll"><table>
-              <caption>Simulated peak relative to the operating limit</caption>
-              <thead><tr><th>Simulation</th><th>Peak</th><th>Thermal eligibility</th><th>Added mass</th></tr></thead>
-              <tbody>{simulations.map(row => {
-                const known = row.PEAK_PCT != null;
-                const eligible = known && row.PEAK_PCT <= 100;
-                return <tr key={row.SOURCE_ID}><th scope="row">{row.SOURCE_ID}</th>
-                  <td>{known ? row.PEAK_PCT + '%' : 'Unavailable'}</td>
-                  <td><span className={'thermal-state ' + (known ? eligible ? 'eligible' : 'over-limit' : '')}>
-                    {known ? eligible ? 'Within limit' : 'Over limit' : 'Unknown'}</span></td>
-                  <td className="mass-reading">{row.ADDED_KG != null ? <>{row.ADDED_KG} kg
-                    {massScale > 0 && <meter aria-label={row.SOURCE_ID + ' added mass in kilograms'} min={0} max={massScale} value={row.ADDED_KG} />}</> : 'Unavailable'}</td></tr>;
-              })}</tbody>
-            </table></div>}
-    <button type="button" onClick={evidence.refetch} disabled={evidence.loading}>Refresh measurements</button>
-  </section>;
-}
-
 export default function AskData() {
-  const [showMeasurements, setShowMeasurements] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -96,6 +66,7 @@ export default function AskData() {
   const [showImportance, setShowImportance] = useState(false);
   const inputRef = useRef(null);
   const busy = useRef(false);
+  const nextMessageId = useRef(0);
   const activeProfile = profiles.find((p) => p.name === profile) || profiles[0] || RUNTIME_LOADING_PROFILE;
   const activeModelLabel = activeProfile.model || 'Model unavailable';
   const isRuntimeLoading = profilesLoading;
@@ -146,16 +117,16 @@ export default function AskData() {
     const question = reviewed ? reviewed.question : input.trim();
     if (!question || busy.current || profilesLoading || !isSelectAiRuntime) return;
     const submittedMode = reviewed ? 'runsql' : mode;
-    const entry = { question, mode: submittedMode, reviewed: Boolean(reviewed) };
+    const entry = { id: nextMessageId.current++, question, mode: submittedMode, reviewed: Boolean(reviewed) };
     busy.current = true;
     setSending(true);
     if (!reviewed) setInput('');
-    setMessages(prev => [...prev, entry]);
+    setMessages(prev => [entry, ...prev]);
     try {
       const service = api.selectai;
       let result;
       if (reviewed) result = await service.runReviewed(reviewed.queryId);
-      else if (mode === 'narrate') result = await service.chat(question, true, profile);
+      else if (mode === 'narrate') result = await service.chat(question, false, profile);
       else if (mode === 'chat') result = await service.chatMode(question, true, profile);
       else result = await service[mode](question, profile);
       setMessages(prev => prev.map(item => item === entry ? { ...entry, result } : item));
@@ -229,7 +200,7 @@ FROM dual;
               <div className="text-center text-[var(--color-text-dim)]">↓</div>
               <DiagramBox label={isRuntimeLoading ? 'Runtime selected' : isSelectAiRuntime ? `OCI GenAI (${activeModelLabel})` : 'OCI GenAI unavailable'} sub="Drafts SQL or a narrated response plan" color="#AA643B" />
               <div className="text-center text-[var(--color-text-dim)]">↓</div>
-              <DiagramBox label="Oracle processes the selected action" sub="Run SQL executes the validated query. Narrate requests an independent narrative." color="#437C94" />
+              <DiagramBox label="Oracle processes the selected action" sub="Run SQL executes the validated query. Narrate returns an answer using Oracle Select AI." color="#437C94" />
               <div className="text-center text-[var(--color-text-dim)]">↓</div>
               <DiagramBox label="UI returns rows or narration" sub="The response identifies the selected mode" color="#4C825C" />
             </div>
@@ -310,11 +281,11 @@ FROM dual;
           <h3 className="font-semibold">Conversation</h3>
           <button type="button" disabled={sending} onClick={() => { setMessages([]); setInput(''); }}>Clear history</button>
         </div>
-        {messages.map((entry, index) => {
+        {messages.map(entry => {
           const { result } = entry;
           const label = MODES.find(item => item.id === entry.mode).label;
           const columns = result?.columns || [];
-          return <article key={index} className="glass-card p-4 space-y-2">
+          return <article key={entry.id} className="glass-card p-4 space-y-2">
             <header className="flex items-start justify-between gap-3">
               <div><span className="text-xs font-semibold tone-teal">{label}{entry.reviewed && ' · Reviewed query'}</span>
                 <h4 className="font-semibold">{entry.question}</h4></div>
@@ -328,9 +299,8 @@ FROM dual;
                   <thead><tr>{columns.map(col => <th className="text-left p-2" key={col}>{col}</th>)}</tr></thead>
                   <tbody>{result.rows.map((row, i) => <tr key={i}>{columns.map(col => <td className="p-2" key={col}>{String(row[col] ?? '—')}</td>)}</tr>)}</tbody>
                 </table></div> : <p>No rows returned.</p>)}
-              {result.sql && <details open={entry.mode === 'showsql'}>
-                <summary className="cursor-pointer">{entry.mode === 'narrate' ? 'Review independently generated SQL' : 'Inspect generated SQL'}</summary>
-                {entry.mode === 'narrate' && <p>Oracle generated this query in a separate Show SQL call. The service does not report the SQL behind the narration. Choose Run this query to execute the displayed SQL.</p>}
+              {(entry.mode === 'showsql' || entry.mode === 'runsql') && result.sql && <details open={entry.mode === 'showsql'}>
+                <summary className="cursor-pointer">Inspect generated SQL</summary>
                 <pre className="generated-sql overflow-x-auto">{result.sql}</pre>
                 {result.queryId && <button type="button" className="mt-2 rounded border px-3 py-1"
                   disabled={sending || !isSelectAiRuntime} onClick={() => submit({ question: entry.question, queryId: result.queryId })}>
@@ -341,10 +311,6 @@ FROM dual;
           </article>;
         })}
       </section>}
-      <details className="engineering-exploration" onToggle={event => setShowMeasurements(event.currentTarget.open)}>
-        <summary>Inspect simulation measurements</summary>
-        {showMeasurements && <SimulationComparison />}
-      </details>
     </div>
   );
 }

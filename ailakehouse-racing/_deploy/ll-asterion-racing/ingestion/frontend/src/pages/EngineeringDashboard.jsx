@@ -20,6 +20,7 @@ const readings = [
 export default function EngineeringDashboard({ onNavigate }) {
   const evidence = useData(async () => ({ ...await apiFetch('/engineering/evidence'), refreshedAt: new Date() }), []);
   const lap = evidence.data?.observation;
+  const awaitingTelemetry = !evidence.loading && !evidence.error && !lap;
   const excess = lap?.PUMP_TEMP_C != null && lap?.LIMIT_C != null ? Number(lap.PUMP_TEMP_C) - Number(lap.LIMIT_C) : null;
   return <div className="engineering-desk">
     <header className="engineering-hero">
@@ -28,9 +29,9 @@ export default function EngineeringDashboard({ onNavigate }) {
         <span>Investigate fuel delivery under race load.</span>
       </div>
     </header>
-    <section id="lap-observation" tabIndex={-1} className="engineering-panel">
+    <section id="lap-observation" tabIndex={-1} className={awaitingTelemetry ? 'engineering-panel telemetry-empty' : 'engineering-panel'}>
       <div className="investigation-heading"><div><p className="section-kicker">Telemetry · Car 01</p>
-        <h3>Lap 46 observation</h3></div>
+        <h3>{awaitingTelemetry ? 'Awaiting telemetry processing' : 'Lap 46 observation'}</h3></div>
         <button type="button" className="engineering-refresh" onClick={evidence.refetch} disabled={evidence.loading}>{evidence.loading ? 'Refreshing…' : '↻ Refresh'}</button>
       </div>
       <div aria-live="polite">
@@ -39,7 +40,7 @@ export default function EngineeringDashboard({ onNavigate }) {
           : evidence.error ? <p role="alert">{evidence.error}</p>
           : lap ? <dl className="engineering-readings">{readings.map(([label, field, unit]) =>
             <div key={field} className={field === 'PUMP_TEMP_C' && excess > 0 ? 'reading-alert' : undefined}><dt>{label}</dt><dd>{lap[field] == null ? 'Unavailable' : lap[field] + ' ' + unit}</dd>{field === 'PUMP_TEMP_C' && excess > 0 && <dd className="reading-margin">{Number(excess.toFixed(3))} °C above limit</dd>}</div>)}</dl>
-          : <p>No curated observation is available yet. <button type="button" onClick={() => onNavigate('silver-process', { expandGroup: 'transform' })}>Open Transform Iceberg Data</button> and run the prepared workflow, then refresh.</p>}
+          : <p>Lap 46 measurements will appear here once the telemetry data has been processed.</p>}
       </div>
     </section>
     <nav className="engineering-destinations" aria-label="Engineering workspaces">

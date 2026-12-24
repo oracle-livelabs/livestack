@@ -593,7 +593,7 @@ async function executeGeneratedSql(connection, sql, { maxRows = 200, schemaName 
   };
 }
 
-async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true, maxRows = 200, signal, reviewed } = {}) {
+async function runSelectAiQuestion(question, { mode = 'narrate', maxRows = 200, signal, reviewed } = {}) {
   signal?.throwIfAborted();
   const status = await fetchRuntimeStatus();
   signal?.throwIfAborted();
@@ -621,11 +621,12 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
       'AIEL_PUMP_SOURCE contains transformed observations. For case ASTERION-R1, car 01, subtract LIMIT_C from PUMP_TEMP_C on the requested lap.',
       question,
     ].join('\n');
-    if (mode === 'chat') {
-      const answer = await runPhase('chat', () => generateWithDbmsCloudAi(connection, {
-        prompt: engineeringQuestion + '\nExplain concisely. Chat does not execute queries. Do not claim to have observed actual measurements.',
+    if (mode === 'narrate' || mode === 'chat') {
+      const isChat = mode === 'chat';
+      const answer = await runPhase(isChat ? 'chat' : 'narration', () => generateWithDbmsCloudAi(connection, {
+        prompt: isChat ? engineeringQuestion + '\nExplain concisely. Chat does not execute queries. Do not claim to have observed actual measurements.' : engineeringQuestion,
         profileName: config.profileName,
-        action: 'chat',
+        action: mode,
       }));
       return {
         answer, timings,
@@ -684,20 +685,7 @@ async function runSelectAiQuestion(question, { mode = 'narrate', showSql = true,
       };
     }
 
-    const answer = await runPhase('narration', () => generateWithDbmsCloudAi(connection, {
-      prompt: engineeringQuestion,
-      profileName: config.profileName,
-      action: 'narrate',
-    }));
-    return {
-      answer,
-      timings, sql: showSql ? validation.sql : null,
-      profile: config.profileName,
-      model: status.model || config.model,
-      runtime: 'select_ai',
-      runtimeLabel: 'Oracle Select AI',
-      provider: 'OCI GenAI',
-    };
+    throw new Error('Unsupported Select AI mode.');
   }, signal, QUESTION_CALL_TIMEOUT_MS);
 }
 

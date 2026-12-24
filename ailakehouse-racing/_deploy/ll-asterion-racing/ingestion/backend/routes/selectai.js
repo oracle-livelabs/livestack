@@ -32,7 +32,7 @@ router.get('/profiles', async (_req, res) => {
 });
 
 async function handleQuestion(req, res, mode, timeoutMs) {
-  const { queryId, showSql = true } = req.body;
+  const { queryId } = req.body;
   const user = req.get('X-Demo-User') || '';
   const reviewed = mode === 'runsql' && queryId !== undefined ? reviewedQueries.get(queryId) : null;
   if (queryId !== undefined && (!reviewed || reviewed.user !== user || reviewed.expires <= Date.now())) {
@@ -55,7 +55,6 @@ async function handleQuestion(req, res, mode, timeoutMs) {
       selectAiService.runSelectAiQuestion(q, {
         mode,
         reviewed,
-        showSql,
         maxRows: mode === 'showsql' ? 1 : 200,
         signal: controller.signal,
       }),
@@ -78,7 +77,7 @@ async function handleQuestion(req, res, mode, timeoutMs) {
       sql: result.sql,
       timings: result.timings,
     };
-    if ((mode === 'narrate' || mode === 'showsql') && result.sql) {
+    if (mode === 'showsql' && result.sql) {
       response.queryId = rememberQuery(q, result, user);
     }
     if (mode === 'runsql') {

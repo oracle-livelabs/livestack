@@ -123,7 +123,7 @@ BEGIN
   SELECT COUNT(*) INTO n FROM user_ai_agent_tasks WHERE task_name='ENGINEERING_REQUIREMENTS_TASK';
   IF n=0 THEN
     DBMS_CLOUD_AI_AGENT.CREATE_TASK(task_name=>'ENGINEERING_REQUIREMENTS_TASK',
-      attributes=>'{"enable_human_tool":false,"instruction":"For {query}, call ENGINEERING_REQUIREMENTS_TOOL once for the requested design. List every returned check, part and plan. Report absent evidence explicitly. Do not authorize sourcing or release.","tools":["ENGINEERING_REQUIREMENTS_TOOL"]}');
+      attributes=>'{"enable_human_tool":false,"instruction":"Answer the current question in {query} directly. Use established conversation context to interpret follow-up questions and resolve references to a design or component. If a reference is still ambiguous, ask for clarification. When engineering requirements are needed, call ENGINEERING_REQUIREMENTS_TOOL for the relevant design. Present only the returned information relevant to the question. Give a complete sourcing brief only when requested. If the available evidence is insufficient, state what it establishes and what evidence is missing. Distinguish a required inspection, a record that the inspection was completed, and its recorded result. Never infer a confirmed component failure from an inspection requirement. Treat sourcing approval and final engineering release as separate decisions. Report either only when evidence explicitly supports that decision for the design or kit in question. Do not grant approval or release. Do not invent components, inspection results, specifications or test plans.","tools":["ENGINEERING_REQUIREMENTS_TOOL"]}');
   END IF;
   SELECT COUNT(*) INTO n FROM user_ai_agent_teams WHERE agent_team_name='ENGINEERING_SOURCING_TEAM';
   IF n=0 THEN

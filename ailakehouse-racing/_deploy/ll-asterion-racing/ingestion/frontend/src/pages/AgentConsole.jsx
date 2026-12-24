@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Polyline, Tooltip as MapTooltip } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import ReactMarkdown from 'react-markdown';
@@ -10,7 +10,6 @@ import { timeAgo } from '../utils/format';
 import ImportanceModal, { ImportanceButton } from '../components/ImportanceModal';
 import { FeatureBadge, SqlBlock, DiagramBox } from '../components/OracleInfoPanel';
 import { RegisterOraclePanel } from '../context/OraclePanelContext';
-import { JetButton, JetProgressCircle } from '../components/JetControls';
 import { IMPORTANCE_CONTENT } from '../content/importanceContent';
 
 function JetGlyph({ iconClass, className = '', style }) {
@@ -37,20 +36,43 @@ const TEAM_INFO = {
 };
 
 const EXAMPLE_QUESTIONS = [
-  { text: 'Prepare a sourcing brief for Design B. Identify the specified component and the inspection obligations procurement should pass to kit assembly.', iconClass: 'oj-fwk-icon-tree-document', team: 'Procurement handoff' },
-  { text: 'Build a receiving checklist for a completed Design B kit. Pair each required inspection with its test-plan reference and identify the part it applies to.', iconClass: 'oj-fwk-icon-checkmark', team: 'Inspection planning' },
+  { category: 'Component requirements', text: 'Which component is required for Design B?' },
+  { category: 'Inspection requirements', text: 'What inspections are required for a completed Design B kit?' },
+  { category: 'Test plan', text: 'Which test plan documents the required inspections for Design B?' },
+  { category: 'Sourcing brief', text: 'What should procurement know before sourcing components for Design B?' },
 ];
 
 function requirements(call) {
   if (call.TOOL_NAME !== 'ENGINEERING_REQUIREMENTS_TOOL') return [];
   try {
-    const value = JSON.parse(call.RESULT_PREVIEW);
+    const value = typeof call.RESULT_PREVIEW === 'string' ? JSON.parse(call.RESULT_PREVIEW) : call.RESULT_PREVIEW;
     const rows = typeof value?.result === 'string' ? JSON.parse(value.result) : value?.result ?? value;
     return Array.isArray(rows) ? rows.filter(row => row && ['part_id','check_name','plan_id'].every(key => typeof row[key] === 'string')) : [];
   } catch { return []; }
 }
 function formatted(value) {
-  try { return JSON.stringify(JSON.parse(value), null, 2); } catch { return value || 'Unavailable'; }
+  if (value == null) return 'Unavailable';
+  try {
+    return JSON.stringify(typeof value === 'string' ? JSON.parse(value) : value, null, 2);
+  } catch {
+    return value;
+  }
+}
+
+function RecordedOutput({ value }) {
+  let result;
+  try {
+    const envelope = typeof value === 'string' ? JSON.parse(value) : value;
+    if (typeof envelope?.result === 'string') result = JSON.parse(envelope.result);
+  } catch {
+    // Keep partial or non-JSON previews exactly as received.
+  }
+  return <>
+    <strong>Recorded output</strong><pre>{formatted(value)}</pre>
+    {result != null && typeof result === 'object' && <details>
+      <summary>Read decoded result</summary><pre>{formatted(result)}</pre>
+    </details>}
+  </>;
 }
 
 function ToolEvidence({ calls }) {
@@ -63,7 +85,7 @@ function ToolEvidence({ calls }) {
         call.TEAM_STATE && 'Team run: ' + call.TEAM_STATE,
       ].filter(Boolean).join(' · ')}</p>
       <strong>Recorded input</strong><pre className="whitespace-pre-wrap break-words">{formatted(call.INPUT_PREVIEW)}</pre>
-      <strong>Recorded output</strong><pre className="whitespace-pre-wrap break-words">{formatted(call.RESULT_PREVIEW)}</pre>
+      <RecordedOutput value={call.RESULT_PREVIEW} />
     </li>;
   })}</ol>;
 }
@@ -176,294 +198,158 @@ function ChatAgent({ onActionLogged, inspectAction, runtime }) {
   const [sending, setSending] = useState(false);
   const conversation = useRef();
   const inFlight = useRef(false);
-  const messagesEndRef = useRef(null);
+  const nextId = useRef(0);
   const inputRef = useRef(null);
   const nativeAgentActive = runtime?.teamNames?.includes('ENGINEERING_SOURCING_TEAM') && runtime?.runtime === 'select_ai_agent';
 
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  function reuseQuestion(text) {
+    setInput(text);
+    inputRef.current?.focus();
+  }
 
-  const sendMessage = useCallback(async (text) => {
-    const question = (text || input).trim();
-    if (!question || sending || inFlight.current || !nativeAgentActive) return;
+  async function sendMessage(text = input) {
+    const question = text.trim();
+    if (!question || inFlight.current || !nativeAgentActive) return;
     inFlight.current = true;
-
-    setInput('');
-    setMessages(prev => [...prev, { role: 'user', text: question, time: new Date() }]);
+    const entry = { id: nextId.current++, question };
+    setMessages(prev => [entry, ...prev]);
     setSending(true);
-
+    setInput('');
     try {
       const result = await api.agents.chat(question, 'ENGINEERING_SOURCING_TEAM', conversation.current);
       conversation.current = result.conversation;
-      setMessages(prev => [...prev, {
-        role: 'agent',
-        text: result.response,
-        team: result.team,
-        intent: result.intent,
-        agentUsed: result.agentUsed,
-        runtime: result.runtime,
-        runtimeLabel: result.runtimeLabel,
-        executionNote: result.executionNote,
-        provider: result.provider,
-        actionId: result.actionId,
-        requirements: (result.toolHistory || []).flatMap(requirements),
-        workflow: result.workflow,
-        nextActions: result.nextActions || result.workflow?.nextActions || [],
-        data: result.data,
-        elapsed: result.elapsed,
-        time: new Date(),
-      }]);
-      if (onActionLogged) onActionLogged();
+      setMessages(prev => prev.map(item => item.id === entry.id ? { ...item, result } : item));
+      onActionLogged();
     } catch (err) {
-      setMessages(prev => [...prev, {
-        role: 'error',
-        text: err.message,
-        time: new Date(),
-      }]);
+      setMessages(prev => prev.map(item => item.id === entry.id ? { ...item, error: err.message } : item));
     } finally {
       inFlight.current = false;
       setSending(false);
-      setTimeout(() => inputRef.current?.focus(), 100);
     }
-  }, [input, sending, nativeAgentActive, onActionLogged]);
+  }
 
-  const clearChat = useCallback(() => {
+  function clearChat() {
     conversation.current = undefined;
     setMessages([]);
     setInput('');
-  }, []);
+  }
 
   return (
-    <div className="agent-conversation glass-card overflow-hidden" style={{ border: '1px solid rgba(79,125,123,0.25)' }}>
-      {/* Header */}
-      <div className="px-5 py-3 flex items-center justify-between" style={{ background: 'rgba(79,125,123,0.06)', borderBottom: '1px solid rgba(79,125,123,0.15)' }}>
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(79,125,123,0.2)' }}>
-            <JetGlyph iconClass="oj-fwk-icon-message-info" className="tone-teal" />
+    <div className="agent-conversation space-y-3">
+      <section className="glass-card p-4 space-y-3">
+        <details open={messages.length === 0}>
+          <summary className="cursor-pointer font-semibold">Suggested questions</summary>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            {EXAMPLE_QUESTIONS.map(item => <button key={item.category} type="button"
+              className="rounded border p-2 text-left hover:bg-[var(--color-surface-muted)]"
+              onClick={() => reuseQuestion(item.text)}>
+              <span className="block text-xs font-semibold tone-teal">{item.category}</span>
+              <span className="text-sm">{item.text}</span>
+            </button>)}
           </div>
-          <div>
-            <h3 className="text-sm font-bold">Sourcing and inspection brief</h3>
-          </div>
-        </div>
-        {messages.length > 0 && (
-          <JetButton
-            label="Clear"
-            iconClass="oj-fwk-icon oj-fwk-icon-cross"
-            chroming="outlined"
-            className="agent-console-clear-button"
-            disabled={sending}
-            onAction={clearChat}
-          />
-        )}
-      </div>
-
-      {/* Messages area */}
-      <div role="log" aria-label="Engineering conversation" className="px-5 py-4 space-y-4 max-h-[500px] overflow-y-auto min-h-[200px]"
-        style={{ background: 'var(--color-surface)' }}>
-
-        {/* Empty state — example questions */}
-        {messages.length === 0 && (
-          <div className="space-y-3 py-4">
-            <div className="text-center mb-4">
-              <JetGlyph iconClass="oj-fwk-icon-users" className="agent-console-empty-glyph tone-teal" />
-              <p className="text-sm">Choose a handoff task or describe the evidence you need. Follow up in the same conversation to inspect the test plan.</p>
-            </div>
-            <div className="agent-console-example-grid">
-              {EXAMPLE_QUESTIONS.map((eq, i) => (
-                <div key={i} className="agent-console-example-tile">
-                  <div className="agent-console-example-meta">
-                    <JetGlyph iconClass={eq.iconClass} className="tone-teal" />
-                    <span className="text-[9px] text-[var(--color-text-dim)] uppercase">{eq.team}</span>
-                  </div>
-                  <p className="agent-console-example-question">
-                    {eq.text}
-                  </p>
-                  <JetButton
-                    label="Use task"
-                    iconClass="oj-fwk-icon oj-fwk-icon-arrowtail-e"
-                    chroming="outlined"
-                    className="agent-console-example-button oj-button-sm"
-                    disabled={!nativeAgentActive}
-                    onAction={() => { setInput(eq.text); inputRef.current?.focus(); }}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Message bubbles */}
-        {messages.map((msg, i) => (
-          <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[85%] ${msg.role === 'user' ? '' : 'w-full'}`}>
-              {/* User message */}
-              {msg.role === 'user' && (
-                <div className="flex items-start gap-2 justify-end">
-                  <div className="px-4 py-2.5 rounded-2xl rounded-br-md text-sm"
-                    style={{ background: 'rgba(79,125,123,0.15)', border: '1px solid rgba(79,125,123,0.25)' }}>
-                    {msg.text}
-                    <button type="button" className="block mt-1 text-xs underline" disabled={sending}
-                      onClick={() => { setInput(msg.text); inputRef.current?.focus(); }}>Edit and reuse</button>
-                  </div>
-                  <div className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{ background: 'rgba(79,125,123,0.2)' }}>
-                    <JetGlyph iconClass="oj-fwk-icon-users" className="tone-teal" />
-                  </div>
-                </div>
-              )}
-
-              {/* Agent response */}
-              {msg.role === 'agent' && (
-                <div className="space-y-2">
-                  {/* Team badge + timing */}
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ background: `${(TEAM_INFO[msg.team] || {}).color || '#C74634'}22` }}>
-                      <JetGlyph
-                        iconClass={(TEAM_INFO[msg.team] || {}).iconClass || 'oj-fwk-icon-grid'}
-                        style={{ color: (TEAM_INFO[msg.team] || {}).color || '#C74634' }}
-                      />
-                    </div>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold"
-                      style={{ background: `${(TEAM_INFO[msg.team] || {}).color || '#C74634'}22`, color: (TEAM_INFO[msg.team] || {}).color || '#C74634' }}>
-                      {(TEAM_INFO[msg.team] || {}).label || msg.team}
-                    </span>
-                    {(msg.agentUsed || msg.runtime === 'oracle_tool_response') && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded surface-plum-soft tone-plum">
-                        {msg.runtime === 'select_ai_agent' ? 'SELECT AI AGENT' : 'ORACLE TOOLS'}
-                      </span>
-                    )}
-                    <span className="text-[10px] text-[var(--color-text-dim)] ml-auto">{msg.elapsed}ms</span>
-                  </div>
-
-                  {/* Response text */}
-                  <div className="px-4 py-3 rounded-2xl rounded-tl-md agent-answer text-sm leading-relaxed"
-                    style={{ background: 'var(--color-surface-muted)', border: '1px solid var(--color-border)' }}>
-                    <h4 className="font-semibold">Agent recommendation</h4>
-                    <ReactMarkdown remarkPlugins={[remarkGfm]} disallowedElements={['img']}>{msg.text}</ReactMarkdown>
-                  </div>
-                  {msg.requirements?.length > 0 && <table className="w-full text-left text-sm"><caption>Required checks for sourcing</caption><thead><tr><th>Component</th><th>Required inspection</th><th>Test plan</th></tr></thead>
-                    <tbody>{msg.requirements.map((r,i) => <tr key={i}><td>{r.part_id}</td><td>{r.check_name}</td><td>{r.plan_id}</td></tr>)}</tbody></table>}
-                  {msg.executionNote && <p className="text-xs text-[var(--color-text-dim)]">{msg.executionNote}</p>}
-
-                  {/* Route map if present */}
-                  {msg.data && msg.data.type === 'route' && (
-                    <FulfillmentRouteMap routeData={msg.data} />
-                  )}
-
-                  {/* Data table if present */}
-                  {msg.data && Array.isArray(msg.data) && msg.data.length > 0 && (
-                    <div className="rounded-lg overflow-hidden border border-[var(--color-border)]">
-                      <div className="overflow-x-auto max-h-[250px] overflow-y-auto">
-                        <table className="w-full text-xs">
-                          <thead>
-                            <tr className="bg-[var(--color-surface)]">
-                              {Object.keys(msg.data[0]).map(col => (
-                                <th key={col} className="px-3 py-1.5 text-left text-[9px] font-semibold text-[var(--color-text-dim)] uppercase tracking-wider whitespace-nowrap border-b border-[var(--color-border)]">
-                                  {col.replace(/_/g, ' ')}
-                                </th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {msg.data.slice(0, 10).map((row, ri) => (
-                              <tr key={ri} className="border-b border-[var(--color-border)]/30 hover:bg-[var(--color-surface)]/30">
-                                {Object.values(row).map((val, ci) => (
-                                  <td key={ci} className="px-3 py-1.5 whitespace-nowrap font-mono">
-                                    {val == null ? '—' : typeof val === 'number'
-                                      ? (Number.isInteger(val) ? val.toLocaleString() : val.toFixed(2))
-                                      : String(val)}
-                                  </td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Suggested workflow actions */}
-                  {msg.nextActions && msg.nextActions.length > 0 && (
-                    <div className="agent-console-next-actions">
-                      <div className="agent-console-next-actions__header">
-                        <JetGlyph iconClass="oj-fwk-icon-arrowtail-e" />
-                        <span>Suggested next steps</span>
-                      </div>
-                      <div className="agent-console-next-actions__list">
-                        {msg.nextActions.map((action, ai) => (
-                          <button
-                            key={`${action.question}-${ai}`}
-                            type="button"
-                            className="agent-console-next-action"
-                            disabled={sending}
-                            title={action.reason || action.question}
-                            onClick={() => sendMessage(action.question)}
-                          >
-                            <span className="agent-console-next-action__label">{action.label}</span>
-                            {action.reason && (
-                              <span className="agent-console-next-action__reason">{action.reason}</span>
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {msg.actionId && <button type="button" className="underline" onClick={() => inspectAction(msg.actionId)}>View recorded agent action #{msg.actionId}</button>}
-                </div>
-              )}
-
-              {/* Error */}
-              {msg.role === 'error' && (
-                <div className="px-4 py-2.5 rounded-lg text-sm tone-red"
-                  style={{ background: 'rgba(199,70,52,0.1)', border: '1px solid rgba(199,70,52,0.25)' }}>
-                  {msg.text}
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {/* Typing indicator */}
-        {sending && (
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: 'rgba(121,96,135,0.2)' }}>
-              <JetGlyph iconClass="oj-fwk-icon-grid" className="tone-plum" />
-            </div>
-            <div className="px-4 py-2.5 rounded-2xl rounded-tl-md flex items-center gap-2 text-sm text-[var(--color-text-dim)]"
-              style={{ background: 'var(--color-surface-muted)', border: '1px solid var(--color-border)' }}>
-              <JetProgressCircle size="sm" className="agent-console-loading-progress" ariaLabel="Agent thinking" />
-              {'Select AI Agent running…'}
-            </div>
-          </div>
-        )}
-
-        <div ref={messagesEndRef} />
-      </div>
-
-      {/* Input bar */}
-      <div className="px-5 py-3" style={{ background: 'var(--color-surface-muted)', borderTop: '1px solid var(--color-border)' }}>
-
-        <form className="jet-control-row" onSubmit={event => { event.preventDefault(); sendMessage(); }}>
-          <div className="flex-1 min-w-[260px]">
-            <input className="engineering-question"
-              value={input}
-              disabled={sending}
-              ref={inputRef}
-              aria-label="Request engineering requirements"
-              placeholder="Ask about the Design B requirements…"
-              onChange={event => setInput(event.target.value)}
-            />
-          </div>
-          <button type="submit" className="rounded px-4 py-2 font-semibold disabled:opacity-50"
-            style={{ background: 'var(--color-text)', color: 'var(--color-surface)' }}
-            disabled={sending || !input.trim() || !nativeAgentActive}>
-            {sending ? 'Sending…' : 'Send'}
-          </button>
+        </details>
+        <form className="flex flex-wrap gap-2" onSubmit={event => { event.preventDefault(); sendMessage(); }}>
+          <input className="engineering-question flex-1 min-w-0" ref={inputRef} value={input}
+            aria-label="Request engineering requirements" placeholder="Ask an engineering question…"
+            onChange={event => setInput(event.target.value)} />
+          <button type="submit" className="engineering-primary" disabled={sending || !input.trim() || !nativeAgentActive}>Send</button>
         </form>
-      </div>
+      </section>
+      {messages.length > 0 && <section aria-label="Engineering conversation" className="space-y-2">
+        <div className="flex items-center justify-between">
+          <h3 className="font-semibold">Conversation</h3>
+          <button type="button" disabled={sending} onClick={clearChat}>Clear history</button>
+        </div>
+        {messages.map(({ id, question, result: msg, error }) => {
+          const rows = (msg?.toolHistory || []).flatMap(requirements);
+          return <article key={id} className="glass-card p-4 space-y-3">
+            <header className="flex items-start justify-between gap-3">
+              <h4 className="font-semibold">{question}</h4>
+              <button type="button" className="shrink-0 text-sm underline" onClick={() => reuseQuestion(question)}>Reuse question</button>
+            </header>
+            {error ? <p role="alert">{error}</p> : !msg ? <p role="status">Oracle Select AI Agent is processing your question…</p> : <>
+              <p className="text-xs text-[var(--color-text-dim)]">{[
+                TEAM_INFO[msg.team]?.label || msg.team, msg.runtimeLabel, msg.model,
+                msg.elapsed != null && 'Response time ' + (msg.elapsed / 1000).toFixed(2) + ' s',
+              ].filter(Boolean).join(' · ')}</p>
+              <div className="agent-answer text-sm">
+                <ReactMarkdown remarkPlugins={[remarkGfm]} disallowedElements={['img']}>{msg.response}</ReactMarkdown>
+              </div>
+              {rows.length > 0 && <table className="agent-requirements">
+                <caption>Requirements returned by the tool</caption>
+                <thead><tr><th scope="col">Component</th><th scope="col">Required inspection</th><th scope="col">Test plan</th></tr></thead>
+                <tbody>{rows.map((r,i) => <tr key={i}><td>{r.part_id}</td><td>{r.check_name}</td><td>{r.plan_id}</td></tr>)}</tbody>
+              </table>}
+              {msg.executionNote && <p className="text-xs text-[var(--color-text-dim)]">{msg.executionNote}</p>}
+              {/* Route map if present */}
+              {msg.data && msg.data.type === 'route' && (
+                <FulfillmentRouteMap routeData={msg.data} />
+              )}
+
+              {/* Data table if present */}
+              {msg.data && Array.isArray(msg.data) && msg.data.length > 0 && (
+                <div className="rounded-lg overflow-hidden border border-[var(--color-border)]">
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="bg-[var(--color-surface)]">
+                          {Object.keys(msg.data[0]).map(col => (
+                            <th key={col} className="px-3 py-1.5 text-left text-[9px] font-semibold text-[var(--color-text-dim)] uppercase tracking-wider whitespace-nowrap border-b border-[var(--color-border)]">
+                              {col.replace(/_/g, ' ')}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {msg.data.slice(0, 10).map((row, ri) => (
+                          <tr key={ri} className="border-b border-[var(--color-border)]/30 hover:bg-[var(--color-surface)]/30">
+                            {Object.values(row).map((val, ci) => (
+                              <td key={ci} className="px-3 py-1.5 whitespace-nowrap font-mono">
+                                {val == null ? '—' : typeof val === 'number'
+                                  ? (Number.isInteger(val) ? val.toLocaleString() : val.toFixed(2))
+                                  : String(val)}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* Suggested workflow actions */}
+              {msg.nextActions && msg.nextActions.length > 0 && (
+                <div className="agent-console-next-actions">
+                  <div className="agent-console-next-actions__header">
+                    <JetGlyph iconClass="oj-fwk-icon-arrowtail-e" />
+                    <span>Suggested next steps</span>
+                  </div>
+                  <div className="agent-console-next-actions__list">
+                    {msg.nextActions.map((action, ai) => (
+                      <button
+                        key={`${action.question}-${ai}`}
+                        type="button"
+                        className="agent-console-next-action"
+                        disabled={sending}
+                        title={action.reason || action.question}
+                        onClick={() => sendMessage(action.question)}
+                      >
+                        <span className="agent-console-next-action__label">{action.label}</span>
+                        {action.reason && (
+                          <span className="agent-console-next-action__reason">{action.reason}</span>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {msg.actionId && <button type="button" className="underline" onClick={() => inspectAction(msg.actionId)}>View recorded agent action #{msg.actionId}</button>}
+            </>}
+          </article>;
+        })}
+      </section>}
     </div>
   );
 }
@@ -478,6 +364,8 @@ function AgentWorkspace() {
   const selected = useData(() => api.agents.actions({ entityType: 'engineering_sourcing', actionId: selectedAction }), [selectedAction], { autoFetch: Boolean(selectedAction) });
   const actionSection = useRef(null);
   function inspectAction(id) {
+    const details = document.getElementById('agent-action-' + id)?.querySelector('details');
+    if (details) details.open = true;
     setSelectedAction(id);
     actionSection.current?.scrollIntoView({ behavior: 'smooth' });
   }
@@ -527,11 +415,9 @@ END;
             <JetGlyph iconClass="oj-fwk-icon-users" className="agent-console-page-glyph tone-plum" /> Engineering Sourcing Assistant
           </h2>
           <p className="text-sm text-[var(--color-text-dim)] mt-1">
-            Ask Your Data uses Select AI to generate SQL for your simulation comparison. Bring the selected design here.
-            Oracle Select AI Agent calls the registered requirements tool to prepare a sourcing brief and inspection checklist.
+            Ask questions about component requirements, engineering specifications and required inspections using Oracle Select AI Agent.
           </p>
-          <p className="text-sm mt-2">Sourcing approval covers procurement. Engineering release requires a human
-            engineer to review accepted physical inspection results for the individual kit.</p>
+          <p className="text-sm mt-2">Sourcing approval covers procurement only. Final engineering release requires human acceptance of the kit’s inspection results.</p>
 
         </div>
         <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -573,7 +459,7 @@ END;
               <div id={'agent-action-' + a.ACTION_ID} key={a.ACTION_ID} className="flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface-hover)] transition-colors">
                 <JetGlyph iconClass={statusIcon.iconClass} className={statusIcon.className} />
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-medium">{a.ACTION_TYPE.replace(/_/g, ' ')}</span>
                     <span className="px-1.5 py-0.5 rounded text-[9px] font-medium"
                       style={{
@@ -588,8 +474,10 @@ END;
                     )}
                   </div>
                   <p className="action-question">{payload?.question || payload?.reason}</p>
-                  {payload?.team && <small>{payload.team} · {a.EXECUTION_STATUS}</small>}
-                  <details className="action-tools" open={selectedAction === a.ACTION_ID || undefined}><summary>Recorded tool execution</summary>
+                  <small>{[payload?.team, a.EXECUTION_STATUS].filter(Boolean).join(' · ')}</small>
+                  <details className="action-tools" open={selectedAction != null && String(selectedAction) === String(a.ACTION_ID) || undefined}><summary>Recorded tool execution</summary>
+                    {a.CREATED_AT && <p className="text-xs">Recorded <time dateTime={a.CREATED_AT}>{a.CREATED_AT}</time></p>}
+                    {a.EXECUTED_AT && <p className="text-xs">Executed <time dateTime={a.EXECUTED_AT}>{a.EXECUTED_AT}</time></p>}
                     <ToolEvidence calls={payload?.toolHistory} />
                   </details>
                 </div>

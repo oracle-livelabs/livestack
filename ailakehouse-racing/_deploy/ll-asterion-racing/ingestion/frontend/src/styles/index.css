@@ -4925,6 +4925,14 @@ textarea {
   box-shadow: 0 0 0 3px rgba(199, 70, 52, 0.16);
 }
 
+.app-nav .demand-trend-icon { transform: rotate(45deg); }
+
+.app-sidebar :is(.app-nav button, .mobile-nav-toggle):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
 .app-shell oj-button:focus-within,
 .app-shell oj-input-text:focus-within,
 .app-shell oj-select-single:focus-within,
@@ -6725,7 +6733,21 @@ textarea {
 .catalog-part-summary .product-catalog-detail__image { height:6rem; min-height:0; aspect-ratio:auto; margin:0; }
 .catalog-part-summary img { height:100%; width:100%; object-fit:contain; }
 .product-catalog-detail__meta span:first-child { white-space:nowrap; }
-.webshop-search input { min-width:0; flex:1; }
+.webshop-search input {
+  min-width: 0;
+  flex: 1;
+  min-height: 2.75rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.app-page-frame .webshop-search input:focus {
+  outline: 2px solid #286859;
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.component-suggestions summary { cursor: pointer; font-weight: 600; }
+.component-suggestions[open] .component-examples { margin-top: .5rem; }
 
 .dashboard-stat-card .dashboard-stat-card__value { font-size:clamp(1.6rem,3vw,2.35rem); line-height:1.1; font-variant-numeric:tabular-nums; }
 .app-page-frame .requirement-network :is(button,[role="button"]):focus-visible,

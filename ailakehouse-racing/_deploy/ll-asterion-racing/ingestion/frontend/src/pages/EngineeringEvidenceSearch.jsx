@@ -27,6 +27,7 @@ function EvidenceCard({ row, query }) {
     <p className="engineering-note">Source file: {row.DOC_NAME}</p>
     <small>Nearest retrieved passage</small><blockquote>{row.PASSAGE?.split(/([a-z0-9-]+)/i).map((word, i) =>
       terms.has(word.toLowerCase()) ? <mark key={i}>{word}</mark> : word)}</blockquote>
+    <p className="engineering-note">Highlighted terms indicate textual matches. The passage is retrieved using semantic vector similarity.</p>
     <a className="source-document" href={'/api/engineering/documents/' + encodeURIComponent(row.DOC_NAME)}
       target="_blank" rel="noreferrer">View Source Document ↗</a>
   </article>;
@@ -51,9 +52,12 @@ export default function EngineeringEvidenceSearch() {
       <p className="section-kicker">Report and simulations · Oracle AI Vector Search</p>
       <h2>Find the fuel-pump evidence</h2>
       <p>Search the engineering documents by meaning. The database retrieves the closest indexed passage even for broad or unrelated questions. Check whether it addresses your question and refine the search if needed.</p>
-      <div className="engineering-examples" aria-label="Suggested searches">
-        {examples.map(example => <button key={example} type="button" onClick={() => setQuestion(example)}>{example}</button>)}
-      </div>
+      <details>
+        <summary>Suggested questions</summary>
+        <div className="engineering-examples mt-2">
+          {examples.map(example => <button key={example} type="button" onClick={() => setQuestion(example)}>{example}</button>)}
+        </div>
+      </details>
       <form onSubmit={submit}>
         <label>Search the engineering evidence
           <input value={question} maxLength={1000} placeholder="Ask about the fuel-pump investigation…" onChange={event => setQuestion(event.target.value)} />

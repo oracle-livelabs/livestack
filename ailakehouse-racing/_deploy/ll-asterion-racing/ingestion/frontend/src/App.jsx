@@ -7,8 +7,6 @@ import {
   DatabaseZap,
   LayoutDashboard,
   Menu,
-  Map,
-  Network,
   Wrench,
   Upload,
 } from 'lucide-react';
@@ -46,7 +44,7 @@ const PAGE_NAV_ITEMS = [
   { id: 'webshop', label: 'Engineering Component Discovery', iconClass: 'oj-fwk-icon oj-fwk-icon-grid', Icon: Wrench },
   { id: 'catalog', label: 'Engineering Component Catalog', iconClass: 'oj-fwk-icon oj-fwk-icon-grid' },
   { id: 'social', label: 'Engineering Evidence Search', iconClass: 'oj-fwk-icon oj-fwk-icon-sortrelevancehigh' },
-  { id: 'component-demand-sensing', label: 'Component Demand Sensing', iconClass: 'oj-fwk-icon oj-fwk-icon-chart' },
+  { id: 'component-demand-sensing', label: 'Component Demand Sensing', iconClass: 'oj-fwk-icon oj-fwk-icon-arrowtail-n demand-trend-icon' },
   { id: 'graph', label: 'Engineering Requirements Network', iconClass: 'oj-fwk-icon oj-fwk-icon-node-expand' },
   { id: 'fulfillment', label: 'Kit Logistics Map', iconClass: 'oj-fwk-icon oj-fwk-icon-calendar-clock' },
   { id: 'orders', label: 'Kit Orders & Fulfillment Flow', iconClass: 'oj-fwk-icon oj-fwk-icon-tree-document' },
@@ -73,8 +71,6 @@ const ORACLE_MACHINE_LEARNING_LABEL = 'Oracle Machine Learning';
 const AI_LAKEHOUSE_TOOL_LINKS = [
   { id: 'sql-developer-web', label: 'SQL Developer Web', actionId: 'adb-sql-developer-web', Icon: Code2 },
   { id: 'db-actions-launchpad', label: 'DB Actions Launchpad', actionId: 'adb-actions-launchpad', Icon: LayoutDashboard },
-  { id: 'graph-studio', label: 'Graph Studio', actionId: 'adb-graph-studio', Icon: Network },
-  { id: 'spatial-studio', label: 'Spatial Studio', actionId: 'adb-spatial-studio', Icon: Map },
   { id: 'json', label: 'JSON', actionId: 'adb-json', Icon: Braces },
   { id: 'data-studio-overview', label: 'Data Studio Overview', actionId: 'adb-data-studio-overview', Icon: DatabaseZap },
 ];
@@ -811,7 +807,7 @@ export default function App() {
                                 ) : (
                                   <span className="nav-leaf-dot" aria-hidden="true" />
                                 )}
-                                <span>{item.label}{['adb-graph-studio', 'adb-spatial-studio'].includes(item.actionId) && ' · URL unavailable'}</span>
+                                <span>{item.label}</span>
                               </div>
                             )
                           ))}

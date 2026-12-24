@@ -102,18 +102,19 @@ test('profile discovery returns metadata without invoking the model', async t =>
   assert.equal(connections[0].closed, true);
 });
 
-test('a cold narrate request runs showsql and narrate within the driver call bound', async t => {
+test('a cold narrate request runs only the native narrate action within the driver call bound', async t => {
   const answer = 'We have products in the catalog.';
   const { service, modelCalls, ddl, connections } = mockSelectAi(t, action => (
     action === 'showsql' ? generatedSql : answer
   ));
 
   const result = await service.runSelectAiQuestion(question);
-  assert.equal(result.sql, generatedSql);
+  assert.equal(result.sql, null);
   assert.equal(result.answer, answer);
-  assert.deepEqual(modelCalls.map(call => call.action), ['showsql', 'narrate']);
+  assert.deepEqual(modelCalls.map(call => call.action), ['narrate']);
   assert.ok(modelCalls.every(call => call.prompt.includes(question) && call.prompt.includes('Asterion Racing')));
-  assert.match(modelCalls[0].prompt, /exactly one read-only Oracle SELECT/);
+  assert.equal(result.model, 'cohere.command-a-03-2025');
+  assert.deepEqual(Object.keys(result.timings), ['narration']);
   assert.ok(modelCalls.every(call => call.callTimeout > 0 && call.callTimeout <= callTimeoutMs));
   assert.deepEqual(ddl, []);
   assert.ok(connections.every(connection => connection.closed));
@@ -125,12 +126,21 @@ for (const code of ['NJS-123', 'DPI-1067']) {
       throw Object.assign(new Error('database call timed out'), { code });
     });
 
-    await assert.rejects(service.runSelectAiQuestion(question), { statusCode: 504 });
+    await assert.rejects(service.runSelectAiQuestion(question, { mode: 'showsql' }), { statusCode: 504 });
     assert.deepEqual(modelCalls.map(call => call.action), ['showsql']);
     assert.deepEqual(ddl, []);
     assert.ok(connections.every(connection => connection.closed));
   });
 }
+
+test('a native narration timeout preserves the phase and releases the connection', async t => {
+  const { service, modelCalls, connections } = mockSelectAi(t, () => {
+    throw Object.assign(new Error('database call timed out'), { code: 'NJS-123' });
+  });
+  await assert.rejects(service.runSelectAiQuestion(question), { statusCode: 504, phase: 'narration' });
+  assert.deepEqual(modelCalls.map(call => call.action), ['narrate']);
+  assert.ok(connections.every(connection => connection.closed));
+});
 
 test('an explicit failed inference probe does not recreate a valid profile or credential', async t => {
   const { service, modelCalls, ddl } = mockSelectAi(t, () => 'UNAVAILABLE');
@@ -152,7 +162,7 @@ test('aborting the request interrupts active SQL generation and returns the conn
   }, () => execution.reject(new Error('Oracle query cancelled')));
 
   const controller = new AbortController();
-  const request = service.runSelectAiQuestion(question, { signal: controller.signal });
+  const request = service.runSelectAiQuestion(question, { mode: 'showsql', signal: controller.signal });
   await started.promise;
   controller.abort();
   await assert.rejects(request, /Oracle query cancelled/);
@@ -177,12 +187,12 @@ test('Run SQL returns validated query rows and Chat uses the engineering context
   assert.ok(modelCalls.every(call => call.prompt.includes(question) && call.prompt.includes('Asterion Racing')));
 });
 
-test('running the reviewed narration query uses its exact SQL without another model call', async t => {
+test('running the reviewed Show SQL query uses its exact SQL without another model call', async t => {
   const { service, modelCalls } = mockSelectAi(t, action => action === 'showsql' ? generatedSql : 'Narrated answer');
-  const narrated = await service.runSelectAiQuestion(question);
-  const reviewed = { sql: narrated.sql, profile: narrated.profile };
+  const shown = await service.runSelectAiQuestion(question, { mode: 'showsql' });
+  const reviewed = { sql: shown.sql, profile: shown.profile };
   const result = await service.runSelectAiQuestion(question, { mode: 'runsql', reviewed });
-  assert.equal(result.sql, narrated.sql);
+  assert.equal(result.sql, shown.sql);
   assert.deepEqual(result.rows, [{ PRODUCT_ID: 1 }]);
   await assert.rejects(service.runSelectAiQuestion(question, {
     mode: 'runsql', reviewed: { ...reviewed, profile: 'OLD_PROFILE' },
@@ -190,5 +200,5 @@ test('running the reviewed narration query uses its exact SQL without another mo
   await assert.rejects(service.runSelectAiQuestion(question, {
     mode: 'runsql', reviewed: { ...reviewed, sql: 'SELECT design /* comment */ FROM aiel_sims' },
   }), /Comments and multiple statements are not allowed/);
-  assert.deepEqual(modelCalls.map(call => call.action), ['showsql', 'narrate']);
+  assert.deepEqual(modelCalls.map(call => call.action), ['showsql']);
 });
