@@ -1,0 +1,2 @@
+post_id,influencer_id,platform,external_post_id,post_text,posted_at,likes_count,shares_count,comments_count,views_count,sentiment_score,virality_score,detected_products,momentum_flag,processed_at,created_at
+1,1,threads,pg_instagram_00000001,Design B requires BRACKET-B for sourcing under EC-204. TP-B-01 specifies Mounting inspection and Leak test before human engineering release. Draft KIT-PO-204 plans transfer from Engineering and Assembly through Inspection to Circuit Receiving.,2026-04-01T08:00:00,21,4,2,125,0.45,65,1,rising,,

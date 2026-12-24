@@ -1,0 +1,2 @@
+inventory_id,product_id,center_id,quantity_on_hand,quantity_reserved,quantity_incoming,reorder_point,reorder_qty,last_restock_date,updated_at
+1,1,1,11,1,2,11,24,2026-05-01,

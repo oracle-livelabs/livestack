@@ -1,0 +1,9 @@
+EMPLOYEE_ID,FIRST_NAME,LAST_NAME,EMAIL,HIRE_DATE
+201,Asterion,Powertrain,crew01@asterion.example,2024-01-01T00:00:00Z
+202,Asterion,Race Engineering,crew02@asterion.example,2024-01-01T00:00:00Z
+203,Asterion,Instrumentation,crew03@asterion.example,2024-01-01T00:00:00Z
+204,Asterion,Inspection,crew04@asterion.example,2024-01-01T00:00:00Z
+205,Asterion,Circuit Logistics,crew05@asterion.example,2024-01-01T00:00:00Z
+206,Asterion,Assembly,crew06@asterion.example,2024-01-01T00:00:00Z
+207,Asterion,Hydraulics,crew07@asterion.example,2024-01-01T00:00:00Z
+208,Asterion,Track Support,crew08@asterion.example,2024-01-01T00:00:00Z

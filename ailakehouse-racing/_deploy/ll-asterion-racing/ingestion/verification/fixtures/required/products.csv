@@ -1,0 +1,2 @@
+product_id,brand_id,sku,product_name,description,category,subcategory,unit_price,unit_cost,weight_kg,is_active,launch_date,tags,created_at,updated_at
+1,1,SKU-100001,Velocityworks BRACKET-B,Revised mounting bracket required by Design B under SPEC-B. TP-B-01 calls for Mounting inspection and Leak test on the completed kit.,Pump Mounting,Pump Mounting,12.03,7.91,0.4,1,2026-03-29,"asterion,pump-mounting,engineering",,

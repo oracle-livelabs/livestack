@@ -1,0 +1,33 @@
+CUSTOMER_SK,SOURCE_SYSTEM,SOURCE_CUSTOMER_ID,CUSTOMER_NAME,CUSTOMER_TYPE,EMAIL,PHONE,LOYALTY_TIER,MARKET_SEGMENT,AGE,EDUCATION,GENDER,HOUSEHOLD_SIZE,INCOME,INCOME_LEVEL,JOB_TYPE,MARITAL_STATUS,NUM_CARS,PET,REGISTRATION_DATE,INSERT_DT,UPDATE_DT
+21001,NetSuite,21001,Powertrain Crew 1,B2B,crew01@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21002,NetSuite,21002,Race Engineering Crew 1,B2B,crew02@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21003,NetSuite,21003,Instrumentation Crew 1,B2B,crew03@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21004,NetSuite,21004,Inspection Crew 1,B2B,crew04@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21005,NetSuite,21005,Circuit Logistics Crew 1,B2B,crew05@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21006,NetSuite,21006,Assembly Crew 1,B2B,crew06@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21007,NetSuite,21007,Hydraulics Crew 1,B2B,crew07@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21008,NetSuite,21008,Track Support Crew 1,B2B,crew08@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21009,NetSuite,21009,Powertrain Crew 2,B2B,crew09@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21010,NetSuite,21010,Race Engineering Crew 2,B2B,crew10@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21011,NetSuite,21011,Instrumentation Crew 2,B2B,crew11@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21012,NetSuite,21012,Inspection Crew 2,B2B,crew12@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21013,NetSuite,21013,Circuit Logistics Crew 2,B2B,crew13@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21014,NetSuite,21014,Assembly Crew 2,B2B,crew14@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21015,NetSuite,21015,Hydraulics Crew 2,B2B,crew15@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21016,NetSuite,21016,Track Support Crew 2,B2B,crew16@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21017,NetSuite,21017,Powertrain Crew 3,B2B,crew17@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21018,NetSuite,21018,Race Engineering Crew 3,B2B,crew18@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21019,NetSuite,21019,Instrumentation Crew 3,B2B,crew19@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21020,NetSuite,21020,Inspection Crew 3,B2B,crew20@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21021,NetSuite,21021,Circuit Logistics Crew 3,B2B,crew21@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21022,NetSuite,21022,Assembly Crew 3,B2B,crew22@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21023,NetSuite,21023,Hydraulics Crew 3,B2B,crew23@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21024,NetSuite,21024,Track Support Crew 3,B2B,crew24@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21025,NetSuite,21025,Powertrain Crew 4,B2B,crew25@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21026,NetSuite,21026,Race Engineering Crew 4,B2B,crew26@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21027,NetSuite,21027,Instrumentation Crew 4,B2B,crew27@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21028,NetSuite,21028,Inspection Crew 4,B2B,crew28@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21029,NetSuite,21029,Circuit Logistics Crew 4,B2B,crew29@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21030,NetSuite,21030,Assembly Crew 4,B2B,crew30@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21031,NetSuite,21031,Hydraulics Crew 4,B2B,crew31@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z
+21032,NetSuite,21032,Track Support Crew 4,B2B,crew32@asterion.example,,STANDARD,Engineering Operations,,,,,,,Race Operations,,,,2026-01-01T00:00:00Z,2026-05-01T00:00:00Z,2026-05-01T00:00:00Z

@@ -1,0 +1,205 @@
+ORDER_ID,CUSTOMER_NAME,ORDER_NUMBER,PRODUCT_ID,PRODUCT_NAME,STATUS,UPDATED_AT
+1,Powertrain Crew 1,459762134,1,Velocityworks BRACKET-B,confirmed,2026-05-01T08:00:00+00:00
+2,Race Engineering Crew 1,244959493,2,Trailforge Mounting sleeve series 1,processing,2026-05-02T08:00:00+00:00
+3,Instrumentation Crew 1,295315733,3,Velocityworks Fuel Pump Assembly,routed,2026-05-03T08:00:00+00:00
+4,Inspection Crew 1,257474023,4,Hydrawave Bench adapter series 1,completed,2026-05-04T08:00:00+00:00
+5,Circuit Logistics Crew 1,532040822,5,Trailforge Connector housing series 1,confirmed,2026-05-05T08:00:00+00:00
+6,Assembly Crew 1,364640430,6,Ironkinetic Feed line seal series 1,processing,2026-05-06T08:00:00+00:00
+7,Hydraulics Crew 1,176917163,7,Canyonridge Alignment pin series 1,routed,2026-05-07T08:00:00+00:00
+8,Track Support Crew 1,145853872,8,Velocityworks Pump Inlet Adapter,completed,2026-05-08T08:00:00+00:00
+9,Powertrain Crew 2,383282951,9,Trailforge Pump Temperature Probe,confirmed,2026-05-09T08:00:00+00:00
+10,Race Engineering Crew 2,134324937,10,Summitpulse Mounting sleeve series 2,processing,2026-05-10T08:00:00+00:00
+11,Instrumentation Crew 2,109110149,11,Ironkinetic Mounting Inspection Gauge,routed,2026-05-11T08:00:00+00:00
+12,Inspection Crew 2,571161465,12,Ironkinetic Bench adapter series 2,completed,2026-05-12T08:00:00+00:00
+13,Circuit Logistics Crew 2,556931628,13,Asterion Works Connector housing series 2,confirmed,2026-05-13T08:00:00+00:00
+14,Assembly Crew 2,510611510,14,Summitpulse Feed line seal series 2,processing,2026-05-14T08:00:00+00:00
+15,Hydraulics Crew 2,259900785,15,Summitpulse Alignment pin series 2,routed,2026-05-15T08:00:00+00:00
+16,Track Support Crew 2,18067561,16,Ironkinetic Leak Test Fixture,completed,2026-05-16T08:00:00+00:00
+17,Powertrain Crew 3,98968414,17,Nordcrest Fuel line coupling series 3,confirmed,2026-05-17T08:00:00+00:00
+18,Race Engineering Crew 3,384490878,18,Nordcrest Mounting sleeve series 3,processing,2026-05-18T08:00:00+00:00
+19,Instrumentation Crew 3,574175758,19,Nordcrest Sensor harness series 3,routed,2026-05-19T08:00:00+00:00
+20,Inspection Crew 3,165087274,20,Hydrawave Bench adapter series 3,completed,2026-05-20T08:00:00+00:00
+21,Circuit Logistics Crew 3,44310235,21,Ironkinetic Connector housing series 3,confirmed,2026-05-21T08:00:00+00:00
+22,Assembly Crew 3,249866308,22,Canyonridge Feed line seal series 3,processing,2026-05-22T08:00:00+00:00
+23,Hydraulics Crew 3,184075316,23,Velocityworks Pump Outlet Fitting,routed,2026-05-01T08:00:00+00:00
+24,Track Support Crew 3,611851339,24,Ironkinetic Inspection Mirror,completed,2026-05-02T08:00:00+00:00
+25,Powertrain Crew 4,270246232,25,Summitpulse Fuel line coupling series 4,confirmed,2026-05-03T08:00:00+00:00
+26,Race Engineering Crew 4,305322236,26,Ironkinetic Mounting sleeve series 4,processing,2026-05-04T08:00:00+00:00
+27,Instrumentation Crew 4,5883472,27,Nordcrest Sensor harness series 4,routed,2026-05-05T08:00:00+00:00
+28,Inspection Crew 4,209955078,28,Nordcrest Bench adapter series 4,completed,2026-05-06T08:00:00+00:00
+29,Circuit Logistics Crew 4,217558165,29,Trailforge Fuel Pressure Transducer,confirmed,2026-05-07T08:00:00+00:00
+30,Assembly Crew 4,483554138,30,Hydrawave Feed line seal series 4,processing,2026-05-08T08:00:00+00:00
+31,Hydraulics Crew 4,266188213,31,Asterion Works Alignment pin series 4,routed,2026-05-09T08:00:00+00:00
+32,Track Support Crew 4,589415413,32,Hydrawave Probe clamp series 4,completed,2026-05-10T08:00:00+00:00
+33,Powertrain Crew 1,214296362,33,Aerostride Fuel line coupling series 5,confirmed,2026-05-11T08:00:00+00:00
+34,Race Engineering Crew 1,546822105,34,Velocityworks Mounting sleeve series 5,processing,2026-05-12T08:00:00+00:00
+35,Instrumentation Crew 1,309325605,35,Velocityworks Sensor harness series 5,routed,2026-05-13T08:00:00+00:00
+36,Inspection Crew 1,191785805,36,Velocityworks Bench adapter series 5,completed,2026-05-14T08:00:00+00:00
+37,Circuit Logistics Crew 1,587178635,37,Trailforge Connector housing series 5,confirmed,2026-05-15T08:00:00+00:00
+38,Assembly Crew 1,323395145,38,Velocityworks Feed line seal series 5,processing,2026-05-16T08:00:00+00:00
+39,Hydraulics Crew 1,243333237,39,Hydrawave Alignment pin series 5,routed,2026-05-17T08:00:00+00:00
+40,Track Support Crew 1,102441713,40,Aerostride Probe clamp series 5,completed,2026-05-18T08:00:00+00:00
+41,Powertrain Crew 2,541636151,41,Velocityworks Pump Mount Spacer,confirmed,2026-05-19T08:00:00+00:00
+42,Race Engineering Crew 2,181961593,42,Ironkinetic Mounting sleeve series 6,processing,2026-05-20T08:00:00+00:00
+43,Instrumentation Crew 2,10726181,43,Nordcrest Sensor harness series 6,routed,2026-05-21T08:00:00+00:00
+44,Inspection Crew 2,269238544,44,Ironkinetic Torque Wrench,completed,2026-05-22T08:00:00+00:00
+45,Circuit Logistics Crew 2,171469261,45,Canyonridge Connector housing series 6,confirmed,2026-05-01T08:00:00+00:00
+46,Assembly Crew 2,78316743,46,Velocityworks Feed line seal series 6,processing,2026-05-02T08:00:00+00:00
+47,Hydraulics Crew 2,262805808,47,Asterion Works Alignment pin series 6,routed,2026-05-03T08:00:00+00:00
+48,Track Support Crew 2,517415750,48,Hydrawave Probe clamp series 6,completed,2026-05-04T08:00:00+00:00
+49,Powertrain Crew 3,365332828,49,Summitpulse Fuel line coupling series 7,confirmed,2026-05-05T08:00:00+00:00
+50,Race Engineering Crew 3,310094555,50,Trailforge Mounting sleeve series 7,processing,2026-05-06T08:00:00+00:00
+51,Instrumentation Crew 3,494545755,51,Velocityworks Sensor harness series 7,routed,2026-05-07T08:00:00+00:00
+52,Inspection Crew 3,592701386,52,Canyonridge Bench adapter series 7,completed,2026-05-08T08:00:00+00:00
+53,Circuit Logistics Crew 3,567417866,53,Summitpulse Connector housing series 7,confirmed,2026-05-09T08:00:00+00:00
+54,Assembly Crew 3,41342808,54,Aerostride Feed line seal series 7,processing,2026-05-10T08:00:00+00:00
+55,Hydraulics Crew 3,387537743,55,Aerostride Alignment pin series 7,routed,2026-05-11T08:00:00+00:00
+56,Track Support Crew 3,153633718,56,Ironkinetic Probe clamp series 7,completed,2026-05-12T08:00:00+00:00
+57,Powertrain Crew 4,520351856,57,Trailforge Fuel line coupling series 8,confirmed,2026-05-13T08:00:00+00:00
+58,Race Engineering Crew 4,333127446,58,Velocityworks Mounting sleeve series 8,processing,2026-05-14T08:00:00+00:00
+59,Instrumentation Crew 4,105696766,59,Summitpulse Sensor harness series 8,routed,2026-05-15T08:00:00+00:00
+60,Inspection Crew 4,185108311,60,Trailforge Bench adapter series 8,completed,2026-05-16T08:00:00+00:00
+61,Circuit Logistics Crew 4,419628519,61,Hydrawave Connector housing series 8,confirmed,2026-05-17T08:00:00+00:00
+62,Assembly Crew 4,562347949,62,Canyonridge Feed line seal series 8,processing,2026-05-18T08:00:00+00:00
+63,Hydraulics Crew 4,449972776,63,Canyonridge Alignment pin series 8,routed,2026-05-19T08:00:00+00:00
+64,Track Support Crew 4,381522384,64,Asterion Works Probe clamp series 8,completed,2026-05-20T08:00:00+00:00
+65,Powertrain Crew 1,319543418,65,Hydrawave Fuel line coupling series 9,confirmed,2026-05-21T08:00:00+00:00
+66,Race Engineering Crew 1,291254497,66,Velocityworks Mounting sleeve series 9,processing,2026-05-22T08:00:00+00:00
+67,Instrumentation Crew 1,249440724,67,Aerostride Sensor harness series 9,routed,2026-05-01T08:00:00+00:00
+68,Inspection Crew 1,157974970,68,Velocityworks Bench adapter series 9,completed,2026-05-02T08:00:00+00:00
+69,Circuit Logistics Crew 1,210285592,69,Summitpulse Connector housing series 9,confirmed,2026-05-03T08:00:00+00:00
+70,Assembly Crew 1,604459902,70,Ironkinetic Feed line seal series 9,processing,2026-05-04T08:00:00+00:00
+71,Hydraulics Crew 1,564981687,71,Velocityworks Alignment pin series 9,routed,2026-05-05T08:00:00+00:00
+72,Track Support Crew 1,27017454,72,Asterion Works Probe clamp series 9,completed,2026-05-06T08:00:00+00:00
+73,Powertrain Crew 2,535664640,73,Hydrawave Fuel line coupling series 10,confirmed,2026-05-07T08:00:00+00:00
+74,Race Engineering Crew 2,383172088,74,Canyonridge Mounting sleeve series 10,processing,2026-05-08T08:00:00+00:00
+75,Instrumentation Crew 2,586539762,75,Summitpulse Sensor harness series 10,routed,2026-05-09T08:00:00+00:00
+76,Inspection Crew 2,45870672,76,Trailforge Bench adapter series 10,completed,2026-05-10T08:00:00+00:00
+77,Circuit Logistics Crew 2,405511256,77,Aerostride Connector housing series 10,confirmed,2026-05-11T08:00:00+00:00
+78,Assembly Crew 2,479651627,78,Hydrawave Feed line seal series 10,processing,2026-05-12T08:00:00+00:00
+79,Hydraulics Crew 2,59162433,79,Ironkinetic Alignment pin series 10,routed,2026-05-13T08:00:00+00:00
+80,Track Support Crew 2,488833231,80,Velocityworks Probe clamp series 10,completed,2026-05-14T08:00:00+00:00
+81,Powertrain Crew 3,91015350,81,Aerostride Fuel line coupling series 11,confirmed,2026-05-15T08:00:00+00:00
+82,Race Engineering Crew 3,195933105,82,Asterion Works Mounting sleeve series 11,processing,2026-05-16T08:00:00+00:00
+83,Instrumentation Crew 3,127744042,83,Ironkinetic Sensor harness series 11,routed,2026-05-17T08:00:00+00:00
+84,Inspection Crew 3,412143249,84,Canyonridge Bench adapter series 11,completed,2026-05-18T08:00:00+00:00
+85,Circuit Logistics Crew 3,532016882,85,Trailforge Connector housing series 11,confirmed,2026-05-19T08:00:00+00:00
+86,Assembly Crew 3,289924187,86,Velocityworks Feed line seal series 11,processing,2026-05-20T08:00:00+00:00
+87,Hydraulics Crew 3,364155933,87,Summitpulse Alignment pin series 11,routed,2026-05-21T08:00:00+00:00
+88,Track Support Crew 3,493543831,88,Trailforge Fuel Flow Sensor,completed,2026-05-22T08:00:00+00:00
+89,Powertrain Crew 4,332668657,1,Velocityworks BRACKET-B,confirmed,2026-05-01T08:00:00+00:00
+90,Race Engineering Crew 4,197159067,2,Trailforge Mounting sleeve series 1,processing,2026-05-02T08:00:00+00:00
+91,Instrumentation Crew 4,78819347,3,Velocityworks Fuel Pump Assembly,routed,2026-05-03T08:00:00+00:00
+92,Inspection Crew 4,105186139,4,Hydrawave Bench adapter series 1,completed,2026-05-04T08:00:00+00:00
+93,Circuit Logistics Crew 4,52803097,5,Trailforge Connector housing series 1,confirmed,2026-05-05T08:00:00+00:00
+94,Assembly Crew 4,240264851,6,Ironkinetic Feed line seal series 1,processing,2026-05-06T08:00:00+00:00
+95,Hydraulics Crew 4,201986025,7,Canyonridge Alignment pin series 1,routed,2026-05-07T08:00:00+00:00
+96,Track Support Crew 4,187251617,8,Velocityworks Pump Inlet Adapter,completed,2026-05-08T08:00:00+00:00
+97,Powertrain Crew 1,218201998,9,Trailforge Pump Temperature Probe,confirmed,2026-05-09T08:00:00+00:00
+98,Race Engineering Crew 1,371230634,10,Summitpulse Mounting sleeve series 2,processing,2026-05-10T08:00:00+00:00
+99,Instrumentation Crew 1,546804051,11,Ironkinetic Mounting Inspection Gauge,routed,2026-05-11T08:00:00+00:00
+100,Inspection Crew 1,117189683,12,Ironkinetic Bench adapter series 2,completed,2026-05-12T08:00:00+00:00
+101,Circuit Logistics Crew 1,820101,13,Asterion Works Connector housing series 2,confirmed,2026-05-13T08:00:00+00:00
+102,Assembly Crew 1,820102,14,Summitpulse Feed line seal series 2,processing,2026-05-14T08:00:00+00:00
+103,Hydraulics Crew 1,820103,15,Summitpulse Alignment pin series 2,routed,2026-05-15T08:00:00+00:00
+104,Track Support Crew 1,820104,16,Ironkinetic Leak Test Fixture,completed,2026-05-16T08:00:00+00:00
+105,Powertrain Crew 2,820105,17,Nordcrest Fuel line coupling series 3,confirmed,2026-05-17T08:00:00+00:00
+106,Race Engineering Crew 2,820106,18,Nordcrest Mounting sleeve series 3,processing,2026-05-18T08:00:00+00:00
+107,Instrumentation Crew 2,820107,19,Nordcrest Sensor harness series 3,routed,2026-05-19T08:00:00+00:00
+108,Inspection Crew 2,820108,20,Hydrawave Bench adapter series 3,completed,2026-05-20T08:00:00+00:00
+109,Circuit Logistics Crew 2,820109,21,Ironkinetic Connector housing series 3,confirmed,2026-05-21T08:00:00+00:00
+110,Assembly Crew 2,820110,22,Canyonridge Feed line seal series 3,processing,2026-05-22T08:00:00+00:00
+111,Hydraulics Crew 2,820111,23,Velocityworks Pump Outlet Fitting,routed,2026-05-01T08:00:00+00:00
+112,Track Support Crew 2,820112,24,Ironkinetic Inspection Mirror,completed,2026-05-02T08:00:00+00:00
+113,Powertrain Crew 3,820113,25,Summitpulse Fuel line coupling series 4,confirmed,2026-05-03T08:00:00+00:00
+114,Race Engineering Crew 3,820114,26,Ironkinetic Mounting sleeve series 4,processing,2026-05-04T08:00:00+00:00
+115,Instrumentation Crew 3,820115,27,Nordcrest Sensor harness series 4,routed,2026-05-05T08:00:00+00:00
+116,Inspection Crew 3,820116,28,Nordcrest Bench adapter series 4,completed,2026-05-06T08:00:00+00:00
+117,Circuit Logistics Crew 3,820117,29,Trailforge Fuel Pressure Transducer,confirmed,2026-05-07T08:00:00+00:00
+118,Assembly Crew 3,820118,30,Hydrawave Feed line seal series 4,processing,2026-05-08T08:00:00+00:00
+119,Hydraulics Crew 3,820119,31,Asterion Works Alignment pin series 4,routed,2026-05-09T08:00:00+00:00
+120,Track Support Crew 3,820120,32,Hydrawave Probe clamp series 4,completed,2026-05-10T08:00:00+00:00
+121,Powertrain Crew 4,820121,33,Aerostride Fuel line coupling series 5,confirmed,2026-05-11T08:00:00+00:00
+122,Race Engineering Crew 4,820122,34,Velocityworks Mounting sleeve series 5,processing,2026-05-12T08:00:00+00:00
+123,Instrumentation Crew 4,820123,35,Velocityworks Sensor harness series 5,routed,2026-05-13T08:00:00+00:00
+124,Inspection Crew 4,820124,36,Velocityworks Bench adapter series 5,completed,2026-05-14T08:00:00+00:00
+125,Circuit Logistics Crew 4,820125,37,Trailforge Connector housing series 5,confirmed,2026-05-15T08:00:00+00:00
+126,Assembly Crew 4,820126,38,Velocityworks Feed line seal series 5,processing,2026-05-16T08:00:00+00:00
+127,Hydraulics Crew 4,820127,39,Hydrawave Alignment pin series 5,routed,2026-05-17T08:00:00+00:00
+128,Track Support Crew 4,820128,40,Aerostride Probe clamp series 5,completed,2026-05-18T08:00:00+00:00
+129,Powertrain Crew 1,820129,41,Velocityworks Pump Mount Spacer,confirmed,2026-05-19T08:00:00+00:00
+130,Race Engineering Crew 1,820130,42,Ironkinetic Mounting sleeve series 6,processing,2026-05-20T08:00:00+00:00
+131,Instrumentation Crew 1,820131,43,Nordcrest Sensor harness series 6,routed,2026-05-21T08:00:00+00:00
+132,Inspection Crew 1,820132,44,Ironkinetic Torque Wrench,completed,2026-05-22T08:00:00+00:00
+133,Circuit Logistics Crew 1,820133,45,Canyonridge Connector housing series 6,confirmed,2026-05-01T08:00:00+00:00
+134,Assembly Crew 1,820134,46,Velocityworks Feed line seal series 6,processing,2026-05-02T08:00:00+00:00
+135,Hydraulics Crew 1,820135,47,Asterion Works Alignment pin series 6,routed,2026-05-03T08:00:00+00:00
+136,Track Support Crew 1,820136,48,Hydrawave Probe clamp series 6,completed,2026-05-04T08:00:00+00:00
+137,Powertrain Crew 2,820137,49,Summitpulse Fuel line coupling series 7,confirmed,2026-05-05T08:00:00+00:00
+138,Race Engineering Crew 2,820138,50,Trailforge Mounting sleeve series 7,processing,2026-05-06T08:00:00+00:00
+139,Instrumentation Crew 2,820139,51,Velocityworks Sensor harness series 7,routed,2026-05-07T08:00:00+00:00
+140,Inspection Crew 2,820140,52,Canyonridge Bench adapter series 7,completed,2026-05-08T08:00:00+00:00
+141,Circuit Logistics Crew 2,820141,53,Summitpulse Connector housing series 7,confirmed,2026-05-09T08:00:00+00:00
+142,Assembly Crew 2,820142,54,Aerostride Feed line seal series 7,processing,2026-05-10T08:00:00+00:00
+143,Hydraulics Crew 2,820143,55,Aerostride Alignment pin series 7,routed,2026-05-11T08:00:00+00:00
+144,Track Support Crew 2,820144,56,Ironkinetic Probe clamp series 7,completed,2026-05-12T08:00:00+00:00
+145,Powertrain Crew 3,820145,57,Trailforge Fuel line coupling series 8,confirmed,2026-05-13T08:00:00+00:00
+146,Race Engineering Crew 3,820146,58,Velocityworks Mounting sleeve series 8,processing,2026-05-14T08:00:00+00:00
+147,Instrumentation Crew 3,820147,59,Summitpulse Sensor harness series 8,routed,2026-05-15T08:00:00+00:00
+148,Inspection Crew 3,820148,60,Trailforge Bench adapter series 8,completed,2026-05-16T08:00:00+00:00
+149,Circuit Logistics Crew 3,820149,61,Hydrawave Connector housing series 8,confirmed,2026-05-17T08:00:00+00:00
+150,Assembly Crew 3,820150,62,Canyonridge Feed line seal series 8,processing,2026-05-18T08:00:00+00:00
+151,Hydraulics Crew 3,820151,63,Canyonridge Alignment pin series 8,routed,2026-05-19T08:00:00+00:00
+152,Track Support Crew 3,820152,64,Asterion Works Probe clamp series 8,completed,2026-05-20T08:00:00+00:00
+153,Powertrain Crew 4,820153,65,Hydrawave Fuel line coupling series 9,confirmed,2026-05-21T08:00:00+00:00
+154,Race Engineering Crew 4,820154,66,Velocityworks Mounting sleeve series 9,processing,2026-05-22T08:00:00+00:00
+155,Instrumentation Crew 4,820155,67,Aerostride Sensor harness series 9,routed,2026-05-01T08:00:00+00:00
+156,Inspection Crew 4,820156,68,Velocityworks Bench adapter series 9,completed,2026-05-02T08:00:00+00:00
+157,Circuit Logistics Crew 4,820157,69,Summitpulse Connector housing series 9,confirmed,2026-05-03T08:00:00+00:00
+158,Assembly Crew 4,820158,70,Ironkinetic Feed line seal series 9,processing,2026-05-04T08:00:00+00:00
+159,Hydraulics Crew 4,820159,71,Velocityworks Alignment pin series 9,routed,2026-05-05T08:00:00+00:00
+160,Track Support Crew 4,820160,72,Asterion Works Probe clamp series 9,completed,2026-05-06T08:00:00+00:00
+161,Powertrain Crew 1,820161,73,Hydrawave Fuel line coupling series 10,confirmed,2026-05-07T08:00:00+00:00
+162,Race Engineering Crew 1,820162,74,Canyonridge Mounting sleeve series 10,processing,2026-05-08T08:00:00+00:00
+163,Instrumentation Crew 1,820163,75,Summitpulse Sensor harness series 10,routed,2026-05-09T08:00:00+00:00
+164,Inspection Crew 1,820164,76,Trailforge Bench adapter series 10,completed,2026-05-10T08:00:00+00:00
+165,Circuit Logistics Crew 1,820165,77,Aerostride Connector housing series 10,confirmed,2026-05-11T08:00:00+00:00
+166,Assembly Crew 1,820166,78,Hydrawave Feed line seal series 10,processing,2026-05-12T08:00:00+00:00
+167,Hydraulics Crew 1,820167,79,Ironkinetic Alignment pin series 10,routed,2026-05-13T08:00:00+00:00
+168,Track Support Crew 1,820168,80,Velocityworks Probe clamp series 10,completed,2026-05-14T08:00:00+00:00
+169,Powertrain Crew 2,820169,81,Aerostride Fuel line coupling series 11,confirmed,2026-05-15T08:00:00+00:00
+170,Race Engineering Crew 2,820170,82,Asterion Works Mounting sleeve series 11,processing,2026-05-16T08:00:00+00:00
+171,Instrumentation Crew 2,820171,83,Ironkinetic Sensor harness series 11,routed,2026-05-17T08:00:00+00:00
+172,Inspection Crew 2,820172,84,Canyonridge Bench adapter series 11,completed,2026-05-18T08:00:00+00:00
+173,Circuit Logistics Crew 2,820173,85,Trailforge Connector housing series 11,confirmed,2026-05-19T08:00:00+00:00
+174,Assembly Crew 2,820174,86,Velocityworks Feed line seal series 11,processing,2026-05-20T08:00:00+00:00
+175,Hydraulics Crew 2,820175,87,Summitpulse Alignment pin series 11,routed,2026-05-21T08:00:00+00:00
+176,Track Support Crew 2,820176,88,Trailforge Fuel Flow Sensor,completed,2026-05-22T08:00:00+00:00
+177,Powertrain Crew 3,820177,1,Velocityworks BRACKET-B,confirmed,2026-05-01T08:00:00+00:00
+178,Race Engineering Crew 3,820178,2,Trailforge Mounting sleeve series 1,processing,2026-05-02T08:00:00+00:00
+179,Instrumentation Crew 3,820179,3,Velocityworks Fuel Pump Assembly,routed,2026-05-03T08:00:00+00:00
+180,Inspection Crew 3,820180,4,Hydrawave Bench adapter series 1,completed,2026-05-04T08:00:00+00:00
+181,Circuit Logistics Crew 3,820181,5,Trailforge Connector housing series 1,confirmed,2026-05-05T08:00:00+00:00
+182,Assembly Crew 3,820182,6,Ironkinetic Feed line seal series 1,processing,2026-05-06T08:00:00+00:00
+183,Hydraulics Crew 3,820183,7,Canyonridge Alignment pin series 1,routed,2026-05-07T08:00:00+00:00
+184,Track Support Crew 3,820184,8,Velocityworks Pump Inlet Adapter,completed,2026-05-08T08:00:00+00:00
+185,Powertrain Crew 4,820185,9,Trailforge Pump Temperature Probe,confirmed,2026-05-09T08:00:00+00:00
+186,Race Engineering Crew 4,820186,10,Summitpulse Mounting sleeve series 2,processing,2026-05-10T08:00:00+00:00
+187,Instrumentation Crew 4,820187,11,Ironkinetic Mounting Inspection Gauge,routed,2026-05-11T08:00:00+00:00
+188,Inspection Crew 4,820188,12,Ironkinetic Bench adapter series 2,completed,2026-05-12T08:00:00+00:00
+189,Circuit Logistics Crew 4,820189,13,Asterion Works Connector housing series 2,confirmed,2026-05-13T08:00:00+00:00
+190,Assembly Crew 4,820190,14,Summitpulse Feed line seal series 2,processing,2026-05-14T08:00:00+00:00
+191,Hydraulics Crew 4,820191,15,Summitpulse Alignment pin series 2,routed,2026-05-15T08:00:00+00:00
+192,Track Support Crew 4,820192,16,Ironkinetic Leak Test Fixture,completed,2026-05-16T08:00:00+00:00
+193,Powertrain Crew 1,820193,17,Nordcrest Fuel line coupling series 3,confirmed,2026-05-17T08:00:00+00:00
+194,Race Engineering Crew 1,820194,18,Nordcrest Mounting sleeve series 3,processing,2026-05-18T08:00:00+00:00
+195,Instrumentation Crew 1,820195,19,Nordcrest Sensor harness series 3,routed,2026-05-19T08:00:00+00:00
+196,Inspection Crew 1,820196,20,Hydrawave Bench adapter series 3,completed,2026-05-20T08:00:00+00:00
+197,Circuit Logistics Crew 1,820197,21,Ironkinetic Connector housing series 3,confirmed,2026-05-21T08:00:00+00:00
+198,Assembly Crew 1,820198,22,Canyonridge Feed line seal series 3,processing,2026-05-22T08:00:00+00:00
+199,Hydraulics Crew 1,820199,23,Velocityworks Pump Outlet Fitting,routed,2026-05-01T08:00:00+00:00
+200,Track Support Crew 1,820200,24,Ironkinetic Inspection Mirror,completed,2026-05-02T08:00:00+00:00
+201,Powertrain Crew 2,820201,25,Summitpulse Fuel line coupling series 4,confirmed,2026-05-03T08:00:00+00:00
+202,Race Engineering Crew 2,820202,26,Ironkinetic Mounting sleeve series 4,processing,2026-05-04T08:00:00+00:00
+203,Instrumentation Crew 2,820203,27,Nordcrest Sensor harness series 4,routed,2026-05-05T08:00:00+00:00
+204,Inspection Crew 2,820204,1,Velocityworks BRACKET-B,pending,2026-05-06T08:00:00+00:00

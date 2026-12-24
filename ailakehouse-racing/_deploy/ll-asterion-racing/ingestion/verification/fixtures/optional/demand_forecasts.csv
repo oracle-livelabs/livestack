@@ -1,0 +1,2 @@
+forecast_id,product_id,region,forecast_date,predicted_demand,confidence_low,confidence_high,social_factor,model_version,explanation,created_at
+1,1,TX Logistics,2026-06-01,2,0,6,1,asterion-plan-v1,"{""source"":""FACT_SALES.csv"",""basis"":""Synthetic replenishment plan from component requisitions""}",

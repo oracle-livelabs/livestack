@@ -1,0 +1,2 @@
+case_id,case_ref,case_type,status,review_score,loss_amount,event_count
+1,ASTERION-SOURCING-1,Synthetic bracket sourcing review,monitoring,0,0,1

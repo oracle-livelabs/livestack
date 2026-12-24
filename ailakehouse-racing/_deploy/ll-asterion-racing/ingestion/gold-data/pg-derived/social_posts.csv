@@ -1,0 +1,89 @@
+post_id,influencer_id,platform,external_post_id,post_text,posted_at,likes_count,shares_count,comments_count,views_count,sentiment_score,virality_score,detected_products,momentum_flag
+1,1,threads,AST-OPS-001,Design B requires BRACKET-B for sourcing under EC-204. TP-B-01 specifies Mounting inspection and Leak test before human engineering release. Draft KIT-PO-204 plans transfer from Engineering and Assembly through Inspection to Circuit Receiving.,2026-04-01T08:00:00,21,4,2,125,0.45,65,1,rising
+2,2,threads,AST-OPS-002,Race Engineering requested a stock check for Trailforge Mounting sleeve series 1 ahead of workshop assembly.,2026-04-02T08:00:00,22,5,3,130,0.45,22,2,normal
+3,3,threads,AST-OPS-003,Instrumentation requested a stock check for Velocityworks Fuel Pump Assembly ahead of workshop assembly.,2026-04-03T08:00:00,23,6,1,135,0.45,22,3,normal
+4,4,threads,AST-OPS-004,Inspection requested a stock check for Hydrawave Bench adapter series 1 ahead of workshop assembly.,2026-04-04T08:00:00,24,7,2,140,0.45,65,4,rising
+5,5,threads,AST-OPS-005,Circuit Logistics requested a stock check for Trailforge Connector housing series 1 ahead of workshop assembly.,2026-04-05T08:00:00,25,8,3,145,0.45,22,5,normal
+6,6,threads,AST-OPS-006,Assembly requested a stock check for Ironkinetic Feed line seal series 1 ahead of workshop assembly.,2026-04-06T08:00:00,26,9,1,150,0.45,22,6,normal
+7,7,threads,AST-OPS-007,Hydraulics requested a stock check for Canyonridge Alignment pin series 1 ahead of workshop assembly.,2026-04-07T08:00:00,27,10,2,155,0.45,65,7,rising
+8,8,threads,AST-OPS-008,Track Support requested a stock check for Velocityworks Pump Inlet Adapter ahead of workshop assembly.,2026-04-08T08:00:00,28,11,3,160,0.45,22,8,normal
+9,1,threads,AST-OPS-009,Powertrain requested a stock check for Trailforge Pump Temperature Probe ahead of workshop assembly.,2026-04-09T08:00:00,29,3,1,165,0.45,22,9,normal
+10,2,threads,AST-OPS-010,Race Engineering requested a stock check for Summitpulse Mounting sleeve series 2 ahead of workshop assembly.,2026-04-10T08:00:00,30,4,2,170,0.45,65,10,rising
+11,3,threads,AST-OPS-011,Instrumentation requested a stock check for Ironkinetic Mounting Inspection Gauge ahead of workshop assembly.,2026-04-11T08:00:00,31,5,3,175,0.45,22,11,normal
+12,4,threads,AST-OPS-012,Inspection requested a stock check for Ironkinetic Bench adapter series 2 ahead of workshop assembly.,2026-04-12T08:00:00,32,6,1,180,0.45,22,12,normal
+13,5,threads,AST-OPS-013,Circuit Logistics requested a stock check for Asterion Works Connector housing series 2 ahead of workshop assembly.,2026-04-13T08:00:00,33,7,2,185,0.45,65,13,rising
+14,6,threads,AST-OPS-014,Assembly requested a stock check for Summitpulse Feed line seal series 2 ahead of workshop assembly.,2026-04-14T08:00:00,34,8,3,190,0.45,22,14,normal
+15,7,threads,AST-OPS-015,Hydraulics requested a stock check for Summitpulse Alignment pin series 2 ahead of workshop assembly.,2026-04-15T08:00:00,35,9,1,195,0.45,22,15,normal
+16,8,threads,AST-OPS-016,Track Support requested a stock check for Ironkinetic Leak Test Fixture ahead of workshop assembly.,2026-04-16T08:00:00,36,10,2,200,0.45,65,16,rising
+17,1,threads,AST-OPS-017,Powertrain requested a stock check for Nordcrest Fuel line coupling series 3 ahead of workshop assembly.,2026-04-17T08:00:00,37,11,3,205,0.45,22,17,normal
+18,2,threads,AST-OPS-018,Race Engineering requested a stock check for Nordcrest Mounting sleeve series 3 ahead of workshop assembly.,2026-04-18T08:00:00,38,3,1,210,0.45,22,18,normal
+19,3,threads,AST-OPS-019,Instrumentation requested a stock check for Nordcrest Sensor harness series 3 ahead of workshop assembly.,2026-04-19T08:00:00,39,4,2,215,0.45,65,19,rising
+20,4,threads,AST-OPS-020,Inspection requested a stock check for Hydrawave Bench adapter series 3 ahead of workshop assembly.,2026-04-20T08:00:00,40,5,3,220,0.45,22,20,normal
+21,5,threads,AST-OPS-021,Circuit Logistics requested a stock check for Ironkinetic Connector housing series 3 ahead of workshop assembly.,2026-04-21T08:00:00,41,6,1,225,0.45,22,21,normal
+22,6,threads,AST-OPS-022,Assembly requested a stock check for Canyonridge Feed line seal series 3 ahead of workshop assembly.,2026-04-22T08:00:00,42,7,2,230,0.45,65,22,rising
+23,7,threads,AST-OPS-023,Hydraulics requested a stock check for Velocityworks Pump Outlet Fitting ahead of workshop assembly.,2026-04-23T08:00:00,43,8,3,235,0.45,22,23,normal
+24,8,threads,AST-OPS-024,Track Support requested a stock check for Ironkinetic Inspection Mirror ahead of workshop assembly.,2026-04-24T08:00:00,44,9,1,240,0.45,22,24,normal
+25,1,threads,AST-OPS-025,Powertrain requested a stock check for Summitpulse Fuel line coupling series 4 ahead of workshop assembly.,2026-04-01T08:00:00,45,10,2,245,0.45,65,25,rising
+26,2,threads,AST-OPS-026,Race Engineering requested a stock check for Ironkinetic Mounting sleeve series 4 ahead of workshop assembly.,2026-04-02T08:00:00,46,11,3,250,0.45,22,26,normal
+27,3,threads,AST-OPS-027,Instrumentation requested a stock check for Nordcrest Sensor harness series 4 ahead of workshop assembly.,2026-04-03T08:00:00,47,3,1,255,0.45,22,27,normal
+28,4,threads,AST-OPS-028,Inspection requested a stock check for Nordcrest Bench adapter series 4 ahead of workshop assembly.,2026-04-04T08:00:00,48,4,2,260,0.45,65,28,rising
+29,5,threads,AST-OPS-029,Circuit Logistics requested a stock check for Trailforge Fuel Pressure Transducer ahead of workshop assembly.,2026-04-05T08:00:00,49,5,3,265,0.45,22,29,normal
+30,6,threads,AST-OPS-030,Assembly requested a stock check for Hydrawave Feed line seal series 4 ahead of workshop assembly.,2026-04-06T08:00:00,50,6,1,270,0.45,22,30,normal
+31,7,threads,AST-OPS-031,Hydraulics requested a stock check for Asterion Works Alignment pin series 4 ahead of workshop assembly.,2026-04-07T08:00:00,51,7,2,275,0.45,65,31,rising
+32,8,threads,AST-OPS-032,Track Support requested a stock check for Hydrawave Probe clamp series 4 ahead of workshop assembly.,2026-04-08T08:00:00,52,8,3,280,0.45,22,32,normal
+33,1,threads,AST-OPS-033,Powertrain requested a stock check for Aerostride Fuel line coupling series 5 ahead of workshop assembly.,2026-04-09T08:00:00,53,9,1,285,0.45,22,33,normal
+34,2,threads,AST-OPS-034,Race Engineering requested a stock check for Velocityworks Mounting sleeve series 5 ahead of workshop assembly.,2026-04-10T08:00:00,54,10,2,290,0.45,65,34,rising
+35,3,threads,AST-OPS-035,Instrumentation requested a stock check for Velocityworks Sensor harness series 5 ahead of workshop assembly.,2026-04-11T08:00:00,55,11,3,295,0.45,22,35,normal
+36,4,threads,AST-OPS-036,Inspection requested a stock check for Velocityworks Bench adapter series 5 ahead of workshop assembly.,2026-04-12T08:00:00,56,3,1,300,0.45,22,36,normal
+37,5,threads,AST-OPS-037,Circuit Logistics requested a stock check for Trailforge Connector housing series 5 ahead of workshop assembly.,2026-04-13T08:00:00,57,4,2,305,0.45,65,37,rising
+38,6,threads,AST-OPS-038,Assembly requested a stock check for Velocityworks Feed line seal series 5 ahead of workshop assembly.,2026-04-14T08:00:00,58,5,3,310,0.45,22,38,normal
+39,7,threads,AST-OPS-039,Hydraulics requested a stock check for Hydrawave Alignment pin series 5 ahead of workshop assembly.,2026-04-15T08:00:00,59,6,1,315,0.45,22,39,normal
+40,8,threads,AST-OPS-040,Track Support requested a stock check for Aerostride Probe clamp series 5 ahead of workshop assembly.,2026-04-16T08:00:00,60,7,2,320,0.45,65,40,rising
+41,1,threads,AST-OPS-041,Powertrain requested a stock check for Velocityworks Pump Mount Spacer ahead of workshop assembly.,2026-04-17T08:00:00,61,8,3,325,0.45,22,41,normal
+42,2,threads,AST-OPS-042,Race Engineering requested a stock check for Ironkinetic Mounting sleeve series 6 ahead of workshop assembly.,2026-04-18T08:00:00,62,9,1,330,0.45,22,42,normal
+43,3,threads,AST-OPS-043,Instrumentation requested a stock check for Nordcrest Sensor harness series 6 ahead of workshop assembly.,2026-04-19T08:00:00,63,10,2,335,0.45,65,43,rising
+44,4,threads,AST-OPS-044,Inspection requested a stock check for Ironkinetic Torque Wrench ahead of workshop assembly.,2026-04-20T08:00:00,64,11,3,340,0.45,22,44,normal
+45,5,threads,AST-OPS-045,Circuit Logistics requested a stock check for Canyonridge Connector housing series 6 ahead of workshop assembly.,2026-04-21T08:00:00,65,3,1,345,0.45,22,45,normal
+46,6,threads,AST-OPS-046,Assembly requested a stock check for Velocityworks Feed line seal series 6 ahead of workshop assembly.,2026-04-22T08:00:00,66,4,2,350,0.45,65,46,rising
+47,7,threads,AST-OPS-047,Hydraulics requested a stock check for Asterion Works Alignment pin series 6 ahead of workshop assembly.,2026-04-23T08:00:00,67,5,3,355,0.45,22,47,normal
+48,8,threads,AST-OPS-048,Track Support requested a stock check for Hydrawave Probe clamp series 6 ahead of workshop assembly.,2026-04-24T08:00:00,68,6,1,360,0.45,22,48,normal
+49,1,threads,AST-OPS-049,Powertrain requested a stock check for Summitpulse Fuel line coupling series 7 ahead of workshop assembly.,2026-04-01T08:00:00,69,7,2,365,0.45,65,49,rising
+50,2,threads,AST-OPS-050,Race Engineering requested a stock check for Trailforge Mounting sleeve series 7 ahead of workshop assembly.,2026-04-02T08:00:00,70,8,3,370,0.45,22,50,normal
+51,3,threads,AST-OPS-051,Instrumentation requested a stock check for Velocityworks Sensor harness series 7 ahead of workshop assembly.,2026-04-03T08:00:00,71,9,1,375,0.45,22,51,normal
+52,4,threads,AST-OPS-052,Inspection requested a stock check for Canyonridge Bench adapter series 7 ahead of workshop assembly.,2026-04-04T08:00:00,72,10,2,380,0.45,65,52,rising
+53,5,threads,AST-OPS-053,Circuit Logistics requested a stock check for Summitpulse Connector housing series 7 ahead of workshop assembly.,2026-04-05T08:00:00,73,11,3,385,0.45,22,53,normal
+54,6,threads,AST-OPS-054,Assembly requested a stock check for Aerostride Feed line seal series 7 ahead of workshop assembly.,2026-04-06T08:00:00,74,3,1,390,0.45,22,54,normal
+55,7,threads,AST-OPS-055,Hydraulics requested a stock check for Aerostride Alignment pin series 7 ahead of workshop assembly.,2026-04-07T08:00:00,75,4,2,395,0.45,65,55,rising
+56,8,threads,AST-OPS-056,Track Support requested a stock check for Ironkinetic Probe clamp series 7 ahead of workshop assembly.,2026-04-08T08:00:00,76,5,3,400,0.45,22,56,normal
+57,1,threads,AST-OPS-057,Powertrain requested a stock check for Trailforge Fuel line coupling series 8 ahead of workshop assembly.,2026-04-09T08:00:00,77,6,1,405,0.45,22,57,normal
+58,2,threads,AST-OPS-058,Race Engineering requested a stock check for Velocityworks Mounting sleeve series 8 ahead of workshop assembly.,2026-04-10T08:00:00,78,7,2,410,0.45,65,58,rising
+59,3,threads,AST-OPS-059,Instrumentation requested a stock check for Summitpulse Sensor harness series 8 ahead of workshop assembly.,2026-04-11T08:00:00,79,8,3,415,0.45,22,59,normal
+60,4,threads,AST-OPS-060,Inspection requested a stock check for Trailforge Bench adapter series 8 ahead of workshop assembly.,2026-04-12T08:00:00,80,9,1,420,0.45,22,60,normal
+61,5,threads,AST-OPS-061,Circuit Logistics requested a stock check for Hydrawave Connector housing series 8 ahead of workshop assembly.,2026-04-13T08:00:00,81,10,2,425,0.45,65,61,rising
+62,6,threads,AST-OPS-062,Assembly requested a stock check for Canyonridge Feed line seal series 8 ahead of workshop assembly.,2026-04-14T08:00:00,82,11,3,430,0.45,22,62,normal
+63,7,threads,AST-OPS-063,Hydraulics requested a stock check for Canyonridge Alignment pin series 8 ahead of workshop assembly.,2026-04-15T08:00:00,83,3,1,435,0.45,22,63,normal
+64,8,threads,AST-OPS-064,Track Support requested a stock check for Asterion Works Probe clamp series 8 ahead of workshop assembly.,2026-04-16T08:00:00,84,4,2,440,0.45,65,64,rising
+65,1,threads,AST-OPS-065,Powertrain requested a stock check for Hydrawave Fuel line coupling series 9 ahead of workshop assembly.,2026-04-17T08:00:00,85,5,3,445,0.45,22,65,normal
+66,2,threads,AST-OPS-066,Race Engineering requested a stock check for Velocityworks Mounting sleeve series 9 ahead of workshop assembly.,2026-04-18T08:00:00,86,6,1,450,0.45,22,66,normal
+67,3,threads,AST-OPS-067,Instrumentation requested a stock check for Aerostride Sensor harness series 9 ahead of workshop assembly.,2026-04-19T08:00:00,87,7,2,455,0.45,65,67,rising
+68,4,threads,AST-OPS-068,Inspection requested a stock check for Velocityworks Bench adapter series 9 ahead of workshop assembly.,2026-04-20T08:00:00,88,8,3,460,0.45,22,68,normal
+69,5,threads,AST-OPS-069,Circuit Logistics requested a stock check for Summitpulse Connector housing series 9 ahead of workshop assembly.,2026-04-21T08:00:00,89,9,1,465,0.45,22,69,normal
+70,6,threads,AST-OPS-070,Assembly requested a stock check for Ironkinetic Feed line seal series 9 ahead of workshop assembly.,2026-04-22T08:00:00,90,10,2,470,0.45,65,70,rising
+71,7,threads,AST-OPS-071,Hydraulics requested a stock check for Velocityworks Alignment pin series 9 ahead of workshop assembly.,2026-04-23T08:00:00,91,11,3,475,0.45,22,71,normal
+72,8,threads,AST-OPS-072,Track Support requested a stock check for Asterion Works Probe clamp series 9 ahead of workshop assembly.,2026-04-24T08:00:00,92,3,1,480,0.45,22,72,normal
+73,1,threads,AST-OPS-073,Powertrain requested a stock check for Hydrawave Fuel line coupling series 10 ahead of workshop assembly.,2026-04-01T08:00:00,93,4,2,485,0.45,65,73,rising
+74,2,threads,AST-OPS-074,Race Engineering requested a stock check for Canyonridge Mounting sleeve series 10 ahead of workshop assembly.,2026-04-02T08:00:00,94,5,3,490,0.45,22,74,normal
+75,3,threads,AST-OPS-075,Instrumentation requested a stock check for Summitpulse Sensor harness series 10 ahead of workshop assembly.,2026-04-03T08:00:00,95,6,1,495,0.45,22,75,normal
+76,4,threads,AST-OPS-076,Inspection requested a stock check for Trailforge Bench adapter series 10 ahead of workshop assembly.,2026-04-04T08:00:00,96,7,2,500,0.45,65,76,rising
+77,5,threads,AST-OPS-077,Circuit Logistics requested a stock check for Aerostride Connector housing series 10 ahead of workshop assembly.,2026-04-05T08:00:00,97,8,3,505,0.45,22,77,normal
+78,6,threads,AST-OPS-078,Assembly requested a stock check for Hydrawave Feed line seal series 10 ahead of workshop assembly.,2026-04-06T08:00:00,98,9,1,510,0.45,22,78,normal
+79,7,threads,AST-OPS-079,Hydraulics requested a stock check for Ironkinetic Alignment pin series 10 ahead of workshop assembly.,2026-04-07T08:00:00,99,10,2,515,0.45,65,79,rising
+80,8,threads,AST-OPS-080,Track Support requested a stock check for Velocityworks Probe clamp series 10 ahead of workshop assembly.,2026-04-08T08:00:00,100,11,3,520,0.45,22,80,normal
+81,1,threads,AST-OPS-081,Powertrain requested a stock check for Aerostride Fuel line coupling series 11 ahead of workshop assembly.,2026-04-09T08:00:00,101,3,1,525,0.45,22,81,normal
+82,2,threads,AST-OPS-082,Race Engineering requested a stock check for Asterion Works Mounting sleeve series 11 ahead of workshop assembly.,2026-04-10T08:00:00,102,4,2,530,0.45,65,82,rising
+83,3,threads,AST-OPS-083,Instrumentation requested a stock check for Ironkinetic Sensor harness series 11 ahead of workshop assembly.,2026-04-11T08:00:00,103,5,3,535,0.45,22,83,normal
+84,4,threads,AST-OPS-084,Inspection requested a stock check for Canyonridge Bench adapter series 11 ahead of workshop assembly.,2026-04-12T08:00:00,104,6,1,540,0.45,22,84,normal
+85,5,threads,AST-OPS-085,Circuit Logistics requested a stock check for Trailforge Connector housing series 11 ahead of workshop assembly.,2026-04-13T08:00:00,105,7,2,545,0.45,65,85,rising
+86,6,threads,AST-OPS-086,Assembly requested a stock check for Velocityworks Feed line seal series 11 ahead of workshop assembly.,2026-04-14T08:00:00,106,8,3,550,0.45,22,86,normal
+87,7,threads,AST-OPS-087,Hydraulics requested a stock check for Summitpulse Alignment pin series 11 ahead of workshop assembly.,2026-04-15T08:00:00,107,9,1,555,0.45,22,87,normal
+88,8,threads,AST-OPS-088,Track Support requested a stock check for Trailforge Fuel Flow Sensor ahead of workshop assembly.,2026-04-16T08:00:00,108,10,2,560,0.45,65,88,rising

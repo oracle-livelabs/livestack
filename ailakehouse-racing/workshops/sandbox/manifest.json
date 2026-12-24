@@ -1,0 +1,110 @@
+{
+  "workshoptitle": "Asterion Racing AI Lakehouse LiveStack",
+  "tutorials": [
+    {
+      "title": "Get Started",
+      "filename": "../../getstarted/getstarted.md"
+    },
+    {
+      "title": "Introduction",
+      "filename": "../../introduction/introduction.md"
+    },
+    {
+      "title": "Foundation Event Path (75 Minutes)",
+      "filename": "../../foundation-path/foundation-path.md"
+    },
+    {
+      "title": "10 Minute Recommended Path",
+      "filename": "../../quickstart/quickstart.md"
+    },
+    {
+      "title": "30 Minute Recommended Path",
+      "filename": "../../highlevel/highlevel.md"
+    },
+    {
+      "title": "60 Minute Recommended Path",
+      "filename": "../../extended/extended.md"
+    },
+    {
+      "title": "Catalog: Data Catalog and AI Table Explain",
+      "filename": "../../data-catalog/data-catalog.md"
+    },
+    {
+      "title": "Ingest: Batch and File Loading",
+      "filename": "../../batch-and-file-loading/batch-and-file-loading.md"
+    },
+    {
+      "title": "Ingest: Real-Time Streaming",
+      "filename": "../../real-time-streaming/real-time-streaming.md"
+    },
+    {
+      "title": "Ingest: Change Data Capture",
+      "filename": "../../change-data-capture/change-data-capture.md"
+    },
+    {
+      "title": "Process: Explore an Apache Iceberg Catalog Server",
+      "filename": "../../add-catalog-server/add-catalog-server.md"
+    },
+    {
+      "title": "Process: Transform Iceberg Data",
+      "filename": "../../process-bronze-to-silver/process-bronze-to-silver.md"
+    },
+    {
+      "title": "Process: Publish Prepared Data to Iceberg",
+      "filename": "../../load-to-iceberg/load-to-iceberg.md"
+    },
+    {
+      "title": "Serve Data: Operations Dashboard",
+      "filename": "../../operations-dashboard/operations-dashboard.md"
+    },
+    {
+      "title": "Serve Data: Cooling Design Catalog",
+      "filename": "../../cooling-design-catalog/cooling-design-catalog.md"
+    },
+    {
+      "title": "Serve Data: Thermal Event Monitoring",
+      "filename": "../../thermal-event-monitoring/thermal-event-monitoring.md"
+    },
+    {
+      "title": "Serve Data: Engineering Requirements Network",
+      "filename": "../../engineering-requirements-network/engineering-requirements-network.md"
+    },
+    {
+      "title": "Serve Data: Kit Logistics Map",
+      "filename": "../../kit-logistics-map/kit-logistics-map.md"
+    },
+    {
+      "title": "Serve Data: Kit Orders and Fulfillment Flow",
+      "filename": "../../kit-orders-and-fulfillment/kit-orders-and-fulfillment.md"
+    },
+    {
+      "title": "Serve AI: Engineering Discovery",
+      "filename": "../../engineering-discovery/engineering-discovery.md"
+    },
+    {
+      "title": "Serve AI: Ask Your Data",
+      "filename": "../../ask-your-data/ask-your-data.md"
+    },
+    {
+      "title": "Serve AI: Racing Operations Agents",
+      "filename": "../../racing-operations-agents/racing-operations-agents.md"
+    },
+    {
+      "title": "Serve AI: Procurement & Inventory Predictions",
+      "filename": "../../cooling-and-readiness-predictions/cooling-and-readiness-predictions.md"
+    },
+    {
+      "title": "LiveStack Administration: LiveStack Configuration",
+      "filename": "../../livestack-configuration/livestack-configuration.md"
+    },
+    {
+      "title": "Take It Home (OCI): Deploy Asterion Racing",
+      "filename": "../../deploy-livestack-terraform/deploy-livestack-terraform.md"
+    },
+    {
+      "title": "Need Help?",
+      "filename": "../../need-help/need-help.md"
+    }
+  ],
+  "help": "livelabs-help-database_us@oracle.com"
+}

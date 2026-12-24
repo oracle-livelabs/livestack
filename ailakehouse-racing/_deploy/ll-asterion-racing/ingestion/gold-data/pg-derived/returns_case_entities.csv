@@ -1,0 +1,3 @@
+case_entity_id,case_id,entity_id,role,evidence_score
+1,1,1,shared_order,0
+2,1,2,seed,0
